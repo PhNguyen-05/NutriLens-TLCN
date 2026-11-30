@@ -15,13 +15,32 @@ export const DEFAULT_FOOD_GROUPS = [
 ]
 
 export const SERVING_PRESETS = [
-  { label: '1 Chén (150g)', value: '150' },
-  { label: '1 Tô vừa (400g)', value: '400' },
-  { label: '1 Tô lớn (550g)', value: '550' },
-  { label: '1 Đĩa vừa (250g)', value: '250' },
-  { label: '1 Suất (100g)', value: '100' },
-  { label: '1 Ổ / Cái (200g)', value: '200' },
+  { label: '1 Tô tiêu chuẩn - Phở/Bún nước (650g)', value: '650' },
+  { label: '1 Dĩa tiêu chuẩn - Cơm tấm/Cơm sườn (450g)', value: '450' },
+  { label: '1 Mẹt - Bún đậu mắm tôm (450g)', value: '450' },
+  { label: '1 Ổ - Bánh mì (180g)', value: '180' },
+  { label: '1 Gói - Xôi (250g)', value: '250' },
+  { label: '1 Phần - Món mặn/Thịt kho/Gà nướng (250g)', value: '250' },
+  { label: '1 Tô vừa - Canh/Cháo/Súp (500g)', value: '500' },
+  { label: '1 Cái lớn - Bánh xèo/Bánh chưng (300g)', value: '300' },
+  { label: '1 Cái vừa - Bánh giò/Bánh bao (200g)', value: '200' },
+  { label: '1 Cuốn - Gỏi cuốn/Chả giò (60g)', value: '60' },
+  { label: '1 Chén - Cơm trắng/Chè (150g)', value: '150' },
+  { label: '100g (Chuẩn tra cứu Viện Dinh Dưỡng)', value: '100' },
 ]
+
+export const GROUP_DEFAULT_SERVING = {
+  'Bún, Mì & Phở': '650',
+  'Cơm & Xôi': '450',
+  'Bánh mì & Sandwich': '180',
+  'Món thịt, cá & Hải sản': '250',
+  'Canh, Cháo & Súp': '500',
+  'Rau, Gỏi & Salad': '250',
+  'Ăn vặt & Đường phố': '200',
+  'Bánh truyền thống & Dimsum': '250',
+  'Tráng miệng & Chè': '250',
+  'Đồ uống & Giải khát': '350',
+}
 
 export const PAGE_SIZE = 10
 
@@ -62,6 +81,22 @@ export function calcServingKcal(form) {
   const cal = parseFloat(form.calories)
   if (!sv || sv <= 0 || !cal || cal < 0) return null
   return Math.round((cal * sv) / 100)
+}
+
+export function calcServingNutrients(form) {
+  const sv = parseFloat(form.servingSize)
+  if (!sv || sv <= 0) return null
+  const cal = parseFloat(form.calories)
+  const pro = parseFloat(form.protein)
+  const carb = parseFloat(form.carbs)
+  const fat = parseFloat(form.fat)
+  const factor = sv / 100
+  return {
+    calories: cal ? Math.round(cal * factor) : 0,
+    protein: pro ? Math.round(pro * factor * 10) / 10 : 0,
+    carbs: carb ? Math.round(carb * factor * 10) / 10 : 0,
+    fat: fat ? Math.round(fat * factor * 10) / 10 : 0,
+  }
 }
 
 export function nutrientPercent(form) {

@@ -9,7 +9,6 @@ import {
   extractYouTubeId,
   getRecommendedIntensity,
 } from '../../constants/exerciseConstants'
-import IconPickerModal from './IconPickerModal'
 
 const EMPTY_FORM = {
   name: '',
@@ -56,7 +55,6 @@ export default function ExerciseFormModal({
     return false
   })
 
-  const [showIconPicker, setShowIconPicker] = useState(false)
   const [errors, setErrors] = useState({})
   const [apiError, setApiError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -307,67 +305,6 @@ export default function ExerciseFormModal({
                     <i className="bi bi-speedometer2" />{' '}
                     {ADMIN_INTENSITIES.find((i) => i.label === form.intensity)?.desc}
                   </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Biểu tượng icon picker trigger */}
-            <div className="fm-section">
-              <div className="fm-field">
-                <label className="fm-label">BIỂU TƯỢNG (ICON)</label>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div
-                    style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: 10,
-                      background: '#f1f5f9',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontSize: '1.4rem',
-                      color: '#059669',
-                      border: '1px solid #cbd5e1',
-                    }}
-                  >
-                    <i className={`bi ${currentIconId}`} />
-                  </div>
-                  <button
-                    type="button"
-                    className="fm-btn-outline"
-                    onClick={() => setShowIconPicker(true)}
-                    style={{
-                      padding: '8px 14px',
-                      borderRadius: 8,
-                      border: '1px solid #cbd5e1',
-                      background: '#fff',
-                      fontSize: '0.85rem',
-                      fontWeight: 600,
-                      color: '#0f172a',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                    }}
-                  >
-                    <i className="bi bi-grid-3x3-gap-fill" /> Chọn biểu tượng từ kho
-                  </button>
-                  {form.icon && (
-                    <button
-                      type="button"
-                      onClick={() => setForm((p) => ({ ...p, icon: '' }))}
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        color: '#64748b',
-                        fontSize: '0.82rem',
-                        cursor: 'pointer',
-                        textDecoration: 'underline',
-                      }}
-                    >
-                      Đặt lại mặc định
-                    </button>
-                  )}
                 </div>
               </div>
             </div>
@@ -690,15 +627,6 @@ export default function ExerciseFormModal({
           </form>
         </section>
       </div>
-
-      {showIconPicker && (
-        <IconPickerModal
-          currentIcon={form.icon}
-          currentCategory={form.category}
-          onSelect={(icon) => setForm((p) => ({ ...p, icon }))}
-          onClose={() => setShowIconPicker(false)}
-        />
-      )}
     </>
   )
 }

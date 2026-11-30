@@ -269,6 +269,187 @@ function FoodReopenRequestModal({ food, submitting, error, onClose, onSubmit }) 
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
+const FOOD_NATURAL_UNITS = {
+  // Món nước / tô
+  pho: 'tô',
+  'bun-bo-hue': 'tô',
+  'bun-rieu': 'tô',
+  'bun-mam': 'tô',
+  'bun-thit-nuong': 'tô',
+  'banh-canh': 'tô',
+  'hu-tieu': 'tô',
+  'mi-quang': 'tô',
+  'cao-lau': 'tô',
+  'chao-long': 'tô',
+  'hoanh-thanh-nuoc': 'tô',
+  'bo-kho': 'tô',
+  'ca-ri': 'tô',
+  'canh-chua': 'tô',
+  'canh-kho-qua': 'tô',
+  'canh-khoai-mo': 'tô',
+  'pha-lau': 'chén',
+  'tau-hu': 'chén',
+  'banh-duc': 'chén',
+
+  // Bánh mì / xôi
+  'banh-mi': 'ổ',
+  'banh-mi-chao': 'chảo',
+  'xoi-xeo': 'gói',
+
+  // Món dĩa / phần / mẹt
+  'com-tam': 'dĩa',
+  'bot-chien': 'dĩa',
+  'bun-dau-mam-tom': 'mẹt',
+  'banh-cuon': 'dĩa',
+  'banh-uot': 'dĩa',
+  'banh-hoi': 'dĩa',
+  'banh-beo': 'dĩa',
+  'banh-bot-loc': 'dĩa',
+  'banh-khot': 'dĩa',
+  'banh-can': 'dĩa',
+  'ha-cao': 'dĩa',
+  'goi-ga': 'dĩa',
+  'bo-la-lot': 'phần',
+  'ga-nuong': 'phần',
+  'thit-kho-trung': 'phần',
+  'ca-kho-to': 'tộ',
+
+  // Món cuốn / cái / trái
+  'goi-cuon': 'cuốn',
+  'banh-xeo': 'cái',
+  'banh-trang-nuong': 'cái',
+  'banh-chung': 'cái',
+  'banh-tet': 'đòn',
+  'banh-gio': 'cái',
+  'banh-u': 'cái',
+  'banh-pia': 'cái',
+  'nem-chua': 'cái',
+  'bap-nuong': 'trái',
+  'banh-trang-tron': 'bịch',
+}
+
+function getNaturalServingUnit(slug, name) {
+  if (slug && FOOD_NATURAL_UNITS[slug]) {
+    return FOOD_NATURAL_UNITS[slug]
+  }
+  const lowerName = (name || '').toLowerCase()
+  if (
+    lowerName.includes('phở') ||
+    lowerName.includes('bún') ||
+    lowerName.includes('hủ tiếu') ||
+    lowerName.includes('mì') ||
+    lowerName.includes('cháo') ||
+    lowerName.includes('canh')
+  ) {
+    return 'tô'
+  }
+  if (lowerName.includes('bánh mì')) return 'ổ'
+  if (lowerName.includes('cơm')) return 'dĩa'
+  if (lowerName.includes('gỏi cuốn') || lowerName.includes('chả giò') || lowerName.includes('nem')) return 'cuốn'
+  if (lowerName.includes('xôi')) return 'gói'
+  if (lowerName.includes('trà') || lowerName.includes('cà phê') || lowerName.includes('nước')) return 'ly'
+  return 'khẩu phần'
+}
+
+/**
+ * Trọng lượng thực tế tiêu chuẩn của một phần ăn ngoài đời thực (gram)
+ * Căn cứ theo Viện Dinh Dưỡng Quốc Gia và khảo sát ẩm thực Việt Nam.
+ * Áp dụng khi dữ liệu dinh dưỡng trong DB đang được chuẩn hóa trên mốc 100g.
+ */
+const REALISTIC_PORTION_GRAMS = {
+  // Món nước / tô tiêu chuẩn (~650g)
+  pho: 650,
+  'bun-bo-hue': 650,
+  'bun-rieu': 650,
+  'bun-mam': 650,
+  'bun-thit-nuong': 450,
+  'banh-canh': 600,
+  'hu-tieu': 650,
+  'mi-quang': 550,
+  'cao-lau': 500,
+  'chao-long': 550,
+  'hoanh-thanh-nuoc': 500,
+  'bo-kho': 500,
+  'ca-ri': 500,
+  'canh-chua': 500,
+  'canh-kho-qua': 450,
+  'canh-khoai-mo': 450,
+  'pha-lau': 300,
+  'tau-hu': 250,
+  'banh-duc': 250,
+
+  // Bánh mì / xôi
+  'banh-mi': 180,
+  'banh-mi-chao': 350,
+  'xoi-xeo': 250,
+
+  // Món dĩa / mẹt
+  'com-tam': 450,
+  'bot-chien': 300,
+  'bun-dau-mam-tom': 450,
+  'banh-cuon': 300,
+  'banh-uot': 250,
+  'banh-hoi': 250,
+  'banh-beo': 200,
+  'banh-bot-loc': 200,
+  'banh-khot': 250,
+  'banh-can': 250,
+  'ha-cao': 200,
+  'goi-ga': 250,
+  'bo-la-lot': 250,
+  'ga-nuong': 300,
+  'thit-kho-trung': 250,
+  'ca-kho-to': 250,
+
+  // Món cuốn / cái / trái
+  'goi-cuon': 60,
+  'banh-xeo': 300,
+  'banh-trang-nuong': 150,
+  'banh-chung': 300,
+  'banh-tet': 300,
+  'banh-gio': 200,
+  'banh-u': 150,
+  'banh-pia': 100,
+  'nem-chua': 50,
+  'bap-nuong': 200,
+  'banh-trang-tron': 200,
+}
+
+function getStandardPortionWeight(slug, name, naturalUnit, dbServingSize) {
+  const dbSize = Number(dbServingSize) || 100
+  // Nếu DB đã chủ động cấu hình servingSize thực tế (> 120g và khác 100g) thì tôn trọng cấu hình DB
+  if (dbSize > 120 && dbSize !== 100) {
+    return dbSize
+  }
+
+  // Nếu DB để 100g mặc định, quy đổi theo trọng lượng đời thực chuẩn xác
+  if (slug && REALISTIC_PORTION_GRAMS[slug]) {
+    return REALISTIC_PORTION_GRAMS[slug]
+  }
+
+  const lowerName = (name || '').toLowerCase()
+  if (
+    lowerName.includes('phở') ||
+    lowerName.includes('bún') ||
+    lowerName.includes('hủ tiếu') ||
+    lowerName.includes('mì') ||
+    lowerName.includes('bánh canh') ||
+    lowerName.includes('cháo')
+  ) {
+    return 650
+  }
+  if (lowerName.includes('cơm')) return 400
+  if (lowerName.includes('bánh mì')) return 180
+  if (lowerName.includes('xôi')) return 250
+  if (lowerName.includes('gỏi cuốn')) return 60
+  if (naturalUnit === 'tô') return 650
+  if (naturalUnit === 'dĩa') return 400
+  if (naturalUnit === 'ổ') return 180
+  if (naturalUnit === 'chén') return 250
+  if (naturalUnit === 'gói') return 250
+  return 200
+}
+
 /** Thanh confidence với màu động */
 function ConfidenceBar({ value }) {
   const pct = Math.min(100, Math.max(0, value))
@@ -685,9 +866,10 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
   const [scanError, setScanError] = useState(null)
 
   // Form thêm vào nhật ký
-  const [selectedPred, setSelectedPred] = useState(0)   // index trong predictions
-  const [servings, setServings]         = useState(1)
-  const [date, setDate]                 = useState(todayString)
+  const [selectedPred, setSelectedPred]   = useState(0)   // index trong predictions
+  const [portionAmount, setPortionAmount] = useState(1)
+  const [unitType, setUnitType]           = useState('standard') // 'standard' | 'gram'
+  const [date, setDate]                   = useState(todayString)
   const [mealType, setMealType]         = useState('')
   const [foodQuery, setFoodQuery] = useState('')
   const [foodMatches, setFoodMatches] = useState([])
@@ -732,6 +914,20 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
   const recognitionImage = preview || resolveMediaUrl(selectedNutrition?.imageUrl)
   const targetCalories = Number(profile?.nutritionGoal?.calorieTarget || 2000)
 
+  const dbServingSize = Number(selectedNutrition?.servingSize) || 100
+  const foodSlug = selectedNutrition?.slug || selectedPrediction?.slug || selectedNutrition?.foodSlug
+  const foodName = selectedPrediction?.name || selectedNutrition?.foodName || selectedNutrition?.name
+  const naturalUnit = getNaturalServingUnit(foodSlug, foodName)
+  const standardPortionGrams = getStandardPortionWeight(foodSlug, foodName, naturalUnit, dbServingSize)
+
+  const numPortionAmount = Number(portionAmount) || 0
+  const calculatedGrams = unitType === 'gram'
+    ? numPortionAmount
+    : Math.round((numPortionAmount > 0 ? numPortionAmount : 1) * standardPortionGrams)
+
+  const effectiveServings = calculatedGrams > 0 ? calculatedGrams / dbServingSize : 1
+  const equivalentNaturalUnits = standardPortionGrams > 0 ? calculatedGrams / standardPortionGrams : 1
+
   async function searchFoodLibrary(query = '') {
     setFoodSearchLoading(true)
     setFoodSearchError(null)
@@ -774,7 +970,8 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
     setSaveMsg(null)
     setHiddenFoodMatch(null)
     setReopenFeedback(null)
-    setServings(1)
+    setPortionAmount(1)
+    setUnitType('standard')
     setCameraOpen(false)
     if (fileInputRef.current) fileInputRef.current.value = ''
     if (cameraInputRef.current) cameraInputRef.current.value = ''
@@ -906,6 +1103,8 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
       const imagePreview = await readImagePreview(preparedFile)
       setResult(null)
       setSelectedPred(0)
+      setPortionAmount(1)
+      setUnitType('standard')
       setFileObj(preparedFile)
       setPreview(imagePreview)
     } catch (error) {
@@ -992,6 +1191,8 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
       })
       setResult(data)
       setSelectedPred(0)
+      setPortionAmount(1)
+      setUnitType('standard')
     } catch (err) {
       setScanError(err.response?.data?.message || 'Không thể kết nối tới server. Vui lòng thử lại.')
     } finally {
@@ -1020,7 +1221,7 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
       payload.append('foodSlug', pred.slug)
       payload.append('foodName', pred.name)
       payload.append('confidence', pred.confidence ?? '')
-      payload.append('servings', String(Number(servings)))
+      payload.append('servings', String(Math.max(0.1, Math.min(99, Math.round(effectiveServings * 100) / 100))))
       payload.append('date', date)
       payload.append('mealType', mealType)
       payload.append('timezoneOffsetMinutes', String(new Date().getTimezoneOffset()))
@@ -1042,6 +1243,7 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
   const reset = () => {
     setPreview(null); setFileObj(null); setResult(null)
     setScanError(null); setSaveMsg(null); setSelectedPred(0); setMealType('')
+    setPortionAmount(1); setUnitType('standard')
     setCameraOpen(false)
     if (fileInputRef.current) fileInputRef.current.value = ''
     if (cameraInputRef.current) cameraInputRef.current.value = ''
@@ -1339,7 +1541,7 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
           <article className="fs-panel fs-top-results">
             <div className="fs-panel-heading"><h2><i className="bi bi-patch-check-fill" />Top 3 kết quả đáng tin cậy nhất</h2><span>AI đề xuất</span></div>
             {result?.manual ? <div className="fs-empty-ranking"><span><i className="bi bi-search" /></span><strong>Đã chọn từ thư viện món ăn</strong><p>Kết quả tra cứu thủ công đang hiển thị bên dưới.</p></div> : result?.predictions?.length ? <div className="fs-prediction-list">
-              {result.predictions.slice(0, 3).map((prediction, index) => <button type="button" className={`fs-prediction ${selectedPred === index && result.recognized ? 'selected' : ''}`} key={prediction.slug || prediction.name} onClick={() => { if (result.recognized) { setSelectedPred(index); setSaveMsg(null) } }} disabled={!result.recognized || prediction.unavailable || (result.unavailable && index === 0 && prediction.unavailable == null)}>
+              {result.predictions.slice(0, 3).map((prediction, index) => <button type="button" className={`fs-prediction ${selectedPred === index && result.recognized ? 'selected' : ''}`} key={prediction.slug || prediction.name} onClick={() => { if (result.recognized) { setSelectedPred(index); setSaveMsg(null); setPortionAmount(1); setUnitType('standard') } }} disabled={!result.recognized || prediction.unavailable || (result.unavailable && index === 0 && prediction.unavailable == null)}>
                 <span className="fs-prediction-rank">{index + 1}</span>
                 <span className="fs-prediction-info"><strong>{prediction.name}</strong><ConfidenceBar value={prediction.confidence} /></span>
                 {selectedPred === index && result.recognized && <i className="bi bi-check-circle-fill fs-prediction-check" />}
@@ -1404,10 +1606,76 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
                       setSaveMsg({ type: 'error', text: 'Bữa ăn này chưa đến khung giờ ghi nhận.' })
                     } else setSaveMsg(null)
                   }} /></label>
-                  <label className="fs-nutrition-field"><span>Khẩu phần ăn</span><select value={servings} onChange={(event) => setServings(Number(event.target.value))}>{[0.5, 1, 1.5, 2, 3].map((value) => <option key={value} value={value}>{value} khẩu phần ({Math.round((selectedNutrition.servingSize || 0) * value)}g)</option>)}</select></label>
+                  <div className="fs-nutrition-field fs-portion-field">
+                    <div className="fs-portion-top">
+                      <span>Khẩu phần ăn</span>
+                      <span className="fs-portion-equivalent">
+                        {unitType === 'gram'
+                          ? `≈ ${roundN(equivalentNaturalUnits, 1)} ${naturalUnit}`
+                          : `≈ ${calculatedGrams}g`}
+                      </span>
+                    </div>
+                    <div className="fs-portion-input-row">
+                      <input
+                        type="number"
+                        className="fs-portion-number"
+                        min={unitType === 'gram' ? 1 : 0.1}
+                        max={unitType === 'gram' ? 5000 : 20}
+                        step={unitType === 'gram' ? 10 : 0.25}
+                        value={portionAmount}
+                        onChange={(event) => setPortionAmount(event.target.value)}
+                        placeholder={unitType === 'gram' ? 'Số g' : 'Số lượng'}
+                      />
+                      <select
+                        className="fs-portion-unit-select"
+                        value={unitType}
+                        onChange={(event) => {
+                          const nextUnit = event.target.value
+                          setUnitType(nextUnit)
+                          if (nextUnit === 'gram') {
+                            setPortionAmount(calculatedGrams || standardPortionGrams)
+                          } else {
+                            const convertedAmount = Math.max(0.1, roundN(equivalentNaturalUnits, 1))
+                            setPortionAmount(convertedAmount)
+                          }
+                        }}
+                      >
+                        <option value="standard">{naturalUnit.charAt(0).toUpperCase() + naturalUnit.slice(1)} (~{standardPortionGrams}g)</option>
+                        <option value="gram">Gam (g)</option>
+                      </select>
+                    </div>
+                    <div className="fs-portion-chips">
+                      {unitType === 'standard' ? (
+                        [0.5, 1, 1.5, 2].map((val) => (
+                          <button
+                            type="button"
+                            key={val}
+                            className={`fs-portion-chip ${Number(portionAmount) === val ? 'active' : ''}`}
+                            onClick={() => setPortionAmount(val)}
+                          >
+                            {val} {naturalUnit}
+                          </button>
+                        ))
+                      ) : (
+                        [100, Math.round(standardPortionGrams * 0.5), standardPortionGrams, Math.round(standardPortionGrams * 1.5)]
+                          .filter((val, idx, arr) => arr.indexOf(val) === idx)
+                          .sort((a, b) => a - b)
+                          .map((val) => (
+                            <button
+                              type="button"
+                              key={val}
+                              className={`fs-portion-chip ${Number(portionAmount) === val ? 'active' : ''}`}
+                              onClick={() => setPortionAmount(val)}
+                            >
+                              {val}g
+                            </button>
+                          ))
+                      )}
+                    </div>
+                  </div>
                 </div>
                 <p className="fs-meal-time-hint">Bữa sáng chọn từ 05:00, bữa trưa từ 11:00, bữa tối từ 17:00. Bữa ăn vặt không có khung giờ cố định.</p>
-                <NutritionTable nutrition={selectedNutrition} servings={servings} />
+                <NutritionTable nutrition={selectedNutrition} servings={effectiveServings} />
                 {selectedNutrition.fiber != null && <div className="fs-nutrition-note"><i className="bi bi-lightbulb-fill" /><span><strong>Đánh giá dinh dưỡng</strong>Món ăn cung cấp năng lượng và các nhóm chất theo khẩu phần đã chọn.</span></div>}
               </> : <div className="fs-nutrition-empty"><i className="bi bi-bar-chart-line" /><span>{selectedUnavailable || hiddenFoodMatch ? 'Thông tin dinh dưỡng chưa khả dụng. Bạn có thể chọn món khác hoặc gửi đề nghị để Admin xem xét lại món ăn này.' : result?.recognized ? 'Chưa có dữ liệu dinh dưỡng cho món này trong hệ thống.' : 'Nhận diện món ăn để xem calories, protein, carbohydrate và chất béo.'}</span></div>}
             </article>
@@ -1439,7 +1707,7 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
               <dl>
                 <div><dt>Tên món ăn</dt><dd>{selectedPrediction?.name || selectedNutrition?.foodName || 'Chưa nhận diện'}</dd></div>
                 {result?.manual ? <div><dt>Nguồn dữ liệu</dt><dd>Thư viện NutriLens</dd></div> : <div><dt>Độ tin cậy AI</dt><dd>{selectedPrediction ? `${roundN(selectedPrediction.confidence, 0)}%` : '—'}</dd></div>}
-                <div><dt>Khẩu phần cơ sở</dt><dd>{selectedNutrition?.servingSize ? `${selectedNutrition.servingSize}g` : '—'}</dd></div>
+                <div><dt>Khẩu phần</dt><dd>{selectedNutrition ? `${standardPortionGrams}g / 1 ${naturalUnit}` : '—'}</dd></div>
                 <div><dt>Loại bữa ăn</dt><dd>{result?.recognized ? MEAL_LABELS[mealType] || '—' : '—'}</dd></div>
               </dl>
               <div className="fs-data-source"><i className="bi bi-shield-check" />{selectedUnavailable ? 'Món ăn hiện đang bị ẩn trong danh mục.' : 'Thông tin được đối chiếu với cơ sở dữ liệu dinh dưỡng NutriLens.'}</div>

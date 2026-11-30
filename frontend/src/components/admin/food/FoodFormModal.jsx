@@ -3,10 +3,12 @@ import axiosInstance from '../../../api/axiosInstance'
 import {
   DEFAULT_FOOD_GROUPS,
   SERVING_PRESETS,
+  GROUP_DEFAULT_SERVING,
   EMPTY_FORM,
   getImageUrl,
   validate,
   calcServingKcal,
+  calcServingNutrients,
   nutrientPercent,
 } from './foodConstants'
 
@@ -82,7 +84,16 @@ export default function FoodFormModal({
       setForm((p) => ({ ...p, foodGroup: customGroupInput }))
     } else {
       setIsCustomGroup(false)
-      setForm((p) => ({ ...p, foodGroup: val }))
+      const suggestedSize = GROUP_DEFAULT_SERVING[val]
+      setForm((p) => {
+        const shouldSuggest = mode === 'add' || !p.servingSize || p.servingSize === '100'
+        return {
+          ...p,
+          foodGroup: val,
+          ...(shouldSuggest && suggestedSize ? { servingSize: suggestedSize } : {}),
+        }
+      })
+      setErrors((p) => ({ ...p, servingSize: undefined }))
     }
   }
 
@@ -134,6 +145,7 @@ export default function FoodFormModal({
   }, [])
 
   const servingKcal = calcServingKcal(form)
+  const servingNutrients = calcServingNutrients(form)
   const pct = nutrientPercent(form)
 
   // Tính toán nhiệt lượng theo Atwater 4P + 4C + 9F
@@ -389,7 +401,7 @@ export default function FoodFormModal({
               <div className="fm-nutrition-title-wrap">
                 <i className="bi bi-pie-chart-fill" />
                 <span className="fm-nutrition-title">Thành phần dinh dưỡng</span>
-                <span className="fm-nutrition-tag">Chuẩn 100g</span>
+                <span className="fm-nutrition-tag">Chuẩn 100g (Tra cứu)</span>
               </div>
 
               <div className="fm-nutrition-actions">
@@ -441,6 +453,21 @@ export default function FoodFormModal({
                 </div>
               ))}
             </div>
+
+            {servingNutrients && Number(form.servingSize) !== 100 && (
+              <div className="fm-serving-preview-banner">
+                <div className="fm-serving-preview-title">
+                  <i className="bi bi-calculator-fill" />
+                  <span>Quy đổi thực tế cho 1 khẩu phần ({form.servingSize}g):</span>
+                </div>
+                <div className="fm-serving-preview-stats">
+                  <span>🔥 <b>{servingNutrients.calories}</b> kcal</span>
+                  <span>🥩 Đạm <b>{servingNutrients.protein}g</b></span>
+                  <span>🍚 Carbs <b>{servingNutrients.carbs}g</b></span>
+                  <span>🥑 Béo <b>{servingNutrients.fat}g</b></span>
+                </div>
+              </div>
+            )}
 
             {/* Macro ratio bar */}
             {pct.p + pct.c + pct.f > 0 && (
