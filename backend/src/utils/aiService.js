@@ -1,13 +1,11 @@
 /**
  * aiService.js
- * Gọi AI Service (FastAPI tại localhost:8000) để nhận diện món ăn từ ảnh.
+ * Gọi AI Service (FastAPI cục bộ hoặc qua HTTPS như Hugging Face Spaces) để nhận diện món ăn từ ảnh.
  * Backend Node đóng vai trò proxy: nhận file từ frontend, forward sang AI service.
  */
 
 const http = require('http');
-
-const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000';
-const AI_TIMEOUT_MS = parseInt(process.env.AI_TIMEOUT_MS || '15000'); // 15 giây
+const https = require('https');
 
 /**
  * Gửi buffer ảnh tới AI service và trả về kết quả nhận diện.
@@ -17,6 +15,9 @@ const AI_TIMEOUT_MS = parseInt(process.env.AI_TIMEOUT_MS || '15000'); // 15 giâ
  * @returns {Promise<{recognized: boolean, predictions: Array, message: string|null}>}
  */
 async function predictFood(imageBuffer, mimetype, originalname) {
+  const aiServiceUrl = process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000';
+  const aiTimeoutMs = parseInt(process.env.AI_TIMEOUT_MS || '15000', 10);
+
   const boundary = `----NutriLensBoundary${Date.now()}`;
   const filename = originalname || 'image.jpg';
 
@@ -30,13 +31,16 @@ async function predictFood(imageBuffer, mimetype, originalname) {
   const body = Buffer.concat([header, imageBuffer, footer]);
 
   return new Promise((resolve, reject) => {
-    const url = new URL('/predict', AI_SERVICE_URL);
+    const baseUrl = aiServiceUrl.endsWith('/') ? aiServiceUrl : `${aiServiceUrl}/`;
+    const url = new URL('predict', baseUrl);
+    const client = url.protocol === 'https:' ? https : http;
+    const defaultPort = url.protocol === 'https:' ? 443 : 80;
 
-    const req = http.request(
+    const req = client.request(
       {
         hostname: url.hostname,
-        port: url.port || 8000,
-        path: url.pathname,
+        port: url.port || defaultPort,
+        path: url.pathname + url.search,
         method: 'POST',
         headers: {
           'Content-Type': `multipart/form-data; boundary=${boundary}`,
@@ -63,14 +67,14 @@ async function predictFood(imageBuffer, mimetype, originalname) {
       }
     );
 
-    req.setTimeout(AI_TIMEOUT_MS, () => {
+    req.setTimeout(aiTimeoutMs, () => {
       req.destroy();
       reject(new Error('AI Service không phản hồi (timeout)'));
     });
 
     req.on('error', (err) => {
       if (err.code === 'ECONNREFUSED') {
-        reject(new Error('Không thể kết nối tới AI Service. Hãy chắc chắn FastAPI đang chạy ở cổng 8000.'));
+        reject(new Error(`Không thể kết nối tới AI Service (${aiServiceUrl}). Hãy chắc chắn dịch vụ AI đang hoạt động.`));
       } else {
         reject(err);
       }
