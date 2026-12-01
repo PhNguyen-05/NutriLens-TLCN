@@ -1187,7 +1187,7 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
       form.append('file', fileObj)
       const { data } = await axiosInstance.post('/food/scan', form, {
         headers: { 'Content-Type': 'multipart/form-data' },
-        timeout: 30_000,
+        timeout: 70_000,
       })
       setResult(data)
       setSelectedPred(0)
