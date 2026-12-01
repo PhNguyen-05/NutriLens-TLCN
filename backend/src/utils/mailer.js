@@ -19,6 +19,44 @@ function getTransporter() {
 }
 
 /**
+ * Gửi email qua Google Apps Script Webhook (HTTPS - dùng cho Render Free vì chặn cổng SMTP)
+ * hoặc fallback sang Nodemailer SMTP khi chạy local.
+ */
+async function sendMail({ to, subject, html }) {
+  const webhookUrl = String(process.env.EMAIL_WEBHOOK_URL || '').trim();
+  if (webhookUrl) {
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        secret: process.env.EMAIL_WEBHOOK_SECRET || '',
+        to,
+        subject,
+        html,
+        name: 'NutriLens',
+      }),
+      signal: AbortSignal.timeout(20_000),
+    });
+
+    const text = await response.text();
+    let result;
+    try {
+      result = JSON.parse(text);
+    } catch {
+      throw new Error(`Email webhook trả về phản hồi không hợp lệ (HTTP ${response.status})`);
+    }
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || `Email webhook lỗi (HTTP ${response.status})`);
+    }
+    return result;
+  }
+
+  const fromAddress = `"NutriLens" <${process.env.SMTP_USER}>`;
+  return getTransporter().sendMail({ from: fromAddress, to, subject, html });
+}
+
+/**
  * Gửi email chứa mã OTP.
  * @param {string} to - email người nhận
  * @param {string} otp - mã 6 số
@@ -31,9 +69,7 @@ async function sendOtpEmail(to, otp, purpose) {
       : 'NutriLens - Xác thực đặt lại mật khẩu';
 
   try {
-    const fromAddress = `"NutriLens" <${process.env.SMTP_USER}>`;
-    const info = await getTransporter().sendMail({
-      from: fromAddress,
+    const info = await sendMail({
       to,
       subject,
       html: `
@@ -47,7 +83,7 @@ async function sendOtpEmail(to, otp, purpose) {
         </div>
       `,
     });
-    console.log(`[mailer] Đã gửi OTP [${otp}] đến ${to} (MessageID: ${info.messageId})`);
+    console.log(`[mailer] Đã gửi OTP [${otp}] đến ${to} (${info?.messageId || 'webhook'})`);
   } catch (err) {
     console.error(`[mailer] Gửi email thất bại đến ${to}:`, err.message);
     throw err;
@@ -59,9 +95,7 @@ async function sendOtpEmail(to, otp, purpose) {
  */
 async function sendSecurityAlertEmail(to, message) {
   try {
-    const fromAddress = `"NutriLens" <${process.env.SMTP_USER}>`;
-    await getTransporter().sendMail({
-      from: fromAddress,
+    await sendMail({
       to,
       subject: 'NutriLens - Cảnh báo bảo mật tài khoản',
       html: `<div style="font-family: Arial, sans-serif; padding: 20px;"><p>${message}</p></div>`,
