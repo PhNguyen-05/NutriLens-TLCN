@@ -801,3 +801,23 @@
   background: #cbd5e1 !important;
   color: #0f172a !important;
 }
+
+/* Keep the bell dropdown aligned to the viewport on narrow screens. */
+@media (max-width: 640px) {
+  .dashboard-header .notification-wrapper {
+    position: static !important;
+  }
+
+  .dashboard-header .notification-dropdown {
+    top: calc(100% + 8px) !important;
+    right: 10px !important;
+    left: 10px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 88px) !important;
+  }
+
+  .dashboard-header .notification-list {
+    max-height: min(400px, calc(100dvh - 190px)) !important;
+  }
+}
