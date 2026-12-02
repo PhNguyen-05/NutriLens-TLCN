@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import HealthDisclaimerModal from './HealthDisclaimerModal'
-import { googleLoginThunk } from '../../store/slices/authSlice'
+import { clearError, googleLoginThunk } from '../../store/slices/authSlice'
 
 /**
  * Component nút xác thực bằng Google dùng chung cho LoginPage và RegisterPage.
@@ -27,7 +27,6 @@ export default function GoogleAuthButton({
   const navigate = useNavigate()
 
   const [googleLoading, setGoogleLoading] = useState(false)
-  const [googleError, setGoogleError] = useState('')
 
   // State Modal Xác nhận Y tế cho tài khoản mới qua Google
   const [showGoogleModal, setShowGoogleModal] = useState(false)
@@ -42,14 +41,16 @@ export default function GoogleAuthButton({
   }
 
   function handleNotifyError(msg) {
-    setGoogleError(msg)
+    // Google errors are shown through the parent callback, so don't also leave
+    // the same rejection in the shared auth error state.
+    dispatch(clearError())
     onError?.(msg)
   }
 
   // Xác nhận điều kiện y tế trong Modal
   async function handleConfirmGoogleDisclaimer() {
     setConfirmingGoogle(true)
-    setGoogleError('')
+    onError?.('')
     const result = await dispatch(
       googleLoginThunk({
         idToken: pendingGoogleIdToken,
@@ -91,7 +92,7 @@ export default function GoogleAuthButton({
 
     async function handleCredentialResponse(credentialResponse) {
       setGoogleLoading(true)
-      setGoogleError('')
+      onError?.('')
       const payload = {
         idToken: credentialResponse.credential,
         ...(medicalConfirmed ? { healthDisclaimerAccepted: true } : {}),
@@ -153,7 +154,7 @@ export default function GoogleAuthButton({
         gsiScript.addEventListener('load', initGSI, { once: true })
       }
     }
-  }, [buttonText, buttonWidth, medicalConfirmed, dispatch, navigate])
+  }, [buttonText, buttonWidth, medicalConfirmed, dispatch, navigate, onError])
 
   return (
     <>

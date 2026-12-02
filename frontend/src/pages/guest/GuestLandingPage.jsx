@@ -73,6 +73,7 @@ function articleDate(article, preview) {
 
 export function GuestHeader({ activePage, onRequireLogin }) {
   const { pathname } = useLocation()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const currentPage = pathname.startsWith('/articles')
     ? 'articles'
     : pathname === '/community'
@@ -82,7 +83,9 @@ export function GuestHeader({ activePage, onRequireLogin }) {
         : activePage
   const navClass = (page) => (currentPage === page ? 'is-current' : undefined)
   const currentPageAttr = (page) => (currentPage === page ? 'page' : undefined)
+  useEffect(() => setMobileMenuOpen(false), [pathname])
   const showMemberLoginNotice = () => {
+    setMobileMenuOpen(false)
     onRequireLogin?.('Bạn cần đăng nhập để sử dụng tính năng dành cho thành viên.')
   }
   const requireMemberLogin = (event) => {
@@ -101,7 +104,16 @@ export function GuestHeader({ activePage, onRequireLogin }) {
         NutriLens
       </Link>
 
-      <nav className="guest-nav" aria-label="Điều hướng chính">
+      <nav
+        id="guest-main-navigation"
+        className={`guest-nav ${mobileMenuOpen ? 'is-mobile-open' : ''}`}
+        aria-label="Điều hướng chính"
+        onClick={(event) => {
+          if (event.target.closest('a') && !event.target.closest('.food-nav-trigger')) {
+            setMobileMenuOpen(false)
+          }
+        }}
+      >
         <Link className={navClass('home')} aria-current={currentPageAttr('home')} to="/">Tổng quan</Link>
         <FoodNavMenu onRequireLogin={showMemberLoginNotice} />
         <ExerciseNavMenu onRequireLogin={showMemberLoginNotice} />
@@ -110,6 +122,17 @@ export function GuestHeader({ activePage, onRequireLogin }) {
         <Link className={navClass('community')} aria-current={currentPageAttr('community')} to="/community">Cộng đồng</Link>
         <Link className={navClass('articles')} aria-current={currentPageAttr('articles')} to="/articles">Bài viết &amp; Mẹo</Link>
       </nav>
+
+      <button
+        className="guest-menu-toggle"
+        type="button"
+        aria-label={mobileMenuOpen ? 'Đóng điều hướng' : 'Mở điều hướng'}
+        aria-expanded={mobileMenuOpen}
+        aria-controls="guest-main-navigation"
+        onClick={() => setMobileMenuOpen((open) => !open)}
+      >
+        <i className={`bi ${mobileMenuOpen ? 'bi-x-lg' : 'bi-list'}`} aria-hidden="true" />
+      </button>
 
       <div className="guest-auth-actions">
         <Link className="guest-login-button" to="/login">Đăng nhập</Link>

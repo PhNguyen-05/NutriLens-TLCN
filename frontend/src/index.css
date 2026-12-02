@@ -14830,3 +14830,140 @@ em.metric-theme-green {
   .user-admin-body .user-pagination { font-size: 11px !important; }
   .user-admin-body .user-pagination button { font-size: 11px !important; }
 }
+
+/* Mobile layout for the signed-in dashboard. */
+.dashboard-mobile-menu-toggle {
+  display: none;
+  flex: 0 0 42px;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #dce7e3;
+  border-radius: 12px;
+  color: #176447;
+  background: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-shell {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .dashboard-header {
+    position: sticky !important;
+    gap: 8px !important;
+    height: 64px !important;
+    padding: 0 14px !important;
+  }
+
+  .dashboard-logo { gap: 6px !important; font-size: 17px !important; }
+  .dashboard-mobile-menu-toggle { display: grid; }
+
+  .dashboard-nav,
+  .dashboard-nav.is-mobile-open {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 12px !important;
+    left: 12px !important;
+    z-index: 110 !important;
+    display: none !important;
+    width: auto !important;
+    max-height: calc(100dvh - 84px) !important;
+    overflow-y: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 3px !important;
+    margin: 0 !important;
+    padding: 9px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: 0 14px 32px rgba(15, 45, 36, .16) !important;
+  }
+
+  .dashboard-nav.is-mobile-open { display: flex !important; }
+
+  .dashboard-nav > a,
+  .dashboard-nav .food-nav-trigger {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    align-items: center !important;
+    padding: 10px 12px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+
+  .dashboard-nav > .food-nav-menu {
+    position: relative !important;
+    display: flex !important;
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .dashboard-nav .food-nav-dropdown {
+    position: static !important;
+    width: 100% !important;
+    margin: 2px 0 5px !important;
+    box-shadow: none !important;
+  }
+
+  .dashboard-actions {
+    gap: 7px !important;
+    margin-left: auto !important;
+  }
+
+  .dashboard-main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 16px 14px 30px !important;
+    box-sizing: border-box !important;
+  }
+
+  .dashboard-main > *,
+  .dashboard-main .content-panel,
+  .dashboard-main .welcome-panel { min-width: 0; }
+  .dashboard-intro-grid,
+  .dashboard-columns,
+  .workout-content { grid-template-columns: minmax(0, 1fr) !important; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .metric-card:last-child { grid-column: auto !important; }
+  .side-stack { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; }
+  .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .dashboard-daybar { flex-wrap: wrap; align-items: center; gap: 10px; }
+  .day-actions { display: flex !important; justify-content: flex-start; }
+}
+
+@media (max-width: 560px) {
+  .dashboard-header { padding: 0 10px !important; }
+  .dashboard-logo { font-size: 15px !important; }
+  .dashboard-logo img { width: 26px !important; height: 26px !important; }
+  .dashboard-mobile-menu-toggle { flex-basis: 38px; width: 38px; height: 38px; }
+  .dashboard-actions { gap: 5px !important; }
+  .dashboard-user-chip { gap: 0 !important; padding: 4px !important; }
+  .dashboard-user-name,
+  .dashboard-user-chevron { display: none !important; }
+  .dashboard-main { padding: 12px 10px 24px !important; }
+  .dashboard-daybar { align-items: flex-start; flex-direction: column; }
+  .dashboard-daybar > div { max-width: 100%; }
+  .day-actions { width: 100%; gap: 6px; }
+  .day-actions button { flex: 1 1 auto; }
+  .metric-grid { gap: 8px !important; }
+  .metric-card { padding: 11px 10px !important; }
+  .article-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .welcome-panel { padding: 14px !important; }
+  .welcome-stats { flex-wrap: wrap; }
+  .meal-row { grid-template-columns: 68px minmax(0, 1fr) !important; }
+  .meal-image { height: 68px !important; }
+  .meal-kcal { grid-column: 2; }
+}

@@ -55,19 +55,29 @@ export default function ExerciseNavMenu({ onRequireLogin }) {
       handleProtectedClick(event)
       return
     }
+    if (window.matchMedia?.('(max-width: 1024px)').matches) event.preventDefault()
     setIsOpen((prev) => !prev)
+  }
+
+  const handlePointerEnter = () => {
+    if (!window.matchMedia?.('(max-width: 1024px)').matches) setIsOpen(true)
+  }
+  const handlePointerLeave = () => {
+    if (!window.matchMedia?.('(max-width: 1024px)').matches) setIsOpen(false)
   }
 
   return (
     <div
       ref={menuRef}
       className={`food-nav-menu ${isOpen ? 'is-open' : 'is-closed'}`}
-      onMouseEnter={() => setIsOpen(true)}
-      onMouseLeave={() => setIsOpen(false)}
+      onMouseEnter={handlePointerEnter}
+      onMouseLeave={handlePointerLeave}
     >
       <Link
         className={`food-nav-trigger${isExercise ? ' active' : ''}`}
         to="/exercise"
+        aria-expanded={isOpen}
+        aria-haspopup="true"
         onClick={handleTriggerClick}
       >
         Luyện tập <i className="bi bi-chevron-down" style={{ fontSize: '10px', marginLeft: '4px', opacity: 0.7 }} />
