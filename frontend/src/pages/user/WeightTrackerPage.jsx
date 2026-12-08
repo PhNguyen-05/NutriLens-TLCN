@@ -741,7 +741,7 @@ export default function WeightTrackerPage() {
           <div className="wt-cycle-status-strip wt-cycle-status-strip--grace">
             <i className="bi bi-clock-history" />
             <span>
-              Khoảng ân hạn sửa nhầm số cân mốc trong hồ sơ: còn <strong>{baselineStatus.hoursRemainingInGrace} giờ</strong>.
+              Khoảng gia hạn sửa nhầm số cân mốc trong hồ sơ: còn <strong>{baselineStatus.hoursRemainingInGrace} giờ</strong>.
             </span>
           </div>
         )}

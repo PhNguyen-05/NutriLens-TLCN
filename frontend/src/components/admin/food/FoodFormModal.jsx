@@ -5,6 +5,8 @@ import {
   SERVING_PRESETS,
   GROUP_DEFAULT_SERVING,
   EMPTY_FORM,
+  getFoodServingPresetId,
+  getFoodServingSizeOverride,
   getImageUrl,
   validate,
   calcServingKcal,
@@ -40,15 +42,20 @@ export default function FoodFormModal({
   useEffect(() => {
     if (mode === 'edit' && editTarget) {
       const g = editTarget.foodGroup || ''
+      const suggestedServingSize = getFoodServingSizeOverride(editTarget)
+      const servingSize = String(suggestedServingSize ?? editTarget.servingSize ?? '100')
+      const mappedPreset = SERVING_PRESETS.find((preset) => preset.id === getFoodServingPresetId(editTarget))
+      const matchingPresets = SERVING_PRESETS.filter((preset) => String(preset.value) === servingSize)
+      const servingPreset = mappedPreset || (matchingPresets.length === 1 ? matchingPresets[0] : null)
       setForm({
         name: editTarget.name || '',
         foodGroup: g,
-        servingLabel: SERVING_PRESETS.find((p) => String(p.value) === String(editTarget.servingSize))?.label || '',
+        servingLabel: servingPreset?.label || '',
         calories: String(editTarget.calories ?? ''),
         protein: String(editTarget.protein ?? ''),
         fat: String(editTarget.fat ?? ''),
         carbs: String(editTarget.carbs ?? ''),
-        servingSize: String(editTarget.servingSize ?? '100'),
+        servingSize,
         imageUrl: editTarget.imageUrl || '',
         description: editTarget.description || '',
       })
@@ -71,7 +78,7 @@ export default function FoodFormModal({
 
   function change(e) {
     const { name, value } = e.target
-    setForm((p) => ({ ...p, [name]: value }))
+    setForm((p) => ({ ...p, [name]: value, ...(name === 'servingSize' ? { servingLabel: '' } : {}) }))
     setErrors((p) => ({ ...p, [name]: undefined }))
     setApiError('')
     setConfirmCalorieDiscrepancy(false)
@@ -90,6 +97,7 @@ export default function FoodFormModal({
         return {
           ...p,
           foodGroup: val,
+          ...(shouldSuggest && suggestedSize ? { servingLabel: '' } : {}),
           ...(shouldSuggest && suggestedSize ? { servingSize: suggestedSize } : {}),
         }
       })
@@ -103,9 +111,10 @@ export default function FoodFormModal({
     setForm((p) => ({ ...p, foodGroup: val }))
   }
 
-  function applyPreset(value) {
-    const preset = SERVING_PRESETS.find((p) => p.value === value)
-    setForm((p) => ({ ...p, servingSize: value, servingLabel: preset?.label || '' }))
+  function applyPreset(presetId) {
+    const preset = SERVING_PRESETS.find((p) => p.id === presetId)
+    if (!preset) return
+    setForm((p) => ({ ...p, servingSize: preset.value, servingLabel: preset.label }))
     setErrors((p) => ({ ...p, servingSize: undefined }))
   }
 
@@ -362,12 +371,12 @@ export default function FoodFormModal({
                 <select
                   id="fm-preset"
                   className="fm-select"
-                  value={SERVING_PRESETS.find((p) => p.value === form.servingSize)?.value || ''}
+                  value={SERVING_PRESETS.find((p) => p.label === form.servingLabel)?.id || ''}
                   onChange={(e) => applyPreset(e.target.value)}
                 >
                   <option value="">-- Chọn preset --</option>
                   {SERVING_PRESETS.map((p) => (
-                    <option key={p.value} value={p.value}>
+                    <option key={p.id} value={p.id}>
                       {p.label}
                     </option>
                   ))}
@@ -383,7 +392,7 @@ export default function FoodFormModal({
                     name="servingSize"
                     type="number"
                     min="1"
-                    step="1"
+                    step="0.1"
                     className={`fm-input fm-input--suffix ${errors.servingSize ? 'fm-input--err' : ''}`}
                     value={form.servingSize}
                     onChange={change}

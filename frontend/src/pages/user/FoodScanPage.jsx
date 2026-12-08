@@ -293,11 +293,12 @@ const FOOD_NATURAL_UNITS = {
 
   // Bánh mì / xôi
   'banh-mi': 'ổ',
-  'banh-mi-chao': 'chảo',
+  'banh-mi-thap-cam': 'ổ',
+  'banh-mi-chao': 'phần',
   'xoi-xeo': 'gói',
 
   // Món dĩa / phần / mẹt
-  'com-tam': 'dĩa',
+  'com-tam': 'đĩa',
   'bot-chien': 'dĩa',
   'bun-dau-mam-tom': 'mẹt',
   'banh-cuon': 'dĩa',
@@ -325,7 +326,7 @@ const FOOD_NATURAL_UNITS = {
   'banh-pia': 'cái',
   'nem-chua': 'cái',
   'bap-nuong': 'trái',
-  'banh-trang-tron': 'bịch',
+  'banh-trang-tron': 'phần',
 }
 
 function getNaturalServingUnit(slug, name) {
@@ -358,7 +359,7 @@ function getNaturalServingUnit(slug, name) {
  */
 const REALISTIC_PORTION_GRAMS = {
   // Món nước / tô tiêu chuẩn (~650g)
-  pho: 650,
+  pho: 450,
   'bun-bo-hue': 650,
   'bun-rieu': 650,
   'bun-mam': 650,
@@ -380,13 +381,14 @@ const REALISTIC_PORTION_GRAMS = {
 
   // Bánh mì / xôi
   'banh-mi': 180,
-  'banh-mi-chao': 350,
+  'banh-mi-thap-cam': 180,
+  'banh-mi-chao': 335,
   'xoi-xeo': 250,
 
   // Món dĩa / mẹt
   'com-tam': 450,
   'bot-chien': 300,
-  'bun-dau-mam-tom': 450,
+  'bun-dau-mam-tom': 650,
   'banh-cuon': 300,
   'banh-uot': 250,
   'banh-hoi': 250,
@@ -412,11 +414,27 @@ const REALISTIC_PORTION_GRAMS = {
   'banh-pia': 100,
   'nem-chua': 50,
   'bap-nuong': 200,
-  'banh-trang-tron': 200,
+  'banh-trang-tron': 158.5,
 }
+
+// Các khẩu phần này do NutriLens ấn định riêng, nên luôn ưu tiên hơn giá trị servingSize cũ trong DB.
+const FIXED_PORTION_SLUGS = new Set([
+  'pho',
+  'com-tam',
+  'bun-dau-mam-tom',
+  'bun-bo-hue',
+  'banh-trang-tron',
+  'banh-mi-chao',
+  'banh-mi',
+  'banh-mi-thap-cam',
+])
 
 function getStandardPortionWeight(slug, name, naturalUnit, dbServingSize) {
   const dbSize = Number(dbServingSize) || 100
+  if (slug && FIXED_PORTION_SLUGS.has(slug) && REALISTIC_PORTION_GRAMS[slug]) {
+    return REALISTIC_PORTION_GRAMS[slug]
+  }
+
   // Nếu DB đã chủ động cấu hình servingSize thực tế (> 120g và khác 100g) thì tôn trọng cấu hình DB
   if (dbSize > 120 && dbSize !== 100) {
     return dbSize
@@ -923,7 +941,7 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
   const numPortionAmount = Number(portionAmount) || 0
   const calculatedGrams = unitType === 'gram'
     ? numPortionAmount
-    : Math.round((numPortionAmount > 0 ? numPortionAmount : 1) * standardPortionGrams)
+    : Math.round((numPortionAmount > 0 ? numPortionAmount : 1) * standardPortionGrams * 10) / 10
 
   const effectiveServings = calculatedGrams > 0 ? calculatedGrams / dbServingSize : 1
   const equivalentNaturalUnits = standardPortionGrams > 0 ? calculatedGrams / standardPortionGrams : 1

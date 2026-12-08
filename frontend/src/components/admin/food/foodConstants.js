@@ -15,18 +15,21 @@ export const DEFAULT_FOOD_GROUPS = [
 ]
 
 export const SERVING_PRESETS = [
-  { label: '1 Tô tiêu chuẩn - Phở/Bún nước (650g)', value: '650' },
-  { label: '1 Dĩa tiêu chuẩn - Cơm tấm/Cơm sườn (450g)', value: '450' },
-  { label: '1 Mẹt - Bún đậu mắm tôm (450g)', value: '450' },
-  { label: '1 Ổ - Bánh mì (180g)', value: '180' },
-  { label: '1 Gói - Xôi (250g)', value: '250' },
-  { label: '1 Phần - Món mặn/Thịt kho/Gà nướng (250g)', value: '250' },
-  { label: '1 Tô vừa - Canh/Cháo/Súp (500g)', value: '500' },
-  { label: '1 Cái lớn - Bánh xèo/Bánh chưng (300g)', value: '300' },
-  { label: '1 Cái vừa - Bánh giò/Bánh bao (200g)', value: '200' },
-  { label: '1 Cuốn - Gỏi cuốn/Chả giò (60g)', value: '60' },
-  { label: '1 Chén - Cơm trắng/Chè (150g)', value: '150' },
-  { label: '100g (Chuẩn tra cứu Viện Dinh Dưỡng)', value: '100' },
+  { id: 'pho-bowl', label: '1 Tô - Phở bò (450g)', value: '450' },
+  { id: 'com-tam-plate', label: '1 Đĩa - Cơm tấm (450g)', value: '450' },
+  { id: 'bun-dau-tray', label: '1 Mẹt - Bún đậu mắm tôm (650g)', value: '650' },
+  { id: 'bun-bo-bowl', label: '1 Tô - Bún bò Huế (650g)', value: '650' },
+  { id: 'banh-mi-loaf', label: '1 Ổ - Bánh mì thập cẩm (180g)', value: '180' },
+  { id: 'banh-mi-chao-portion', label: '1 Phần - Bánh mì chảo (335g)', value: '335' },
+  { id: 'banh-trang-tron-portion', label: '1 Phần - Bánh tráng trộn (158,5g)', value: '158.5' },
+  { id: 'xoi-250', label: '1 Gói - Xôi (250g)', value: '250' },
+  { id: 'savory-250', label: '1 Phần - Món mặn/Thịt kho/Gà nướng (250g)', value: '250' },
+  { id: 'soup-500', label: '1 Tô vừa - Canh/Cháo/Súp (500g)', value: '500' },
+  { id: 'cake-300', label: '1 Cái lớn - Bánh xèo/Bánh chưng (300g)', value: '300' },
+  { id: 'cake-200', label: '1 Cái vừa - Bánh giò/Bánh bao (200g)', value: '200' },
+  { id: 'roll-60', label: '1 Cuốn - Gỏi cuốn/Chả giò (60g)', value: '60' },
+  { id: 'sweet-150', label: '1 Chén - Cơm trắng/Chè (150g)', value: '150' },
+  { id: 'reference-100', label: '100g (Chuẩn tra cứu Viện Dinh Dưỡng)', value: '100' },
 ]
 
 export const GROUP_DEFAULT_SERVING = {
@@ -40,6 +43,34 @@ export const GROUP_DEFAULT_SERVING = {
   'Bánh truyền thống & Dimsum': '250',
   'Tráng miệng & Chè': '250',
   'Đồ uống & Giải khát': '350',
+}
+
+const FOOD_SERVING_SIZE_OVERRIDES = {
+  pho: { servingSize: 450, presetId: 'pho-bowl', legacySizes: [100, 500, 650] },
+  'com-tam': { servingSize: 450, presetId: 'com-tam-plate', legacySizes: [100, 400] },
+  'bun-dau-mam-tom': { servingSize: 650, presetId: 'bun-dau-tray', legacySizes: [100, 350, 450] },
+  'bun-bo-hue': { servingSize: 650, presetId: 'bun-bo-bowl', legacySizes: [100, 450] },
+  'banh-trang-tron': { servingSize: 158.5, presetId: 'banh-trang-tron-portion', legacySizes: [100, 200] },
+  'banh-mi-chao': { servingSize: 335, presetId: 'banh-mi-chao-portion', legacySizes: [100, 350] },
+  'banh-mi': { servingSize: 180, presetId: 'banh-mi-loaf', legacySizes: [100, 200] },
+  'banh-mi-thap-cam': { servingSize: 180, presetId: 'banh-mi-loaf', legacySizes: [100, 200] },
+}
+
+export function getFoodServingSizeOverride(food) {
+  const override = FOOD_SERVING_SIZE_OVERRIDES[food?.slug]
+  if (!override) return null
+
+  const currentSize = Number(food?.servingSize)
+  if (currentSize === override.servingSize || override.legacySizes.includes(currentSize)) {
+    return override.servingSize
+  }
+  return null
+}
+
+export function getFoodServingPresetId(food) {
+  return getFoodServingSizeOverride(food) == null
+    ? null
+    : FOOD_SERVING_SIZE_OVERRIDES[food?.slug].presetId
 }
 
 export const PAGE_SIZE = 10
