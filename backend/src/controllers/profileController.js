@@ -11,7 +11,7 @@ const {
   getGoalRisk,
   getSystemAdvice,
 } = require('../utils/healthMetrics');
-const { uploadFileToCloudinary, isCloudinaryConfigured } = require('../services/cloudinaryStorage');
+const { uploadBufferToGridFS, deleteGridFSFile } = require('../services/mediaStorage');
 const {
   isNumberInRange,
   getTodayDate,
@@ -41,6 +41,53 @@ const {
 const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
 const HEALTH_GOALS = ['lose_weight', 'maintain_weight', 'gain_weight', 'eat_healthier'];
 const NUTRITION_GOALS = ['lose_weight', 'gain_weight', 'maintain_weight'];
+
+function getLegacyAvatarFile(avatarUrl) {
+  const match = String(avatarUrl || '').match(/^\/uploads\/avatars\/([a-z\d._-]+\.(?:jpe?g|png|webp))$/i);
+  if (!match) return null;
+
+  const avatarDirectory = path.resolve(__dirname, '../../uploads/avatars');
+  const filePath = path.resolve(avatarDirectory, match[1]);
+  if (path.dirname(filePath) !== avatarDirectory || !fs.existsSync(filePath)) return null;
+
+  const extension = path.extname(filePath).toLowerCase();
+  const contentType = extension === '.png'
+    ? 'image/png'
+    : extension === '.webp'
+      ? 'image/webp'
+      : 'image/jpeg';
+  return { filePath, filename: path.basename(filePath), contentType };
+}
+
+async function migrateLegacyAvatarToGridFS(user) {
+  if (!user?.avatarUrl) return user;
+  const legacyFile = getLegacyAvatarFile(user.avatarUrl);
+  if (!legacyFile) return user;
+
+  let upload;
+  try {
+    upload = await uploadBufferToGridFS(fs.readFileSync(legacyFile.filePath), {
+      filename: `avatar-${user._id}-${Date.now()}${path.extname(legacyFile.filename)}`,
+      contentType: legacyFile.contentType,
+      metadata: { userId: String(user._id), purpose: 'avatar' },
+    });
+    const migratedUser = await User.findOneAndUpdate(
+      { _id: user._id, avatarUrl: user.avatarUrl },
+      { $set: { avatarUrl: upload.url } },
+      { new: true }
+    ).select('fullName email phone dateOfBirth gender avatarUrl role').lean();
+
+    if (!migratedUser) {
+      await deleteGridFSFile(upload.id).catch(() => {});
+      return user;
+    }
+    return migratedUser;
+  } catch (error) {
+    if (upload?.id) await deleteGridFSFile(upload.id).catch(() => {});
+    console.warn('[migrateLegacyAvatarToGridFS] Không thể chuyển ảnh đại diện cũ:', error.message);
+    return user;
+  }
+}
 
 function validateProfile(payload) {
   if (!isNumberInRange(Number(payload.heightCm), 100, 250)) {
@@ -135,11 +182,12 @@ function checkGoalSafety(bmiCategory, goal, age, specialConditions = []) {
  */
 async function getProfile(req, res) {
   try {
-    const [user, profile, latestLog] = await Promise.all([
+    let [user, profile, latestLog] = await Promise.all([
       User.findById(req.user.id).select('fullName email phone dateOfBirth gender avatarUrl role').lean(),
       UserProfile.findOne({ user: req.user.id }).lean(),
       WeightLog.findOne({ user: req.user.id }).sort({ recordedDate: -1, loggedAt: -1 }).lean(),
     ]);
+    user = await migrateLegacyAvatarToGridFS(user);
     let resolvedProfile = profile;
     const metricsNeedBackfill = profile && (
       profile.healthMetrics?.bmi == null
@@ -481,43 +529,31 @@ async function updateAvatar(req, res) {
       return res.status(400).json({ message: 'Ảnh đại diện không hợp lệ, vui lòng chọn ảnh JPG hoặc PNG' });
     }
 
-    let avatarUrl = null;
+    const rawExt = path.extname(req.file.originalname || '').toLowerCase();
+    const extension = ['.jpg', '.jpeg', '.png', '.webp'].includes(rawExt)
+      ? rawExt
+      : (req.file.mimetype === 'image/png' ? '.png' : req.file.mimetype === 'image/webp' ? '.webp' : '.jpg');
+    const upload = await uploadBufferToGridFS(req.file.buffer, {
+      filename: `avatar-${req.user.id}-${Date.now()}${extension}`,
+      contentType: req.file.mimetype,
+      metadata: { userId: String(req.user.id), purpose: 'avatar' },
+    });
 
-    // 1. Nếu đã cấu hình Cloudinary đầy đủ, ưu tiên tải lên Cloudinary
-    if (isCloudinaryConfigured()) {
-      try {
-        avatarUrl = await uploadFileToCloudinary(
-          req.file,
-          process.env.CLOUDINARY_AVATAR_FOLDER || 'nutrilens/avatars'
-        );
-      } catch (cloudErr) {
-        console.warn('[updateAvatar] Tải lên Cloudinary thất bại, tự động chuyển sang lưu máy chủ cục bộ:', cloudErr.message);
+    let user;
+    try {
+      user = await User.findByIdAndUpdate(
+        req.user.id,
+        { $set: { avatarUrl: upload.url } },
+        { new: true, runValidators: true }
+      );
+      if (!user) {
+        await deleteGridFSFile(upload.id).catch(() => {});
+        return res.status(404).json({ message: 'Không tìm thấy tài khoản để cập nhật ảnh đại diện' });
       }
+    } catch (error) {
+      await deleteGridFSFile(upload.id).catch(() => {});
+      throw error;
     }
-
-    // 2. Nếu chưa cấu hình Cloudinary hoặc upload Cloudinary gặp sự cố, lưu vào thư mục tĩnh /uploads/avatars
-    if (!avatarUrl) {
-      const avatarDir = path.join(__dirname, '../../uploads/avatars');
-      if (!fs.existsSync(avatarDir)) {
-        fs.mkdirSync(avatarDir, { recursive: true });
-      }
-
-      const rawExt = path.extname(req.file.originalname || '').toLowerCase();
-      const ext = ['.jpg', '.jpeg', '.png', '.webp'].includes(rawExt)
-        ? rawExt
-        : (req.file.mimetype === 'image/png' ? '.png' : '.jpg');
-      const filename = String(req.user.id) + '-' + Date.now() + ext;
-      const filePath = path.join(avatarDir, filename);
-
-      fs.writeFileSync(filePath, req.file.buffer);
-      avatarUrl = '/uploads/avatars/' + filename;
-    }
-
-    const user = await User.findByIdAndUpdate(
-      req.user.id,
-      { $set: { avatarUrl } },
-      { new: true, runValidators: true }
-    );
 
     return res.status(200).json({
       message: 'Đã cập nhật ảnh đại diện thành công',

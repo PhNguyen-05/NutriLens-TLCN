@@ -7583,6 +7583,8 @@ td.fdm-td-center { text-align: center !important; }
 .ua-detail-like-toggle:hover:not(:disabled) { color: #bd3f58; }
 .ua-detail-like-toggle:focus-visible { border-radius: 3px; outline: 2px solid #91d1b7; outline-offset: 3px; }
 .ua-detail-like-toggle:disabled { cursor: wait; opacity: 0.7; }
+.ua-detail-like-count { display: inline-flex; align-items: center; gap: 7px; color: inherit; font: inherit; }
+.ua-detail-like-count .bi-heart-fill { color: #df6276; }
 .ua-favorite-error { margin: -8px 0 14px; color: #b4233c; font-size: 13px; }
 .ua-detail-cover { width: 100%; height: clamp(260px, 34vw, 430px); margin-bottom: 22px; border-radius: 7px; }
 .ua-detail-body { color: #526b60; font-size: 16px; line-height: 1.85; overflow-wrap: anywhere; }

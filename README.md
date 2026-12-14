@@ -49,13 +49,15 @@ Hệ thống sử dụng MongoDB với 18 collections, được tổ chức thà
 ## 🖼 Lưu trữ ảnh
 Ảnh blog và ảnh món ăn mới được lưu dạng nhị phân ngay trong document `blogposts` hoặc `foods` ở MongoDB Atlas (`imageData`, `imageContentType`). Các trường `imageUrl` giữ đường dẫn API để tải ảnh; luồng này không dùng GridFS hay lưu ảnh lên ổ đĩa backend. Ảnh blog và ảnh món ăn tối đa 5 MB.
 
+Ảnh đại diện người dùng được lưu trong GridFS trên MongoDB Atlas và tham chiếu bằng URL `/api/media/:id`, tránh phụ thuộc vào ổ đĩa tạm của máy chủ triển khai. Ảnh đại diện cũ còn trong `uploads/avatars` sẽ được chuyển sang GridFS khi người dùng mở hồ sơ; nếu tệp cũ đã bị máy chủ xóa thì cần tải ảnh lên lại.
+
 Các ảnh Cloudinary cũ trong blog có thể được chuyển vào document tương ứng bằng lệnh sau từ thư mục `backend`:
 
 ```bash
 npm run migrate:blog-images-to-mongo
 ```
 
-Lệnh tải từng ảnh Cloudinary công khai rồi cập nhật document `blogposts`; nó không xóa ảnh trên Cloudinary. Ảnh tải lên ở các phần khác của ứng dụng vẫn dùng Cloudinary và cần `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` và `CLOUDINARY_API_SECRET` trong `backend/.env`.
+Lệnh tải từng ảnh Cloudinary công khai rồi cập nhật document `blogposts`; nó không xóa ảnh trên Cloudinary. Ảnh người dùng gửi trong yêu cầu thêm món và một số luồng tải lên chưa chuyển sang MongoDB vẫn dùng Cloudinary, cần `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` và `CLOUDINARY_API_SECRET` trong `backend/.env`.
 
 Để chuyển ảnh món ăn cũ từ Cloudinary vào document `foods`, chạy lệnh này từ thư mục `backend`:
 
@@ -71,4 +73,4 @@ npm run migrate:food-images-to-mongo
 npm run migrate:uploads-to-cloudinary
 ```
 
-Lệnh cập nhật URL trong MongoDB và giữ các file local. Nếu thiếu file local, URL đó được giữ nguyên và script báo đường dẫn cần khôi phục. Các file GridFS chỉ bị xóa sau khi URL thay thế đã được lưu thành công; bucket chỉ được dọn khi không còn file GridFS nào.
+Lệnh cập nhật URL trong MongoDB và giữ các file local. Nếu thiếu file local, URL đó được giữ nguyên và script báo đường dẫn cần khôi phục. Các file GridFS cũ chỉ bị xóa sau khi URL thay thế đã được lưu thành công; bucket chỉ được dọn khi không còn file GridFS nào.

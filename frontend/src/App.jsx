@@ -43,10 +43,8 @@ function AdminRoute({ children }) {
 
 function ArticleDetailRoute() {
   const { user, accessToken } = useSelector((state) => state.auth)
-  if (!user || !accessToken) {
-    return <Navigate to="/articles" replace state={{ articleLoginRequired: true }} />
-  }
-  return isAdminUser(user) ? <Navigate to="/admin" replace /> : <ArticleDetailPage />
+  if (user && accessToken && isAdminUser(user)) return <Navigate to="/admin" replace />
+  return <ArticleDetailPage />
 }
 
 /**

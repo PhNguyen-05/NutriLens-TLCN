@@ -5,13 +5,11 @@ const AdminActionLog = require('../models/AdminActionLog');
 
 const BLOG_STATUSES = ['Nháp', 'Đã xuất bản', 'Đã ẩn', 'Đã xóa'];
 const AUTHOR_FIELDS = 'fullName role';
-const VIEWER_ID_PATTERN = /^guest:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const BLOG_VISIT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-function getLikeViewerId(req, guestViewerId) {
+function getLikeViewerId(req) {
   if (req.user?.id) return `user:${req.user.id}`;
-  const viewerId = String(guestViewerId || '').trim();
-  return VIEWER_ID_PATTERN.test(viewerId) ? viewerId : '';
+  return '';
 }
 
 function serializeBlogPost(post) {
@@ -287,7 +285,7 @@ async function getBlogAnalytics(req, res) {
 
 async function listPublishedBlogPosts(req, res) {
   try {
-    const viewerId = getLikeViewerId(req, req.query.viewerId);
+    const viewerId = getLikeViewerId(req);
     const query = BlogPost.find({ status: 'Đã xuất bản' })
       .populate('authorId', AUTHOR_FIELDS)
       .sort({ publishedAt: -1, createdAt: -1 });
@@ -310,7 +308,7 @@ async function getPublishedBlogPost(req, res) {
     const { id } = req.params;
     if (!mongoose.Types.ObjectId.isValid(id)) return invalidId(res);
 
-    const viewerId = getLikeViewerId(req, req.query.viewerId);
+    const viewerId = getLikeViewerId(req);
     const post = await BlogPost.findOne({ _id: id, status: 'Đã xuất bản' })
       .select(viewerId ? '+likedBy' : '')
       .lean();
@@ -368,7 +366,7 @@ async function incrementPublishedBlogView(req, res) {
 async function togglePublishedBlogPostLike(req, res) {
   try {
     const { id } = req.params;
-    const viewerId = getLikeViewerId(req, req.body?.viewerId);
+    const viewerId = getLikeViewerId(req);
     if (!mongoose.Types.ObjectId.isValid(id)) return invalidId(res);
     if (!viewerId) {
       return res.status(400).json({ message: 'Không thể xác định thiết bị yêu thích' });

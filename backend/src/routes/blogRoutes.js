@@ -14,7 +14,7 @@ const optionalAuth = requireAuth.optionalAuth;
 router.get('/', optionalAuth, listPublishedBlogPosts);
 router.get('/:id/image', getBlogPostImage);
 router.post('/:id/view', incrementPublishedBlogView);
-router.post('/:id/favorite', optionalAuth, togglePublishedBlogPostLike);
+router.post('/:id/favorite', requireAuth, togglePublishedBlogPostLike);
 router.get('/:id', optionalAuth, getPublishedBlogPost);
 
 module.exports = router;

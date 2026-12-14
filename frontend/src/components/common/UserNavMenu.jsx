@@ -19,10 +19,14 @@ export default function UserNavMenu() {
   const { user, handleLogout } = useAuth()
   const navigate = useNavigate()
   const [profileOpen, setProfileOpen] = useState(false)
+  const [avatarFailed, setAvatarFailed] = useState(false)
   const menuRef = useRef(null)
 
   const displayName = user?.fullName || 'Người dùng'
   const firstName = displayName.trim().split(/\s+/).slice(-1)[0] || 'Bạn'
+  const avatarUrl = resolveAvatarUrl(user?.avatarUrl)
+
+  useEffect(() => setAvatarFailed(false), [avatarUrl])
 
   // Tự động đóng dropdown khi click ra ngoài
   useEffect(() => {
@@ -48,8 +52,8 @@ export default function UserNavMenu() {
         type="button"
       >
         <span className="dashboard-avatar">
-          {user.avatarUrl ? (
-            <img src={resolveAvatarUrl(user.avatarUrl)} alt="Ảnh đại diện" />
+          {avatarUrl && !avatarFailed ? (
+            <img src={avatarUrl} alt="Ảnh đại diện" onError={() => setAvatarFailed(true)} />
           ) : (
             firstName.charAt(0).toUpperCase()
           )}
@@ -62,8 +66,8 @@ export default function UserNavMenu() {
         <div className="profile-dropdown" role="menu">
           <div className="profile-dropdown-header">
             <div className="profile-dropdown-avatar">
-              {user.avatarUrl ? (
-                <img src={resolveAvatarUrl(user.avatarUrl)} alt="Ảnh đại diện" />
+              {avatarUrl && !avatarFailed ? (
+                <img src={avatarUrl} alt="Ảnh đại diện" onError={() => setAvatarFailed(true)} />
               ) : (
                 firstName.charAt(0).toUpperCase()
               )}

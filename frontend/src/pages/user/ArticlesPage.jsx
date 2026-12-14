@@ -8,9 +8,6 @@ import { GuestHeader } from '../guest/GuestLandingPage'
 
 const PAGE_SIZE = 7
 const FAVORITES_PAGE_SIZE = 6
-const BLOG_VIEWER_STORAGE_KEY = 'nutrilens:blog-viewer-id'
-let fallbackBlogViewerId = ''
-
 function getDocumentNavigationType() {
   const navigationEntry = window.performance?.getEntriesByType?.('navigation')?.[0]
   if (navigationEntry?.type) return navigationEntry.type
@@ -27,27 +24,6 @@ function createBlogVisitId() {
     const random = Math.floor(Math.random() * 16)
     return (character === 'x' ? random : (random & 0x3) | 0x8).toString(16)
   })
-}
-
-function createBlogViewerId() {
-  const uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
-    const random = Math.floor(Math.random() * 16)
-    return (character === 'x' ? random : (random & 0x3) | 0x8).toString(16)
-  })
-  return `guest:${uuid}`
-}
-
-function getBlogViewerId() {
-  try {
-    const existing = window.localStorage.getItem(BLOG_VIEWER_STORAGE_KEY)
-    if (/^guest:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(existing || '')) return existing
-    const viewerId = createBlogViewerId()
-    window.localStorage.setItem(BLOG_VIEWER_STORAGE_KEY, viewerId)
-    return viewerId
-  } catch {
-    if (!fallbackBlogViewerId) fallbackBlogViewerId = createBlogViewerId()
-    return fallbackBlogViewerId
-  }
 }
 
 function formatDate(value) {
@@ -97,12 +73,8 @@ function ArticleCover({ article, className = '' }) {
 
 export default function ArticlesPage({ favoritesOnly = false }) {
   const { user, accessToken, handleLogout } = useAuth()
-  const location = useLocation()
   const navigate = useNavigate()
-  const [articleLoginNotice, setArticleLoginNotice] = useState(() => (
-    location.state?.articleLoginRequired ? 'Bạn cần đăng nhập để xem chi tiết bài viết.' : ''
-  ))
-  const [viewerId] = useState(getBlogViewerId)
+  const [articleLoginNotice, setArticleLoginNotice] = useState('')
   const [articles, setArticles] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
@@ -115,12 +87,6 @@ export default function ArticlesPage({ favoritesOnly = false }) {
   const [reloadToken, setReloadToken] = useState(0)
 
   useEffect(() => {
-    if (location.state?.articleLoginRequired) {
-      navigate(location.pathname, { replace: true, state: null })
-    }
-  }, [location.pathname, location.state, navigate])
-
-  useEffect(() => {
     if (!articleLoginNotice) return undefined
     const timer = window.setTimeout(() => setArticleLoginNotice(''), 5000)
     return () => window.clearTimeout(timer)
@@ -128,7 +94,7 @@ export default function ArticlesPage({ favoritesOnly = false }) {
 
   useEffect(() => {
     let cancelled = false
-    axiosInstance.get('/blog', { params: accessToken ? undefined : { viewerId } })
+    axiosInstance.get('/blog')
       .then(({ data }) => {
         if (!cancelled) setArticles(Array.isArray(data.data) ? data.data : [])
       })
@@ -139,7 +105,7 @@ export default function ArticlesPage({ favoritesOnly = false }) {
         if (!cancelled) setIsLoading(false)
       })
     return () => { cancelled = true }
-  }, [accessToken, reloadToken, viewerId])
+  }, [accessToken, reloadToken])
 
   function retryLoading() {
     setIsLoading(true)
@@ -205,10 +171,6 @@ export default function ArticlesPage({ favoritesOnly = false }) {
   }
 
   function openArticleDetail(articleId) {
-    if (!user || !accessToken) {
-      setArticleLoginNotice('Bạn cần đăng nhập để xem chi tiết bài viết.')
-      return
-    }
     navigate(`/articles/${articleId}`)
   }
 
@@ -242,9 +204,9 @@ export default function ArticlesPage({ favoritesOnly = false }) {
                   <label><i className="bi bi-search" /><input aria-label="Tìm theo tiêu đề hoặc nội dung bài viết" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Tìm theo tiêu đề hoặc nội dung bài viết..." /></label>
                   <button type="submit"><i className="bi bi-search" />Tìm kiếm</button>
                 </form>
-                <button className="ua-favorites-button" type="button" aria-label="Xem bài viết yêu thích" onClick={() => navigate('/articles/favorites')}>
+                {user && accessToken && <button className="ua-favorites-button" type="button" aria-label="Xem bài viết yêu thích" onClick={() => navigate('/articles/favorites')}>
                   <span>Bài viết yêu thích</span>
-                </button>
+                </button>}
               </div>
             </div>
           </div>
@@ -352,7 +314,7 @@ export function ArticleDetailPage() {
   const { articleId } = useParams()
   const location = useLocation()
   const { user, accessToken, handleLogout } = useAuth()
-  const [viewerId] = useState(getBlogViewerId)
+  const [articleLoginNotice, setArticleLoginNotice] = useState('')
   const [article, setArticle] = useState(null)
   const [related, setRelated] = useState([])
   const [loadError, setLoadError] = useState('')
@@ -364,12 +326,18 @@ export function ArticleDetailPage() {
   const reloadDecisionRef = useRef(null)
 
   useEffect(() => {
+    if (!articleLoginNotice) return undefined
+    const timer = window.setTimeout(() => setArticleLoginNotice(''), 5000)
+    return () => window.clearTimeout(timer)
+  }, [articleLoginNotice])
+
+  useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [articleId])
 
   useEffect(() => {
     let cancelled = false
-    axiosInstance.get(`/blog/${articleId}`, { params: accessToken ? undefined : { viewerId } })
+    axiosInstance.get(`/blog/${articleId}`)
       .then(({ data }) => {
         if (cancelled) return
         setArticle(data.data)
@@ -384,7 +352,7 @@ export function ArticleDetailPage() {
       })
       .catch(() => {})
     return () => { cancelled = true }
-  }, [accessToken, articleId, reloadToken, viewerId])
+  }, [accessToken, articleId, reloadToken])
 
   const loadedArticleId = article?._id
   useEffect(() => {
@@ -494,11 +462,14 @@ export function ArticleDetailPage() {
   }
 
   async function toggleFavorite() {
-    if (isSavingLike || !articleReady) return
+    if (isSavingLike || !articleReady || !accessToken) {
+      if (!accessToken) setArticleLoginNotice('Đăng nhập để yêu thích bài viết này.')
+      return
+    }
     setIsSavingLike(true)
     setFavoriteError('')
     try {
-      const { data } = await axiosInstance.post(`/blog/${articleId}/favorite`, accessToken ? {} : { viewerId })
+      const { data } = await axiosInstance.post(`/blog/${articleId}/favorite`)
       setIsLiked(Boolean(data.data.isLiked))
       setArticle((current) => current ? { ...current, likeCount: data.data.likeCount } : current)
     } catch (error) {
@@ -510,7 +481,17 @@ export function ArticleDetailPage() {
 
   return (
     <div className="dashboard-shell ua-shell">
-      <UserHeader user={user} onLogout={handleLogout} isActive />
+      {user && accessToken
+        ? <UserHeader user={user} onLogout={handleLogout} isActive />
+        : <GuestHeader activePage="articles" onRequireLogin={setArticleLoginNotice} />}
+      {articleLoginNotice && (!user || !accessToken) && (
+        <div className="ua-article-login-notice" role="status" aria-live="polite">
+          <i className="bi bi-lock-fill" aria-hidden="true" />
+          <span>{articleLoginNotice}</span>
+          <Link to="/login">Đăng nhập</Link>
+          <button type="button" onClick={() => setArticleLoginNotice('')} aria-label="Đóng thông báo"><i className="bi bi-x-lg" /></button>
+        </div>
+      )}
       <main className="ua-detail-main">
         <div className="ua-detail-wrap">
           <Link className="ua-detail-back" to="/articles"><i className="bi bi-arrow-left" />Tất cả bài viết</Link>
@@ -524,17 +505,22 @@ export function ArticleDetailPage() {
                 <div className="ua-detail-meta">
                   <span><i className="bi bi-calendar3" />{formatDate(article.publishedAt || article.createdAt)}</span>
                   <span><i className="bi bi-eye" />{formatCount(article.viewCount)} lượt xem</span>
-                  <button
-                    className={`ua-detail-like-toggle${isLiked ? ' is-liked' : ''}`}
-                    type="button"
-                    aria-label={isLiked ? 'Bỏ yêu thích bài viết' : 'Thêm bài viết vào yêu thích'}
-                    aria-pressed={isLiked}
-                    disabled={isSavingLike}
-                    onClick={toggleFavorite}
-                  >
-                    <i className={`bi ${isLiked ? 'bi-heart-fill' : 'bi-heart'}`} />
-                    {formatCount(article.likeCount)} lượt thích
-                  </button>
+                  {user && accessToken
+                    ? <button
+                        className={`ua-detail-like-toggle${isLiked ? ' is-liked' : ''}`}
+                        type="button"
+                        aria-label={isLiked ? 'Bỏ yêu thích bài viết' : 'Thêm bài viết vào yêu thích'}
+                        aria-pressed={isLiked}
+                        disabled={isSavingLike}
+                        onClick={toggleFavorite}
+                      >
+                        <i className={`bi ${isLiked ? 'bi-heart-fill' : 'bi-heart'}`} />
+                        {formatCount(article.likeCount)} lượt thích
+                      </button>
+                    : <span className="ua-detail-like-count" aria-label={`${formatCount(article.likeCount)} lượt thích`}>
+                        <i className="bi bi-heart-fill" />
+                        {formatCount(article.likeCount)} lượt thích
+                      </span>}
                 </div>
                 {favoriteError && <p className="ua-favorite-error" role="alert">{favoriteError}</p>}
                 <ArticleCover article={article} className="ua-detail-cover" />
@@ -570,7 +556,7 @@ export function ArticleDetailPage() {
           </>}
         </div>
       </main>
-      <UserFooter />
+      <UserFooter isGuest={!user || !accessToken} onRequireLogin={setArticleLoginNotice} />
     </div>
   )
 }

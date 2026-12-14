@@ -119,6 +119,8 @@ export default function HealthProfilePage() {
         ])
         if (!isActive) return
 
+        if (data.user) dispatch(userUpdated(data.user))
+
         if (data.baselineStatus) {
           setBaselineStatus(data.baselineStatus)
         }

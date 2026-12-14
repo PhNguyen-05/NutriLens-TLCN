@@ -142,7 +142,7 @@ export function GuestHeader({ activePage, onRequireLogin }) {
   )
 }
 
-function GuestArticleCard({ article, preview, onRequireLogin }) {
+function GuestArticleCard({ article, preview }) {
   const href = article?._id ? `/articles/${article._id}` : '/articles'
   const title = article?.title || preview.title
   const image = resolveMediaUrl(article?.imageUrl) || preview.image
@@ -151,14 +151,7 @@ function GuestArticleCard({ article, preview, onRequireLogin }) {
   const published = articleDate(article, preview)
 
   return (
-    <Link
-      className="guest-article-card"
-      to={href}
-      onClick={(event) => {
-        event.preventDefault()
-        onRequireLogin('Bạn cần đăng nhập để xem chi tiết bài viết.')
-      }}
-    >
+    <Link className="guest-article-card" to={href}>
       <img className="guest-article-image" src={image} alt="" loading="lazy" />
       <div className="guest-article-copy">
         <div className="guest-article-meta">
@@ -317,7 +310,7 @@ export default function GuestLandingPage() {
           </div>
           <div className="guest-article-grid">
             {visibleArticles.map(({ preview, article }) => (
-              <GuestArticleCard key={article?._id || preview.title} article={article} preview={preview} onRequireLogin={requireLogin} />
+              <GuestArticleCard key={article?._id || preview.title} article={article} preview={preview} />
             ))}
           </div>
         </section>

@@ -22,4 +22,34 @@ function getMediaObjectId(value) {
   return match ? new mongoose.Types.ObjectId(match[1]) : null;
 }
 
-module.exports = { getBucket, getMediaObjectId };
+function uploadBufferToGridFS(buffer, { filename, contentType, metadata = {} } = {}) {
+  if (!Buffer.isBuffer(buffer)) {
+    return Promise.reject(new Error('Tệp tải lên không có dữ liệu hợp lệ'));
+  }
+
+  const bucket = getBucket();
+  const uploadStream = bucket.openUploadStream(filename || 'upload', {
+    contentType: contentType || 'application/octet-stream',
+    metadata: {
+      ...metadata,
+      contentType: contentType || 'application/octet-stream',
+    },
+  });
+
+  return new Promise((resolve, reject) => {
+    uploadStream.once('error', reject);
+    uploadStream.once('finish', () => {
+      const id = uploadStream.id.toString();
+      resolve({ id, url: `/api/media/${id}` });
+    });
+    uploadStream.end(buffer);
+  });
+}
+
+async function deleteGridFSFile(fileId) {
+  if (!mongoose.Types.ObjectId.isValid(String(fileId || ''))) return false;
+  await getBucket().delete(new mongoose.Types.ObjectId(String(fileId)));
+  return true;
+}
+
+module.exports = { getBucket, getMediaObjectId, uploadBufferToGridFS, deleteGridFSFile };
