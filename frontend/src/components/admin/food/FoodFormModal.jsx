@@ -13,6 +13,7 @@ import {
   calcServingNutrients,
   nutrientPercent,
 } from './foodConstants'
+import { evaluateCalorieMacroDiscrepancy } from '../../../utils/calorieValidator'
 
 export default function FoodFormModal({
   mode,
@@ -157,29 +158,18 @@ export default function FoodFormModal({
   const servingNutrients = calcServingNutrients(form)
   const pct = nutrientPercent(form)
 
-  // Tính toán nhiệt lượng theo Atwater 4P + 4C + 9F
+  // Tính toán nhiệt lượng theo Atwater 4P + 4C + 9F (đồng nhất ngưỡng chuẩn với BE: > 30% và > 30 kcal)
   const calcMacroKcal = useMemo(() => {
-    const p = parseFloat(form.protein) || 0
-    const c = parseFloat(form.carbs) || 0
-    const f = parseFloat(form.fat) || 0
-    const total = Math.round(p * 4 + c * 4 + f * 9)
-    const totalGrams = +(p + c + f).toFixed(1)
-    const userCal = parseFloat(form.calories)
-    let discrepancyPercent = 0
-    let isDiscrepancySignificant = false
-
-    if (total > 0 && Number.isFinite(userCal) && userCal >= 0) {
-      const diff = Math.abs(userCal - total)
-      discrepancyPercent = Math.round((diff / Math.max(total, userCal)) * 100)
-      // Lệch > 25% và chênh lệch tuyệt đối > 30 kcal
-      isDiscrepancySignificant = discrepancyPercent > 25 && diff > 30
-    } else if (total === 0 && Number.isFinite(userCal) && userCal > 30) {
-      isDiscrepancySignificant = true
-      discrepancyPercent = 100
-    }
+    const { theoKcal, totalGrams, discrepancyPercent, isDiscrepancySignificant } =
+      evaluateCalorieMacroDiscrepancy({
+        calories: form.calories,
+        protein: form.protein,
+        carbs: form.carbs,
+        fat: form.fat,
+      })
 
     return {
-      kcal: total,
+      kcal: theoKcal,
       totalGrams,
       discrepancyPercent,
       isDiscrepancySignificant,

@@ -4953,7 +4953,7 @@ input[type='password']::-webkit-strong-password-auto-fill-button {
   border: 1px solid #a7f3d0;
 }
 
-/* ── Chu kỳ cân nặng 14 ngày & Khoảng ân hạn 24 giờ ── */
+/* ── Chu kỳ cân nặng 14 ngày & Thời gian cho phép sửa nhầm 24 giờ ── */
 .hp-baseline-chip {
   margin-left: 8px;
   font-size: 11px;

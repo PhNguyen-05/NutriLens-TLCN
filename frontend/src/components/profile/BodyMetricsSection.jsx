@@ -53,7 +53,7 @@ export default function BodyMetricsSection({
             )}
             {baselineStatus?.inGracePeriod && (
               <span className="hp-baseline-chip hp-baseline-chip--grace">
-                <i className="bi bi-clock-history" /> Ân hạn sửa nhầm (Còn {baselineStatus.hoursRemainingInGrace}h)
+                <i className="bi bi-clock-history" /> Cho phép sửa nhầm (Còn {baselineStatus.hoursRemainingInGrace}h)
               </span>
             )}
           </label>
@@ -73,12 +73,12 @@ export default function BodyMetricsSection({
         </div>
       </div>
 
-      {/* Thông báo chu kỳ dinh dưỡng 14 ngày & Ân hạn 24 giờ */}
+      {/* Thông báo chu kỳ dinh dưỡng 14 ngày & Thời gian cho phép sửa nhầm 24 giờ */}
       {baselineStatus?.inGracePeriod && (
         <div className="hp-baseline-notice hp-baseline-notice--grace">
           <i className="bi bi-clock-history" />
           <div>
-            <strong>Khoảng ân hạn sửa nhầm (Còn {baselineStatus.hoursRemainingInGrace} giờ)</strong>
+            <strong>Thời gian cho phép sửa nhầm (Còn {baselineStatus.hoursRemainingInGrace} giờ)</strong>
             <p>
               Bạn có thể chỉnh sửa lại cân nặng mốc nếu vừa nhập nhầm. Sau 24 giờ đầu, chỉ số mốc này sẽ được khóa trong 14 ngày để đánh giá kết quả dinh dưỡng.
             </p>

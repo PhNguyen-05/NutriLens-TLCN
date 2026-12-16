@@ -314,7 +314,7 @@ async function saveProfile(req, res) {
 
     const lockStatus = computeBaselineLockStatus(existingProfile);
 
-    // ── Ràng buộc bảo lưu mốc cân nặng 14 ngày & ân hạn 24 giờ ──
+    // ── Ràng buộc bảo lưu mốc cân nặng 14 ngày & cho phép sửa nhầm 24 giờ ──
     if (!isFirstSetup && weightChanged) {
       if (lockStatus.isLocked) {
         return res.status(400).json({
@@ -337,7 +337,7 @@ async function saveProfile(req, res) {
       weightDateUpdates.currentWeightRecordedDate = today;
       weightDateUpdates.baselineWeightUpdatedAt = now;
     } else if (weightChanged && lockStatus.inGracePeriod) {
-      // Trong khoảng ân hạn 24 giờ: cập nhật lại bản ghi WeightLog đầu tiên để đồng bộ
+      // Trong thời gian cho phép sửa nhầm 24 giờ đầu: cập nhật lại bản ghi WeightLog đầu tiên để đồng bộ
       const baselineDate = toUtcDateOnly(existingProfile.currentWeightRecordedDate) || today;
       await WeightLog.findOneAndUpdate(
         { user: req.user.id, recordedDate: baselineDate },

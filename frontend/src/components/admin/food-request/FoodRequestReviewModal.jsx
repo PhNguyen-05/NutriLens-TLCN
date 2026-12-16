@@ -5,6 +5,7 @@ import {
   getImageUrl,
   formatDateDisplay,
 } from './foodRequestConstants'
+import { evaluateCalorieMacroDiscrepancy } from '../../../utils/calorieValidator'
 
 export default function FoodRequestReviewModal({
   requestId,
@@ -87,32 +88,24 @@ export default function FoodRequestReviewModal({
     }
   }
 
-  // Macro percentage calculation & discrepancy checking
+  // Macro percentage calculation & discrepancy checking (đồng nhất ngưỡng chuẩn với BE: > 30% và > 30 kcal)
   const macroStats = useMemo(() => {
-    const p = parseFloat(form.protein) || 0
-    const f = parseFloat(form.fat) || 0
-    const c = parseFloat(form.carbs) || 0
-    const totalEnergy = Math.round(p * 4 + f * 9 + c * 4)
-    const userCal = parseFloat(form.calories)
-
-    let discrepancyPercent = 0
-    let isDiscrepancySignificant = false
-
-    if (totalEnergy > 0 && Number.isFinite(userCal) && userCal >= 0) {
-      const diff = Math.abs(userCal - totalEnergy)
-      discrepancyPercent = Math.round((diff / Math.max(totalEnergy, userCal)) * 100)
-      isDiscrepancySignificant = discrepancyPercent > 25 && diff > 30
-    } else if (totalEnergy === 0 && Number.isFinite(userCal) && userCal > 30) {
-      isDiscrepancySignificant = true
-      discrepancyPercent = 100
-    }
-
-    const pctP = totalEnergy ? Math.round(((p * 4) / totalEnergy) * 100) : 0
-    const pctF = totalEnergy ? Math.round(((f * 9) / totalEnergy) * 100) : 0
-    const pctC = totalEnergy ? Math.round(((c * 4) / totalEnergy) * 100) : 0
+    const {
+      theoKcal,
+      discrepancyPercent,
+      isDiscrepancySignificant,
+      pctP,
+      pctF,
+      pctC,
+    } = evaluateCalorieMacroDiscrepancy({
+      calories: form.calories,
+      protein: form.protein,
+      fat: form.fat,
+      carbs: form.carbs,
+    })
 
     return {
-      totalEnergy,
+      totalEnergy: theoKcal,
       discrepancyPercent,
       isDiscrepancySignificant,
       p: pctP,

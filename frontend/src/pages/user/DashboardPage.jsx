@@ -169,7 +169,7 @@ function HealthMetricsPanel({ profile, loading, onQuickLog, baselineStatus }) {
         </span>
       </p>
 
-      {/* Thông báo chu kỳ 14 ngày hoặc ân hạn */}
+      {/* Thông báo chu kỳ 14 ngày hoặc thời gian cho phép sửa nhầm 24 giờ */}
       {baselineStatus?.canReviewMilestone && (
         <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '10px', background: '#ecfdf5', border: '1.5px solid #10b981', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
           <div style={{ fontSize: '0.84rem', color: '#065f46' }}>
