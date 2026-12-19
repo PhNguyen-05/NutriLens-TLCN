@@ -7,7 +7,10 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:node": "node --test test/*.test.js",
     "dev": "nodemon ./src/server.js",
     "start": "nodemon ./src/server.js",
     "seed:admin": "node ./scripts/seedAdmin.js",
@@ -47,6 +50,7 @@
     "@babel/preset-env": "^8.0.2",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "jest": "^30.5.2",
     "nodemon": "^3.1.14"
   },
   "allowScripts": {
