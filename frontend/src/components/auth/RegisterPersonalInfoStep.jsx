@@ -1,7 +1,7 @@
-import { useRef } from 'react'
 import PasswordInput from './PasswordInput'
 import LoadingButton from '../common/LoadingButton'
 import GoogleAuthButton from './GoogleAuthButton'
+import DateInputDdMmYyyy from '../common/DateInputDdMmYyyy'
 
 const GENDER_OPTIONS = [
   { value: '', label: 'Chọn giới tính' },
@@ -16,6 +16,7 @@ const GENDER_OPTIONS = [
 export default function RegisterPersonalInfoStep({
   form,
   onChange,
+  onDobValidityChange,
   onSubmit,
   medicalConfirmed,
   onMedicalConfirmChange,
@@ -24,7 +25,7 @@ export default function RegisterPersonalInfoStep({
   onClearFormError,
   onGoogleError,
 }) {
-  const dobInputRef = useRef(null)
+  const maxDobIso = new Date().toLocaleDateString('sv-SE')
 
   return (
     <>
@@ -93,27 +94,21 @@ export default function RegisterPersonalInfoStep({
             <label htmlFor="reg-dob" className="form-label">
               Ngày sinh
             </label>
-            <div className="input-group">
-              <span
-                className="input-group-text"
-                style={{ cursor: 'pointer' }}
-                onClick={() => dobInputRef.current?.showPicker?.()}
-                title="Mở lịch chọn ngày sinh"
-              >
-                <i className="bi bi-calendar3" aria-hidden="true" />
-              </span>
-              <input
-                ref={dobInputRef}
-                id="reg-dob"
-                name="dateOfBirth"
-                type="date"
-                className="form-control"
-                value={form.dateOfBirth}
-                onChange={onChange}
-                min="1900-01-01"
-                max={new Date().toISOString().split('T')[0]}
-              />
-            </div>
+            <DateInputDdMmYyyy
+              id="reg-dob"
+              name="dateOfBirth"
+              value={form.dateOfBirth}
+              min="1900-01-01"
+              max={maxDobIso}
+              allowEmpty
+              revertOnBlur={false}
+              pickerPosition="left"
+              className="nl-date-input--bs"
+              placeholder="dd/mm/yyyy"
+              title="Ngày sinh (dd/mm/yyyy)"
+              onValidityChange={onDobValidityChange}
+              onChange={(iso) => onChange({ target: { name: 'dateOfBirth', value: iso } })}
+            />
           </div>
 
           <div className="col-sm-6 col-12">

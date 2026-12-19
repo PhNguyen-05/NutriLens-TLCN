@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import axiosInstance from '../../api/axiosInstance'
 import FoodRequestReviewModal from '../../components/admin/food-request/FoodRequestReviewModal'
 import FoodRequestRejectModal from '../../components/admin/food-request/FoodRequestRejectModal'
@@ -10,12 +10,20 @@ import {
   Toast,
 } from '../../components/admin/food-request/foodRequestConstants'
 
-export default function FoodRequestManagementPage() {
+const AUTO_SYNC_INTERVAL_MS = 10000
+
+export default function FoodRequestManagementPage({ onSummaryChange }) {
   const [requests, setRequests] = useState([])
   const [summary, setSummary] = useState({ total: 0, pending: 0, approved: 0, rejected: 0 })
   const [pagination, setPagination] = useState({ page: 1, limit: PAGE_SIZE, total: 0, totalPages: 1 })
   const [loading, setLoading] = useState(true)
   const [listError, setListError] = useState('')
+  const requestSeqRef = useRef(0)
+  const onSummaryChangeRef = useRef(onSummaryChange)
+
+  useEffect(() => {
+    onSummaryChangeRef.current = onSummaryChange
+  }, [onSummaryChange])
 
   // Filters
   const [search, setSearch] = useState('')
@@ -35,10 +43,13 @@ export default function FoodRequestManagementPage() {
     setToast({ message, type })
   }
 
-  // Load food requests
-  const loadRequests = useCallback(async () => {
-    setLoading(true)
-    setListError('')
+  // Load food requests (hỗ trợ silent polling để đồng bộ khi user xóa yêu cầu)
+  const loadRequests = useCallback(async ({ silent = false } = {}) => {
+    const seq = ++requestSeqRef.current
+    if (!silent) {
+      setLoading(true)
+      setListError('')
+    }
     try {
       const { data } = await axiosInstance.get('/admin/food-requests', {
         params: {
@@ -49,20 +60,51 @@ export default function FoodRequestManagementPage() {
           limit: PAGE_SIZE,
         },
       })
+      if (seq !== requestSeqRef.current) return
+      const nextSummary = data.summary || { total: 0, pending: 0, approved: 0, rejected: 0 }
+      const nextPagination = data.pagination || { page: 1, limit: PAGE_SIZE, total: 0, totalPages: 1 }
       setRequests(data.data || [])
-      setSummary(data.summary || { total: 0, pending: 0, approved: 0, rejected: 0 })
-      setPagination(data.pagination || { page: 1, limit: PAGE_SIZE, total: 0, totalPages: 1 })
+      setSummary(nextSummary)
+      setPagination(nextPagination)
+      onSummaryChangeRef.current?.(nextSummary)
+      if (nextPagination.totalPages > 0 && page > nextPagination.totalPages) {
+        setPage(nextPagination.totalPages)
+      }
     } catch (err) {
-      setListError(err.response?.data?.message || 'Không thể tải danh sách yêu cầu bổ sung món')
+      if (seq !== requestSeqRef.current) return
+      if (!silent) {
+        setListError(err.response?.data?.message || 'Không thể tải danh sách yêu cầu bổ sung món')
+      }
     } finally {
-      setLoading(false)
+      if (!silent && seq === requestSeqRef.current) {
+        setLoading(false)
+      }
     }
   }, [search, statusFilter, sortBy, page])
 
   useEffect(() => {
-    const timer = setTimeout(loadRequests, search ? 300 : 0)
+    const timer = setTimeout(() => {
+      loadRequests()
+    }, search ? 300 : 0)
     return () => clearTimeout(timer)
   }, [loadRequests, search])
+
+  // Tự động đồng bộ danh sách khi quay lại tab hoặc định kỳ mỗi 10s
+  useEffect(() => {
+    const syncSilently = () => {
+      if (document.visibilityState === 'visible') {
+        loadRequests({ silent: true })
+      }
+    }
+    const intervalId = window.setInterval(syncSilently, AUTO_SYNC_INTERVAL_MS)
+    window.addEventListener('focus', syncSilently)
+    document.addEventListener('visibilitychange', syncSilently)
+    return () => {
+      window.clearInterval(intervalId)
+      window.removeEventListener('focus', syncSilently)
+      document.removeEventListener('visibilitychange', syncSilently)
+    }
+  }, [loadRequests])
 
   // Handlers for modal callbacks
   const handleApprovedSuccess = (msg) => {
@@ -77,6 +119,13 @@ export default function FoodRequestManagementPage() {
     showToast(msg, 'success')
     loadRequests()
   }
+
+  const handleRequestNotFound = useCallback((msg) => {
+    setReviewRequestId(null)
+    setRejectTarget(null)
+    showToast(msg || 'Yêu cầu không tồn tại hoặc đã bị người dùng xóa', 'error')
+    loadRequests({ silent: true })
+  }, [loadRequests])
 
   // Range info for pagination
   const startIdx = (pagination.page - 1) * pagination.limit + 1
@@ -190,7 +239,7 @@ export default function FoodRequestManagementPage() {
         <button
           type="button"
           className="frm-btn frm-btn--detail"
-          onClick={loadRequests}
+          onClick={() => loadRequests()}
           title="Tải lại danh sách"
           style={{ height: 38 }}
         >
@@ -451,6 +500,7 @@ export default function FoodRequestManagementPage() {
             setReviewRequestId(null)
             setRejectTarget(target)
           }}
+          onNotFound={handleRequestNotFound}
         />
       )}
 
@@ -460,6 +510,7 @@ export default function FoodRequestManagementPage() {
           request={rejectTarget}
           onClose={() => setRejectTarget(null)}
           onRejected={handleRejectedSuccess}
+          onNotFound={handleRequestNotFound}
         />
       )}
 

@@ -1,5 +1,8 @@
+import DateInputDdMmYyyy from '../common/DateInputDdMmYyyy'
 import {
+  EXERCISE_FALLBACK_IMAGES,
   formatDateShort,
+  getExerciseThumbnail,
   getMinDateStr,
   getTodayStr,
 } from '../../constants/exerciseConstants'
@@ -15,6 +18,7 @@ const PERIOD_BUTTONS = [
 
 export default function ExerciseHistoryTab({
   logs = [],
+  exercises = [],
   loadingLogs = false,
   period = '7d',
   onPeriodChange,
@@ -51,25 +55,27 @@ export default function ExerciseHistoryTab({
 
         {period === 'custom' && (
           <div className="ex-date-range">
-            <label>
-              Từ&nbsp;
-              <input
-                type="date"
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span>Từ</span>
+              <DateInputDdMmYyyy
                 min={getMinDateStr(365)}
                 value={customStart}
                 max={customEnd || todayStr}
-                onChange={(e) => onCustomStartChange(e.target.value)}
+                onChange={(val) => onCustomStartChange(val)}
+                className="nl-date-input--compact"
+                ariaLabel="Từ ngày"
               />
             </label>
             <span>—</span>
-            <label>
-              Đến&nbsp;
-              <input
-                type="date"
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span>Đến</span>
+              <DateInputDdMmYyyy
                 value={customEnd}
                 min={customStart}
                 max={todayStr}
-                onChange={(e) => onCustomEndChange(e.target.value)}
+                onChange={(val) => onCustomEndChange(val)}
+                className="nl-date-input--compact"
+                ariaLabel="Đến ngày"
               />
             </label>
           </div>
@@ -134,13 +140,28 @@ export default function ExerciseHistoryTab({
         </div>
       ) : (
         <div className="ex-log-list">
-          {logs.map((log) => (
-            <article key={log._id} className="fd-panel ex-log-row">
-              <div className="ex-log-left">
-                <div className="ex-log-icon">
-                  <i className="bi bi-lightning-fill" />
-                </div>
-                <div className="ex-log-info">
+          {logs.map((log) => {
+            const matchedEx = exercises.find((ex) => String(ex._id) === String(log.exerciseId))
+            const resolvedCategory = log.category || matchedEx?.category || 'cardio'
+            const thumbSrc = getExerciseThumbnail({
+              imageUrl: log.imageUrl || matchedEx?.imageUrl,
+              category: resolvedCategory,
+            })
+            return (
+              <article key={log._id} className="fd-panel ex-log-row">
+                <div className="ex-log-left">
+                  <img
+                    src={thumbSrc}
+                    alt={log.exerciseName}
+                    className="ex-log-thumb"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null
+                      e.currentTarget.src =
+                        EXERCISE_FALLBACK_IMAGES[resolvedCategory] || EXERCISE_FALLBACK_IMAGES.cardio
+                    }}
+                  />
+                  <div className="ex-log-info">
                   <div className="ex-log-top">
                     <strong>{log.exerciseName}</strong>
                     <span className="ex-log-date">
@@ -196,8 +217,9 @@ export default function ExerciseHistoryTab({
                   </button>
                 </div>
               </div>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
       )}
     </section>

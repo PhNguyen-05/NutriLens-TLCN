@@ -1,4 +1,5 @@
 import React, { useMemo, useState, useRef } from 'react'
+import { isoToDdMmYyyy } from '../../utils/dateFormat'
 
 export default function EnergyTrendChart({ daily = [], calorieTarget = 2000, kpi = {} }) {
   const [energyTooltip, setEnergyTooltip] = useState(null)
@@ -280,12 +281,12 @@ export default function EnergyTrendChart({ daily = [], calorieTarget = 2000, kpi
           {energyTooltip && (
             <g
               transform={`translate(${Math.min(
-                Math.max(energyTooltip.x - 75, 10),
-                energyChartConfig.width - 165
+                Math.max(energyTooltip.x - 85, 10),
+                energyChartConfig.width - 185
               )}, ${Math.max(energyTooltip.y - 95, 10)})`}
             >
               <rect
-                width="155"
+                width="175"
                 height="82"
                 rx="8"
                 fill="#0f172a"
@@ -293,7 +294,11 @@ export default function EnergyTrendChart({ daily = [], calorieTarget = 2000, kpi
                 filter="drop-shadow(0 4px 12px rgba(0,0,0,0.25))"
               />
               <text x="12" y="19" fill="#94a3b8" fontSize="10.5" fontWeight="600">
-                {energyTooltip.data.dayLabel} ({energyTooltip.data.formattedDate})
+                {energyTooltip.data.dayLabel} (
+                {energyTooltip.data.date
+                  ? isoToDdMmYyyy(energyTooltip.data.date)
+                  : energyTooltip.data.formattedDate}
+                )
               </text>
               <text x="12" y="37" fill="#34d399" fontSize="11" fontWeight="700">
                 Nạp: {energyTooltip.data.caloriesIn.toLocaleString()} kcal

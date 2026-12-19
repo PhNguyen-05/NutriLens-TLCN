@@ -1,3 +1,9 @@
+import {
+  formatDateInputMask,
+  isoToDdMmYyyy,
+  parseDdMmYyyyToIso,
+} from '../utils/dateFormat'
+
 /** Regex số điện thoại Việt Nam: bắt đầu 0, đủ 10 chữ số */
 export const PHONE_RE = /^0\d{9}$/
 
@@ -267,59 +273,26 @@ export function getLocalDateValue() {
 }
 
 export function formatLogDate(date) {
-  const dateStr = typeof date === 'string' ? date.slice(0, 10) : date
-  return new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(
-    new Date(`${dateStr}T00:00:00`)
-  )
+  if (!date) return ''
+  const dateStr = typeof date === 'string' ? date.slice(0, 10) : date.toISOString().slice(0, 10)
+  return isoToDdMmYyyy(dateStr) || dateStr
 }
 
-/** Chuyển ISO YYYY-MM-DD sang định dạng hiển thị dd/mm/yyyy */
+/** Chuyển ISO YYYY-MM-DD sang định dạng hiển thị dd-mm-yyyy */
 export function isoToDisplayDate(iso) {
-  if (!iso || typeof iso !== 'string') return ''
-  const parts = iso.slice(0, 10).split('-')
-  if (parts.length !== 3) return ''
-  const [y, m, d] = parts
-  if (!y || !m || !d) return ''
-  return `${d.padStart(2, '0')}/${m.padStart(2, '0')}/${y}`
+  return isoToDdMmYyyy(iso)
 }
 
-/** Chuyển định dạng người dùng nhập dd/mm/yy hoặc dd/mm/yyyy sang ISO YYYY-MM-DD */
+/** Chuyển định dạng người dùng nhập dd-mm-yy hoặc dd-mm-yyyy sang ISO YYYY-MM-DD */
 export function parseDobToIso(input) {
-  if (!input || typeof input !== 'string') return ''
-  const parts = input.trim().split('/')
-  if (parts.length !== 3) return ''
-  let [d, m, y] = parts.map((p) => p.trim())
-  if (!d || !m || !y) return ''
-
-  const day = parseInt(d, 10)
-  const month = parseInt(m, 10)
-  let year = parseInt(y, 10)
-
-  if (isNaN(day) || isNaN(month) || isNaN(year)) return ''
-
-  // Hỗ trợ cả 2 chữ số (yy) và 4 chữ số (yyyy)
-  if (y.length === 2) {
-    const curYear = new Date().getFullYear()
-    const curCentury = Math.floor(curYear / 100) * 100
-    const cutoff = curYear % 100
-    year = year <= cutoff ? curCentury + year : curCentury - 100 + year
-  } else if (y.length !== 4) {
-    return ''
-  }
-
-  if (month < 1 || month > 12) return ''
-  if (day < 1 || day > 31) return ''
-  if (year < 1900 || year > new Date().getFullYear()) return ''
-
-  // Kiểm tra số ngày thực tế trong tháng
-  const maxDays = new Date(year, month, 0).getDate()
-  if (day > maxDays) return ''
-
-  const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-  if (iso > getLocalDateValue()) return ''
-
-  return iso
+  return parseDdMmYyyyToIso(input, {
+    allowTwoDigitYear: true,
+    minIso: '1900-01-01',
+    maxIso: getLocalDateValue(),
+  })
 }
+
+export { formatDateInputMask }
 
 export function formatLogTime(timeVal) {
   if (!timeVal) return ''

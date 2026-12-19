@@ -3,6 +3,8 @@
  * Các hằng số, danh mục và hàm tiện ích chuẩn hóa cho Phân hệ Luyện tập (Exercise System)
  */
 
+import { isoToDdMmYyyy } from '../utils/dateFormat'
+
 export const EXERCISE_FALLBACK_IMAGES = {
   cardio: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=700&q=80',
   strength: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=80',
@@ -109,10 +111,11 @@ export function validateDateTime(date, time) {
 export function formatDateShort(dateStr) {
   if (!dateStr) return '—'
   try {
-    return new Intl.DateTimeFormat('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' })
+    const weekday = new Intl.DateTimeFormat('vi-VN', { weekday: 'short' })
       .format(new Date(`${dateStr}T12:00:00`))
+    return `${weekday}, ${isoToDdMmYyyy(dateStr)}`
   } catch {
-    return dateStr
+    return isoToDdMmYyyy(dateStr) || dateStr
   }
 }
 

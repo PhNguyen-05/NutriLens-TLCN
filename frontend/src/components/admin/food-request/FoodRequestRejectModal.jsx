@@ -6,6 +6,7 @@ export default function FoodRequestRejectModal({
   request,
   onClose,
   onRejected,
+  onNotFound,
 }) {
   const isReopenRequest = request.requestType === 'reopen'
   const [reason, setReason] = useState('')
@@ -39,7 +40,12 @@ export default function FoodRequestRejectModal({
           : 'Đã từ chối yêu cầu bổ sung món ăn thành công'
       )
     } catch (err) {
-      setErrorMsg(err.response?.data?.message || 'Thao tác thất bại, vui lòng thử lại')
+      const msg = err.response?.data?.message || 'Thao tác thất bại, vui lòng thử lại'
+      if (err.response?.status === 404 && onNotFound) {
+        onNotFound(msg)
+        return
+      }
+      setErrorMsg(msg)
     } finally {
       setSubmitting(false)
     }

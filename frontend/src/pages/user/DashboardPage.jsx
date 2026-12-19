@@ -4,6 +4,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import axiosInstance from '../../api/axiosInstance'
 import UserFooter from '../../components/common/UserFooter'
+import DateInputDdMmYyyy from '../../components/common/DateInputDdMmYyyy'
+import { isoToDdMmYyyy } from '../../utils/dateFormat'
 import aiDietScan from '../../assets/ai-diet-scan.jpg'
 
 // Modularized Dashboard Components
@@ -28,13 +30,9 @@ function formatDateVi(dateStr) {
   const date = new Date(y, m - 1, d, 12, 0, 0)
   const today = new Date()
   const isToday = date.toDateString() === today.toDateString()
-  const raw = new Intl.DateTimeFormat('vi-VN', {
-    weekday: 'long',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  }).format(date)
-  const formatted = raw.charAt(0).toUpperCase() + raw.slice(1)
+  const weekdayRaw = new Intl.DateTimeFormat('vi-VN', { weekday: 'long' }).format(date)
+  const weekday = weekdayRaw.charAt(0).toUpperCase() + weekdayRaw.slice(1)
+  const formatted = `${weekday}, ${isoToDdMmYyyy(dateStr)}`
   return isToday ? `Hôm nay (${formatted})` : formatted
 }
 
@@ -96,12 +94,7 @@ function ArticleCardSkeleton() {
 }
 
 function formatDateViShort(dateStr) {
-  if (!dateStr) return ''
-  const [y, m, d] = String(dateStr).slice(0, 10).split('-').map(Number)
-  if (!y || !m || !d) return ''
-  const date = new Date(y, m - 1, d)
-  if (Number.isNaN(date.getTime())) return ''
-  return new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date)
+  return isoToDdMmYyyy(dateStr)
 }
 
 function PanelHeading({ title, subtitle, action }) {
@@ -501,7 +494,6 @@ export default function DashboardPage() {
   const weeklyDays = dashboardData?.weeklyDays || []
   const maxCaloInWeek = Math.max(targetCalo, ...weeklyDays.map((d) => Math.max(d.caloriesIn || 0, d.caloriesOut || 0))) || 2000
   const avgDeficit = dashboardData?.avgDeficit || 0
-  const streak = dashboardData?.streak || 0
   // Mục tiêu tiêu hao từ profile (exercise target hoặc ~20% TDEE, tối thiểu 300 kcal)
   const burnTarget = Math.max(300, Math.round((healthProfile?.healthMetrics?.tdee || 2000) * 0.2))
 
@@ -518,25 +510,6 @@ export default function DashboardPage() {
             <strong>
               <i className="bi bi-calendar3" /> {formatDateVi(selectedDate)}
             </strong>
-            {streak > 0 && (
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  background: '#fff7ed',
-                  color: '#ea580c',
-                  border: '1px solid #fed7aa',
-                  padding: '2px 8px',
-                  borderRadius: '12px',
-                  fontSize: '0.78rem',
-                  fontWeight: 700,
-                }}
-                title="Chuỗi ngày liên tiếp ghi nhận nhật ký dinh dưỡng hoặc tập luyện"
-              >
-                🔥 Chuỗi {streak} ngày
-              </span>
-            )}
           </div>
           <div className="day-actions" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <button
@@ -547,26 +520,17 @@ export default function DashboardPage() {
             >
               <i className="bi bi-chevron-left" />
             </button>
-            <input
-              type="date"
+            <DateInputDdMmYyyy
               value={selectedDate}
               max={todayStr}
-              onChange={(e) => {
-                const val = e.target.value
+              onChange={(val) => {
                 if (val && val <= todayStr) {
                   setSelectedDate(val)
                 }
               }}
-              style={{
-                border: '1px solid #d1d5db',
-                borderRadius: '6px',
-                padding: '5px 8px',
-                fontSize: '0.85rem',
-                color: '#1f2937',
-                background: '#fff',
-                cursor: 'pointer',
-              }}
-              title="Chọn ngày thống kê"
+              className="nl-date-input--compact"
+              title="Chọn ngày thống kê (dd/mm/yyyy)"
+              ariaLabel="Chọn ngày thống kê"
             />
             <button
               type="button"
@@ -689,7 +653,7 @@ export default function DashboardPage() {
         <section className="dashboard-columns">
           <article className="content-panel meal-panel">
             <PanelHeading
-              title={`Món ăn ${selectedDate === todayStr ? 'hôm nay' : selectedDate} (3 món mới nhất)`}
+              title={`Món ăn ${selectedDate === todayStr ? 'hôm nay' : isoToDdMmYyyy(selectedDate)} (3 món mới nhất)`}
               subtitle="Danh sách 3 món ăn mới nhất được ghi nhận trong ngày"
               action={
                 <span className="heading-chip">
@@ -708,7 +672,7 @@ export default function DashboardPage() {
               <div style={{ padding: '36px 20px', textAlign: 'center', background: '#f8fafc', borderRadius: '10px', margin: '14px 0', border: '1.5px dashed #cbd5e1' }}>
                 <i className="bi bi-journal-x" style={{ fontSize: '2.4rem', color: '#94a3b8', display: 'block', marginBottom: '8px' }} />
                 <strong style={{ display: 'block', fontSize: '0.98rem', color: '#334155', marginBottom: '4px' }}>
-                  Chưa có món ăn nào trong ngày {selectedDate === todayStr ? 'hôm nay' : selectedDate}
+                  Chưa có món ăn nào trong ngày {selectedDate === todayStr ? 'hôm nay' : isoToDdMmYyyy(selectedDate)}
                 </strong>
                 <p style={{ margin: '0 0 16px', color: '#64748b', fontSize: '0.85rem' }}>
                   Món ăn được nhận diện từ mục quét phía trên sẽ hiển thị tại đây.
@@ -803,7 +767,7 @@ export default function DashboardPage() {
           <div className="panel-heading">
             <div>
               <span className="eyebrow">Hoạt động thể chất &amp; Vận động</span>
-              <h2>Bài tập ngày {selectedDate === todayStr ? 'hôm nay' : selectedDate}</h2>
+              <h2>Bài tập ngày {selectedDate === todayStr ? 'hôm nay' : isoToDdMmYyyy(selectedDate)}</h2>
               <p>
                 Đã ghi nhận <b>{workoutCount} bài tập</b> · Tiêu hao <b>{burnedCalo} kcal</b> ({exerciseMinutes} phút vận động)
               </p>

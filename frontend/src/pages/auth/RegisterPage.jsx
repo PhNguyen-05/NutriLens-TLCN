@@ -41,6 +41,7 @@ export default function RegisterPage() {
   const [formError, setFormError] = useState('')
   const [medicalConfirmed, setMedicalConfirmed] = useState(false)
   const [googleError, setGoogleError] = useState('')
+  const [dobValid, setDobValid] = useState(true)
 
   function handleFormChange(e) {
     const { name, value } = e.target
@@ -55,8 +56,10 @@ export default function RegisterPage() {
     if (!form.fullName.trim()) return 'Vui lòng nhập họ và tên.'
     if (form.fullName.trim().length > 70) return 'Họ và tên không được vượt quá 70 ký tự.'
     if (!form.email.trim()) return 'Vui lòng nhập địa chỉ email.'
+    if (!dobValid) return 'Ngày sinh không hợp lệ (vui lòng nhập dạng dd/mm/yyyy).'
     if (form.dateOfBirth) {
-      const birthDate = new Date(form.dateOfBirth)
+      const [y, m, d] = form.dateOfBirth.split('-').map(Number)
+      const birthDate = new Date(y, m - 1, d)
       const today = new Date()
       let age = today.getFullYear() - birthDate.getFullYear()
       const monthDiff = today.getMonth() - birthDate.getMonth()
@@ -174,6 +177,7 @@ export default function RegisterPage() {
         <RegisterPersonalInfoStep
           form={form}
           onChange={handleFormChange}
+          onDobValidityChange={setDobValid}
           onSubmit={handleRegisterSubmit}
           medicalConfirmed={medicalConfirmed}
           onMedicalConfirmChange={setMedicalConfirmed}

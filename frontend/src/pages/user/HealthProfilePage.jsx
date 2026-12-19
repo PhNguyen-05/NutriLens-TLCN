@@ -24,6 +24,7 @@ import {
   getLocalDateValue,
   isoToDisplayDate,
   parseDobToIso,
+  formatDateInputMask,
 } from '../../constants/healthConstants'
 
 const BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '')
@@ -65,7 +66,7 @@ export default function HealthProfilePage() {
   // Chế độ xem bảng phân loại BMI: 'table' hoặc 'image'
   const [bmiTableView, setBmiTableView] = useState('table')
 
-  // Ngày sinh hiển thị theo chuẩn dd/mm/yy hoặc dd/mm/yyyy
+  // Ngày sinh hiển thị theo chuẩn dd-mm-yyyy
   const [dobDisplay, setDobDisplay] = useState('')
 
   // Cleanup navigate timeout on unmount
@@ -429,20 +430,7 @@ export default function HealthProfilePage() {
   }
 
   function handleDobChange(e) {
-    let val = e.target.value
-    val = val.replace(/[^0-9/]/g, '')
-
-    const digits = val.replace(/\D/g, '')
-    let formatted = val
-    if (!val.includes('/')) {
-      if (digits.length > 4) {
-        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4, 8)}`
-      } else if (digits.length > 2) {
-        formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`
-      } else {
-        formatted = digits
-      }
-    }
+    const formatted = formatDateInputMask(e.target.value)
 
     setDobDisplay(formatted)
     setError('')

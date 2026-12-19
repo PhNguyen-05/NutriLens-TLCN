@@ -1,15 +1,38 @@
-import { formatDateShort } from '../../constants/exerciseConstants'
+import {
+  EXERCISE_FALLBACK_IMAGES,
+  formatDateShort,
+  getExerciseThumbnail,
+} from '../../constants/exerciseConstants'
 
-export default function ExerciseDetailLogModal({ detailLog, onClose, onEdit }) {
+export default function ExerciseDetailLogModal({ detailLog, exercises = [], onClose, onEdit }) {
   if (!detailLog) return null
+
+  const matchedEx = exercises.find((ex) => String(ex._id) === String(detailLog.exerciseId))
+  const resolvedCategory = detailLog.category || matchedEx?.category || 'cardio'
+  const thumbSrc = getExerciseThumbnail({
+    imageUrl: detailLog.imageUrl || matchedEx?.imageUrl,
+    category: resolvedCategory,
+  })
 
   return (
     <div className="ex-overlay" role="dialog" aria-modal="true">
       <div className="ex-dialog">
         <div className="ex-dialog-head">
-          <div>
-            <small>Chi tiết bài tập</small>
-            <h3>{detailLog.exerciseName}</h3>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <img
+              src={thumbSrc}
+              alt={detailLog.exerciseName}
+              className="ex-modal-thumb"
+              onError={(e) => {
+                e.currentTarget.onerror = null
+                e.currentTarget.src =
+                  EXERCISE_FALLBACK_IMAGES[resolvedCategory] || EXERCISE_FALLBACK_IMAGES.cardio
+              }}
+            />
+            <div>
+              <small>Chi tiết bài tập</small>
+              <h3>{detailLog.exerciseName}</h3>
+            </div>
           </div>
           <button
             type="button"

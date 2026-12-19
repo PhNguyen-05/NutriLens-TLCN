@@ -8402,6 +8402,15 @@ td.fdm-td-center { text-align: center !important; }
   display: flex; align-items: center; justify-content: center;
   font-size: 1.15rem;
 }
+.ex-log-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+}
 .ex-log-info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .ex-log-top  { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .ex-log-top strong { font-size: 0.97rem; font-weight: 700; color: #0f172a; }
@@ -11073,7 +11082,9 @@ td.fdm-td-center { text-align: center !important; }
 }
 
 .post-image-container img {
+  display: block;
   width: 100%;
+  max-width: 100%;
   max-height: 520px;
   object-fit: cover;
   transition: transform 0.2s ease;
@@ -11691,6 +11702,7 @@ td.fdm-td-center { text-align: center !important; }
   justify-content: center;
   z-index: 1050;
   padding: 16px;
+  overflow-y: auto;
   backdrop-filter: blur(3px);
 }
 
@@ -11699,6 +11711,10 @@ td.fdm-td-center { text-align: center !important; }
   border-radius: 14px;
   width: 100%;
   max-width: 540px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
   overflow: hidden;
   animation: modalScaleUp 0.22s ease-out;
@@ -11716,6 +11732,7 @@ td.fdm-td-center { text-align: center !important; }
 }
 
 .community-modal-header {
+  flex-shrink: 0;
   padding: 16px 20px;
   border-bottom: 1px solid #f1f5f9;
   display: flex;
@@ -11754,6 +11771,10 @@ td.fdm-td-center { text-align: center !important; }
 }
 
 .community-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 16px 20px 20px;
 }
 
@@ -11888,7 +11909,8 @@ td.fdm-td-center { text-align: center !important; }
   line-height: 1.5;
   color: #1e293b;
   resize: vertical;
-  min-height: 110px;
+  min-height: 96px;
+  max-height: 220px;
   font-family: inherit;
 }
 
@@ -12154,7 +12176,7 @@ td.fdm-td-center { text-align: center !important; }
   position: relative;
   border-radius: 10px;
   overflow: hidden;
-  max-height: 240px;
+  max-height: 220px;
   background: #0f172a;
   display: flex;
   justify-content: center;
@@ -12162,8 +12184,10 @@ td.fdm-td-center { text-align: center !important; }
 }
 
 .modal-image-preview-box img {
+  display: block;
   width: 100%;
-  max-height: 240px;
+  max-width: 100%;
+  max-height: 220px;
   object-fit: cover;
 }
 
@@ -12204,6 +12228,13 @@ td.fdm-td-center { text-align: center !important; }
 }
 
 .community-modal-footer {
+  position: sticky;
+  bottom: -20px;
+  background: #ffffff;
+  padding: 12px 0 4px;
+  margin-top: 12px;
+  border-top: 1px solid #f1f5f9;
+  z-index: 5;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
@@ -15143,3 +15174,116 @@ em.metric-theme-green {
   .hp-actions__cancel { flex: 0 0 auto; justify-content: center; padding: 10px 12px; }
   .hp-actions__save { flex: 1 1 auto; min-width: 0; padding: 10px 12px; font-size: 13px; }
 }
+
+/* ── Shared dd-mm-yyyy date input with native picker button ── */
+.nl-date-input {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.nl-date-input:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+.nl-date-input__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  padding: 5px 8px;
+  font-size: 0.85rem;
+  color: #1f2937;
+  font-variant-numeric: tabular-nums;
+}
+.nl-date-input__picker {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 100%;
+  min-height: 28px;
+  color: #475569;
+  cursor: pointer;
+  margin: 0;
+  user-select: none;
+}
+.nl-date-input__picker:hover {
+  color: #059669;
+  background: #f0fdf4;
+}
+.nl-date-input__picker input[type="date"],
+.hp-dob-input__picker-btn input[type="date"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+}
+.nl-date-input__picker input[type="date"]::-webkit-calendar-picker-indicator,
+.hp-dob-input__picker-btn input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.nl-date-input--compact {
+  width: 138px;
+}
+.nl-date-input--bs {
+  width: 100%;
+  border-color: var(--bs-border-color, #dee2e6);
+  border-radius: 0.375rem;
+}
+.nl-date-input--bs .nl-date-input__text {
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.nl-date-input--bs .nl-date-input__picker {
+  width: 40px;
+  min-height: 38px;
+  background: var(--bs-tertiary-bg, #f8f9fa);
+  border-right: 1px solid var(--bs-border-color, #dee2e6);
+}
+.nl-date-input--picker-left .nl-date-input__picker {
+  order: -1;
+}
+.nl-date-input:not(.nl-date-input--picker-left).nl-date-input--bs .nl-date-input__picker {
+  border-right: 0;
+  border-left: 1px solid var(--bs-border-color, #dee2e6);
+}
+.nl-date-input--modal {
+  width: 100%;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 9px;
+}
+.nl-date-input--modal .nl-date-input__text {
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
+.nl-date-input--modal .nl-date-input__picker {
+  width: 40px;
+  min-height: 38px;
+  border-left: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+.hp-field.is-invalid .nl-date-input--modal {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+

@@ -1,4 +1,5 @@
 import React from 'react'
+import DateInputDdMmYyyy from '../common/DateInputDdMmYyyy'
 import { getLocalDateValue, formatLogDate } from '../../constants/healthConstants'
 
 export default function WeightLogDialog({
@@ -80,17 +81,18 @@ export default function WeightLogDialog({
 
           <div className={`hp-field ${weightError.field === 'date' ? 'is-invalid' : ''}`}>
             <label htmlFor="wt-dateInput">Ngày ghi nhận</label>
-            <input
+            <DateInputDdMmYyyy
               id="wt-dateInput"
-              type="date"
               max={getLocalDateValue()}
               value={weightForm.recordedDate}
-              onChange={(e) => {
-                setWeightForm((c) => ({ ...c, recordedDate: e.target.value }))
+              onChange={(val) => {
+                setWeightForm((c) => ({ ...c, recordedDate: val }))
                 setWeightError({ field: '', message: '' })
                 setConfirmOverwrite(false)
                 setWeightDiffWarning(false)
               }}
+              className="nl-date-input--modal"
+              ariaLabel="Ngày ghi nhận"
             />
             {weightError.field === 'date' && (
               <span className="hp-field__error">{weightError.message}</span>

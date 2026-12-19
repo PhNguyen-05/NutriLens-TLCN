@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import axiosInstance from '../../../api/axiosInstance'
 import {
   DEFAULT_FOOD_GROUPS,
@@ -12,6 +12,7 @@ export default function FoodRequestReviewModal({
   onClose,
   onApproved,
   onOpenReject,
+  onNotFound,
 }) {
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
@@ -20,6 +21,10 @@ export default function FoodRequestReviewModal({
   const [duplicateWarning, setDuplicateWarning] = useState(null)
   const [imgFit, setImgFit] = useState('cover')
   const [confirmCalorieDiscrepancy, setConfirmCalorieDiscrepancy] = useState(false)
+  const onNotFoundRef = useRef(onNotFound)
+  useEffect(() => {
+    onNotFoundRef.current = onNotFound
+  }, [onNotFound])
 
   // Form states (Admin can edit/supplement missing fields)
   const [form, setForm] = useState({
@@ -64,7 +69,12 @@ export default function FoodRequestReviewModal({
         })
       } catch (err) {
         if (!isMounted) return
-        setErrorMsg(err.response?.data?.message || 'Không thể tải chi tiết yêu cầu')
+        const msg = err.response?.data?.message || 'Không thể tải chi tiết yêu cầu'
+        if (err.response?.status === 404 && onNotFoundRef.current) {
+          onNotFoundRef.current(msg)
+          return
+        }
+        setErrorMsg(msg)
       } finally {
         if (isMounted) setLoading(false)
       }
@@ -124,7 +134,12 @@ export default function FoodRequestReviewModal({
         })
         onApproved(res.data.message || 'Đã kích hoạt lại món ăn')
       } catch (err) {
-        setErrorMsg(err.response?.data?.message || 'Không thể kích hoạt lại món ăn')
+        const msg = err.response?.data?.message || 'Không thể kích hoạt lại món ăn'
+        if (err.response?.status === 404 && onNotFoundRef.current) {
+          onNotFoundRef.current(msg)
+          return
+        }
+        setErrorMsg(msg)
       } finally {
         setSubmitting(false)
       }
@@ -177,6 +192,10 @@ export default function FoodRequestReviewModal({
       onApproved(res.data.message || 'Duyệt yêu cầu thành công')
     } catch (err) {
       const resData = err.response?.data
+      if (err.response?.status === 404 && onNotFoundRef.current) {
+        onNotFoundRef.current(resData?.message || 'Yêu cầu không tồn tại hoặc đã bị người dùng xóa')
+        return
+      }
       if (resData?.canConfirmDiscrepancy) {
         setErrorMsg(`${resData.message} (Tích vào ô xác nhận để cho phép duyệt)`)
       } else {
@@ -249,7 +268,9 @@ export default function FoodRequestReviewModal({
                 </div>
               )}
 
-              {/* Duplicate Detection Alert Banner (Luồng chính 5, Luồng ngoại lệ 5b, 6b) */}
+              {requestDetail && (
+                <>
+                  {/* Duplicate Detection Alert Banner (Luồng chính 5, Luồng ngoại lệ 5b, 6b) */}
               {duplicateWarning?.isDuplicate && (
                 <div className="frm-warning-banner-compact">
                   <div className="frm-warning-compact-title">
@@ -698,6 +719,8 @@ export default function FoodRequestReviewModal({
                   </div>
                 </div>
               </div>
+                </>
+              )}
             </>
           )}
         </div>
@@ -709,7 +732,7 @@ export default function FoodRequestReviewModal({
               type="button"
               className="frm-btn frm-btn--reject"
               onClick={() => onOpenReject(requestDetail || { _id: requestId })}
-              disabled={submitting || loading}
+              disabled={submitting || loading || !requestDetail}
             >
               <i className="bi bi-x-circle" /> Từ chối yêu cầu này
             </button>
@@ -727,7 +750,7 @@ export default function FoodRequestReviewModal({
               type="button"
               className="frm-btn frm-btn--review"
               onClick={handleApprove}
-              disabled={submitting || loading}
+              disabled={submitting || loading || !requestDetail}
             >
               {submitting ? (
                 <>

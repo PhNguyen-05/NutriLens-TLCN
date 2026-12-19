@@ -10,12 +10,10 @@ import EnergyTrendChart from '../../components/analytics/EnergyTrendChart'
 import MacroBreakdownChart from '../../components/analytics/MacroBreakdownChart'
 import MealDistributionChart from '../../components/analytics/MealDistributionChart'
 import DayOfWeekChart from '../../components/analytics/DayOfWeekChart'
+import { isoToDdMmYyyy } from '../../utils/dateFormat'
 
 function formatDateVi(dateStr) {
-  if (!dateStr) return ''
-  const [y, m, d] = dateStr.split('-')
-  if (!y || !m || !d) return dateStr
-  return `${d}/${m}/${y}`
+  return isoToDdMmYyyy(dateStr) || dateStr || ''
 }
 
 export default function AnalyticsTrendsPage() {

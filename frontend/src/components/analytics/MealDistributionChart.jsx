@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { isoToDdMmYyyy } from '../../utils/dateFormat'
 
 export default function MealDistributionChart({ mealBreakdown = {}, daily = [], exercises = {} }) {
   const [workoutTooltip, setWorkoutTooltip] = useState(null)
@@ -43,6 +44,7 @@ export default function MealDistributionChart({ mealBreakdown = {}, daily = [], 
         caloriesBurned: d.caloriesBurned || 0,
         meetsTarget,
         dayLabel: d.dayLabel,
+        date: d.date,
         formattedDate: d.formattedDate,
         isToday: d.isToday,
       }
@@ -203,19 +205,23 @@ export default function MealDistributionChart({ mealBreakdown = {}, daily = [], 
             {workoutTooltip && (
               <g
                 transform={`translate(${Math.min(
-                  Math.max(workoutTooltip.chartX - 65, 10),
-                  workoutChartConfig.width - 145
+                  Math.max(workoutTooltip.chartX - 75, 10),
+                  workoutChartConfig.width - 165
                 )}, ${Math.max(workoutTooltip.chartY - 75, 10)})`}
               >
                 <rect
-                  width="130"
+                  width="155"
                   height="65"
                   rx="8"
                   fill="#0f172a"
                   opacity="0.94"
                 />
                 <text x="10" y="18" fill="#94a3b8" fontSize="10" fontWeight="600">
-                  {workoutTooltip.dayLabel} ({workoutTooltip.formattedDate})
+                  {workoutTooltip.dayLabel} (
+                  {workoutTooltip.date
+                    ? isoToDdMmYyyy(workoutTooltip.date)
+                    : workoutTooltip.formattedDate}
+                  )
                 </text>
                 <text x="10" y="34" fill="#38bdf8" fontSize="11" fontWeight="700">
                   Thời lượng: {workoutTooltip.mins} phút

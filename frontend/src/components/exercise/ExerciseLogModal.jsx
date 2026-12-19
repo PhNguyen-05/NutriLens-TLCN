@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import axiosInstance from '../../api/axiosInstance'
+import DateInputDdMmYyyy from '../common/DateInputDdMmYyyy'
 import {
   EXERCISE_FALLBACK_IMAGES,
   calcCalories,
@@ -196,12 +197,13 @@ export default function ExerciseLogModal({
           <div className="ex-form-row">
             <div className="ex-field">
               <label>Ngày tập</label>
-              <input
-                type="date"
+              <DateInputDdMmYyyy
                 min={getMinDateStr(90)}
                 max={getTodayStr()}
                 value={form.date}
-                onChange={(e) => onLogDateChange(e.target.value)}
+                onChange={(val) => onLogDateChange(val)}
+                className="nl-date-input--modal"
+                ariaLabel="Ngày tập"
               />
             </div>
             <div className="ex-field">

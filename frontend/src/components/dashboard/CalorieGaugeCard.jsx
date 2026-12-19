@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { isoToDdMmYyyy } from '../../utils/dateFormat'
 
 export default function CalorieGaugeCard({
   weeklyDays = [],
@@ -65,7 +66,7 @@ export default function CalorieGaugeCard({
                 key={day.date}
                 onClick={() => onSelectDate?.(day.date)}
                 style={{ cursor: 'pointer', opacity: isDaySelected ? 1 : 0.85 }}
-                title={`Ngày ${day.date}: Nạp ${day.caloriesIn} kcal | Tiêu hao ${day.caloriesOut} kcal`}
+                title={`Ngày ${isoToDdMmYyyy(day.date)}: Nạp ${day.caloriesIn} kcal | Tiêu hao ${day.caloriesOut} kcal`}
               >
                 <div>
                   <i style={{ height: `${inHeight}px`, outline: isDaySelected ? '2px solid #064e3b' : 'none' }} />

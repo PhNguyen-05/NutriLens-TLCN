@@ -42,9 +42,6 @@ export default function UserFooter({ isGuest = false, onRequireLogin }) {
               <span className="modern-footer__tag">
                 <i className="bi bi-shield-check" /> Chuẩn BMR/TDEE Y khoa
               </span>
-              <span className="modern-footer__tag">
-                <i className="bi bi-stars" /> Trợ lý AI Vision
-              </span>
             </div>
             <div style={{ marginTop: '16px', fontSize: '12px', color: '#94a3b8' }}>
               &copy; {new Date().getFullYear()} NutriLens Health Inc.

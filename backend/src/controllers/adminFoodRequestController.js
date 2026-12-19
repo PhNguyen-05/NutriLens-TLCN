@@ -239,7 +239,10 @@ async function getFoodRequestDetail(req, res) {
       .lean();
 
     if (!request) {
-      return res.status(404).json({ message: 'Yêu cầu không tồn tại' });
+      return res.status(404).json({
+        code: 'FOOD_REQUEST_NOT_FOUND',
+        message: 'Yêu cầu không tồn tại hoặc đã bị người dùng xóa',
+      });
     }
 
     // Kiểm tra trùng tên món trong danh mục FoodItem chính thức (Luồng chính 5, Ngoại lệ 5b, 6b)
@@ -310,7 +313,10 @@ async function approveFoodRequest(req, res) {
 
     const request = await FoodRequest.findById(id);
     if (!request) {
-      return res.status(404).json({ message: 'Yêu cầu không tồn tại' });
+      return res.status(404).json({
+        code: 'FOOD_REQUEST_NOT_FOUND',
+        message: 'Yêu cầu không tồn tại hoặc đã bị người dùng xóa',
+      });
     }
 
     if (normalizeStatus(request.status) !== 'pending') {
@@ -568,7 +574,10 @@ async function rejectFoodRequest(req, res) {
 
     const request = await FoodRequest.findById(id);
     if (!request) {
-      return res.status(404).json({ message: 'Yêu cầu không tồn tại' });
+      return res.status(404).json({
+        code: 'FOOD_REQUEST_NOT_FOUND',
+        message: 'Yêu cầu không tồn tại hoặc đã bị người dùng xóa',
+      });
     }
 
     if (normalizeStatus(request.status) !== 'pending') {

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import axiosInstance from '../../api/axiosInstance'
+import DateInputDdMmYyyy from '../common/DateInputDdMmYyyy'
 import {
   calcCalories,
   getMinDateStr,
@@ -197,12 +198,13 @@ export default function ExerciseEditModal({
           <div className="ex-form-row">
             <div className="ex-field">
               <label>Ngày tập</label>
-              <input
-                type="date"
+              <DateInputDdMmYyyy
                 min={getMinDateStr(90)}
                 max={getTodayStr()}
                 value={form.date}
-                onChange={(e) => onEditDateChange(e.target.value)}
+                onChange={(val) => onEditDateChange(val)}
+                className="nl-date-input--modal"
+                ariaLabel="Ngày tập"
               />
             </div>
             <div className="ex-field">

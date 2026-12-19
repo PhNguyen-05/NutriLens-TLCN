@@ -84,18 +84,23 @@ export default function AdminDashboardPage() {
     if (activeItem === 'Dashboard') return undefined
     let isMounted = true
     async function fetchPendingCount() {
+      if (document.visibilityState !== 'visible') return
       try {
         const { data } = await axiosInstance.get('/admin/food-requests', { params: { limit: 1 } })
         if (isMounted && data.summary) {
           setPendingRequestsCount(data.summary.pending || 0)
         }
-      } catch (err) {
+      } catch {
         // im lặng bỏ qua nếu lỗi mạng ban đầu
       }
     }
     fetchPendingCount()
+    const intervalId = window.setInterval(fetchPendingCount, 15000)
+    window.addEventListener('focus', fetchPendingCount)
     return () => {
       isMounted = false
+      window.clearInterval(intervalId)
+      window.removeEventListener('focus', fetchPendingCount)
     }
   }, [activeItem])
 
@@ -341,7 +346,9 @@ export default function AdminDashboardPage() {
           ) : activeItem === 'Món ăn' ? (
             <FoodManagementPage />
           ) : activeItem === 'Bổ sung món' ? (
-            <FoodRequestManagementPage />
+            <FoodRequestManagementPage
+              onSummaryChange={(summary) => setPendingRequestsCount(summary?.pending || 0)}
+            />
 
           ) : activeItem === 'Blog' ? (
             <BlogManagementPage />

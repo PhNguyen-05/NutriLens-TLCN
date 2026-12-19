@@ -104,7 +104,7 @@ export default function PersonalInfoSection({
         <div className={`hp-field ${submitted && !form.dateOfBirth ? 'is-invalid' : isInvalid('dateOfBirth') ? 'is-invalid' : ''}`}>
           <label htmlFor="dobDisplay">
             Ngày sinh <span className="hp-required">*</span>
-            <span className="hp-field__hint-inline">(dd/mm/yy)</span>
+            <span className="hp-field__hint-inline">(dd/mm/yyyy)</span>
             {age > 0 && (
               <span style={{ marginLeft: '8px', color: '#10b981', fontWeight: 600, fontSize: '0.85rem' }}>
                 ({age} tuổi)
@@ -117,7 +117,7 @@ export default function PersonalInfoSection({
               name="dobDisplay"
               type="text"
               inputMode="numeric"
-              placeholder="dd/mm/yy (vd: 15/05/98 hoặc 15/05/1998)"
+              placeholder="dd/mm/yyyy (vd: 15/05/1998)"
               maxLength="10"
               value={dobDisplay}
               onChange={handleDobChange}
@@ -144,7 +144,7 @@ export default function PersonalInfoSection({
           {(isInvalid('dateOfBirth') || (submitted && !form.dateOfBirth)) && (
             <span className="hp-field__error">
               {dobDisplay.trim()
-                ? 'Ngày sinh không hợp lệ (vui lòng nhập dạng dd/mm/yy hoặc dd/mm/yyyy)'
+                ? 'Ngày sinh không hợp lệ (vui lòng nhập dạng dd/mm/yyyy)'
                 : 'Vui lòng nhập ngày sinh'}
             </span>
           )}

@@ -384,6 +384,7 @@ export default function ExercisePage() {
         {activeTab === 'history' && (
           <ExerciseHistoryTab
             logs={logs}
+            exercises={exercises}
             loadingLogs={loadingLogs}
             period={period}
             onPeriodChange={setPeriod}
@@ -442,6 +443,7 @@ export default function ExercisePage() {
       {detailLog && (
         <ExerciseDetailLogModal
           detailLog={detailLog}
+          exercises={exercises}
           onClose={() => setDetailLog(null)}
           onEdit={(log) => setEditing(log)}
         />

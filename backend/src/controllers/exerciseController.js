@@ -247,16 +247,31 @@ async function getExerciseLogs(req, res) {
 
     const logs = await ExerciseLog.find(filter).sort({ date: -1, createdAt: -1 }).lean();
 
+    const exerciseIds = [...new Set(logs.map((item) => item.exerciseId).filter(Boolean).map(String))];
+    const exerciseDocs = exerciseIds.length
+      ? await Exercise.find({ _id: { $in: exerciseIds } }).select('imageUrl category').lean()
+      : [];
+    const exerciseById = new Map(exerciseDocs.map((ex) => [String(ex._id), ex]));
+
+    const enrichedLogs = logs.map((item) => {
+      const matched = exerciseById.get(String(item.exerciseId));
+      return {
+        ...item,
+        imageUrl: matched?.imageUrl || '',
+        category: item.category || matched?.category || 'cardio',
+      };
+    });
+
     // Tính tổng kết
-    const totalCalories = logs.reduce((sum, item) => sum + (item.caloriesBurned || 0), 0);
-    const totalMinutes = logs.reduce((sum, item) => sum + (item.durationMinutes || 0), 0);
-    const totalWorkouts = logs.length;
+    const totalCalories = enrichedLogs.reduce((sum, item) => sum + (item.caloriesBurned || 0), 0);
+    const totalMinutes = enrichedLogs.reduce((sum, item) => sum + (item.durationMinutes || 0), 0);
+    const totalWorkouts = enrichedLogs.length;
 
     // Lấy thêm thông tin cân nặng hiện tại để frontend tiện hiển thị trạng thái
     const currentWeight = await getUserCurrentWeight(req.user.id);
 
     return res.status(200).json({
-      logs,
+      logs: enrichedLogs,
       summary: {
         totalCalories,
         totalMinutes,
