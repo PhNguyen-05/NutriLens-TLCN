@@ -9,6 +9,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import axiosInstance from '../../api/axiosInstance'
 import { useAuth } from '../../hooks/useAuth'
 import UserFooter from '../../components/common/UserFooter'
+import DeleteConfirmDialog from '../../components/common/DeleteConfirmDialog'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -173,9 +174,12 @@ function requestStatusClass(status) {
 
 function FoodRequestImage({ request, className }) {
   const imageSrc = resolveMediaUrl(request?.imageUrl)
+  const [failedSrc, setFailedSrc] = useState(null)
   return (
     <span className={className}>
-      {imageSrc ? <img src={imageSrc} alt={request.name} /> : <i className="bi bi-image" />}
+      {imageSrc && failedSrc !== imageSrc
+        ? <img src={imageSrc} alt={request.name} onError={() => setFailedSrc(imageSrc)} />
+        : <i className="bi bi-image" />}
     </span>
   )
 }
@@ -733,12 +737,22 @@ function FoodRequestListPage({
   onEditRequest,
   onDeleteRequest,
   deletingRequestId,
+  deleteTarget,
+  deleteError,
+  deleteNotice,
+  onCancelDelete,
+  onConfirmDelete,
   onCloseDetail,
   selectedRequest,
 }) {
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [sortOrder, setSortOrder] = useState('newest')
+  const deleteNoticeRef = useRef(null)
+
+  useEffect(() => {
+    if (deleteNotice) deleteNoticeRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [deleteNotice])
 
   const requestStats = {
     total: requestsTotal || requests.length,
@@ -786,6 +800,7 @@ function FoodRequestListPage({
       </section>
 
       <section className="fs-panel fs-request-list-panel">
+        {deleteNotice && <div ref={deleteNoticeRef} className="fs-alert success fs-request-delete-notice" role="status"><i className="bi bi-check-circle-fill" aria-hidden="true" />{deleteNotice}</div>}
         <div className="fs-request-list-controls">
           <label className="fs-request-list-search"><i className="bi bi-search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Tìm kiếm theo tên món ăn..." /></label>
           <label className="fs-request-list-select"><i className="bi bi-funnel" /><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="all">Tất cả trạng thái</option><option value="Chờ duyệt">Chờ duyệt</option><option value="Đã duyệt">Đã duyệt</option><option value="Từ chối">Từ chối</option></select></label>
@@ -827,7 +842,7 @@ function FoodRequestListPage({
                             <button className="fs-request-table-detail" type="button" onClick={() => onSelectRequest(request)}><i className="bi bi-eye" />Xem chi tiết</button>
                             {request.status === 'Chờ duyệt' && <>
                               {request.requestType !== 'reopen' && <button className="fs-request-table-edit" type="button" onClick={() => onEditRequest(request)}><i className="bi bi-pencil-square" />Sửa</button>}
-                              <button className="fs-request-table-delete" type="button" onClick={() => onDeleteRequest(request)} disabled={deletingRequestId === request._id}>
+                              <button className="fs-request-table-delete" type="button" onClick={() => onDeleteRequest(request)} disabled={Boolean(deletingRequestId)}>
                                 <i className={`bi ${deletingRequestId === request._id ? 'bi-hourglass-split' : 'bi-trash3'}`} />{deletingRequestId === request._id ? 'Đang xóa...' : 'Xóa'}
                               </button>
                             </>}
@@ -849,6 +864,16 @@ function FoodRequestListPage({
         )}
       </section>
       <FoodRequestDetailModal request={selectedRequest} onClose={onCloseDetail} />
+      {deleteTarget && <DeleteConfirmDialog
+        title="Xóa yêu cầu món ăn?"
+        note="Thao tác này không thể hoàn tác."
+        deleting={Boolean(deletingRequestId)}
+        error={deleteError}
+        onCancel={onCancelDelete}
+        onConfirm={onConfirmDelete}
+      >
+        Bạn có chắc chắn muốn xóa {deleteTarget.requestType === 'reopen' ? 'đề nghị mở lại món ăn' : 'yêu cầu bổ sung món ăn'} <strong>“{deleteTarget.name}”</strong> không?
+      </DeleteConfirmDialog>}
     </section>
   )
 }
@@ -912,6 +937,9 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
   const [editingRequestId, setEditingRequestId] = useState(null)
   const [requestSubmitting, setRequestSubmitting] = useState(false)
   const [deletingRequestId, setDeletingRequestId] = useState(null)
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleteError, setDeleteError] = useState('')
+  const [deleteNotice, setDeleteNotice] = useState('')
   const [requestFeedback, setRequestFeedback] = useState(null)
   const [sentRequests, setSentRequests] = useState([])
   const [requestsTotal, setRequestsTotal] = useState(0)
@@ -1249,7 +1277,7 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
       await axiosInstance.post('/food/meal-logs', payload, {
         headers: { 'Content-Type': 'multipart/form-data' },
       })
-      setSaveMsg({ type: 'success', text: `Đã thêm "${pred.name}" vào nhật ký ${MEAL_LABELS[mealType]} ngày ${date}!` })
+      setSaveMsg({ type: 'success', text: `Đã thêm "${pred.name}" vào nhật ký ${MEAL_LABELS[mealType]} ngày ${date.split('-').reverse().join('/')}!` })
       await loadMealLogs()
     } catch (err) {
       setSaveMsg({ type: 'error', text: err.response?.data?.message || 'Lưu thất bại, vui lòng thử lại.' })
@@ -1378,16 +1406,33 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
     window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 0)
   }
 
-  const handleDeleteFoodRequest = async (request) => {
-    if (request.status !== 'Chờ duyệt' || !window.confirm(`Bạn có chắc muốn xóa yêu cầu “${request.name}” không?`)) return
+  const handleDeleteFoodRequest = (request) => {
+    if (request.status !== 'Chờ duyệt' || deletingRequestId) return
+    setDeleteError('')
+    setDeleteNotice('')
+    setDeleteTarget(request)
+  }
+
+  const cancelDeleteFoodRequest = () => {
+    if (deletingRequestId) return
+    setDeleteTarget(null)
+    setDeleteError('')
+  }
+
+  const confirmDeleteFoodRequest = async () => {
+    if (!deleteTarget || deletingRequestId) return
+    const request = deleteTarget
     setDeletingRequestId(request._id)
-    setRequestsError(null)
+    setDeleteError('')
     try {
       await axiosInstance.delete(`/food/requests/${request._id}`)
       if (selectedRequest?._id === request._id) setSelectedRequest(null)
+      setDeleteTarget(null)
+      setDeleteNotice(`Đã xóa yêu cầu “${request.name}”.`)
+      setSentRequests((current) => current.filter((item) => item._id !== request._id))
       await loadFoodRequests(true)
     } catch (err) {
-      setRequestsError(err.response?.data?.message || 'Không thể xóa yêu cầu. Vui lòng thử lại.')
+      setDeleteError(err.response?.data?.message || 'Không thể xóa yêu cầu. Vui lòng thử lại.')
     } finally {
       setDeletingRequestId(null)
     }
@@ -1468,13 +1513,18 @@ export default function FoodScanPage({ initialMode = 'scan' }) {
             requestsTotal={requestsTotal}
             loading={requestsLoading}
             error={requestsError}
-            onBack={() => { setRequestListMode(false); setSelectedRequest(null) }}
+            onBack={() => { setRequestListMode(false); setSelectedRequest(null); setDeleteTarget(null); setDeleteError(''); setDeleteNotice('') }}
             onRefresh={() => loadFoodRequests(true)}
             selectedRequest={selectedRequest}
             onSelectRequest={setSelectedRequest}
             onEditRequest={handleEditFoodRequest}
             onDeleteRequest={handleDeleteFoodRequest}
             deletingRequestId={deletingRequestId}
+            deleteTarget={deleteTarget}
+            deleteError={deleteError}
+            deleteNotice={deleteNotice}
+            onCancelDelete={cancelDeleteFoodRequest}
+            onConfirmDelete={confirmDeleteFoodRequest}
             onCloseDetail={() => setSelectedRequest(null)}
           />
         ) : (

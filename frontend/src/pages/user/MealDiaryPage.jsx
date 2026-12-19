@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import axiosInstance from '../../api/axiosInstance'
 import { useAuth } from '../../hooks/useAuth'
 import UserFooter from '../../components/common/UserFooter'
+import DeleteConfirmDialog from '../../components/common/DeleteConfirmDialog'
 
 const MEALS = [
   { value: 'breakfast', label: 'Bữa sáng', icon: 'bi-sunrise', color: '#13a879' },
@@ -86,6 +87,8 @@ export default function MealDiaryPage() {
   const [savingEdit, setSavingEdit] = useState(false)
   const [editError, setEditError] = useState('')
   const [deletingLogId, setDeletingLogId] = useState(null)
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleteError, setDeleteError] = useState('')
   const { user, handleLogout } = useAuth()
   const navigate = useNavigate()
   const [profileOpen, setProfileOpen] = useState(false)
@@ -217,25 +220,35 @@ export default function MealDiaryPage() {
     }
   }
 
-  async function deleteLog(log) {
-    if (!window.confirm(`Xóa ${log.foodName} khỏi nhật ký bữa ăn?`)) return false
+  function openDelete(log) {
+    if (deletingLogId) return
+    setDeleteError('')
+    setDeleteTarget(log)
+  }
+
+  function cancelDelete() {
+    if (deletingLogId) return
+    setDeleteTarget(null)
+    setDeleteError('')
+  }
+
+  async function deleteLog() {
+    if (!deleteTarget || deletingLogId) return
+    const log = deleteTarget
     setDeletingLogId(log._id)
+    setDeleteError('')
     setError('')
     try {
       await axiosInstance.delete(`/food/meal-logs/${log._id}`)
+      setDeleteTarget(null)
+      if (viewingLog?._id === log._id) setViewingLog(null)
       setLoadedDate(null)
       setReloadKey((key) => key + 1)
-      return true
     } catch (requestError) {
-      setError(requestError.response?.data?.message || 'Không thể xóa món ăn khỏi nhật ký.')
-      return false
+      setDeleteError(requestError.response?.data?.message || 'Không thể xóa món ăn khỏi nhật ký.')
     } finally {
       setDeletingLogId(null)
     }
-  }
-
-  async function deleteViewedLog() {
-    if (await deleteLog(viewingLog)) setViewingLog(null)
   }
 
   const viewingMealLabel = MEALS.find((meal) => meal.value === viewingLog?.mealType)?.label || 'Không xác định'
@@ -290,7 +303,7 @@ export default function MealDiaryPage() {
                 {meal.logs.map((log) => <article className={`fd-food-row ${log.foodHidden ? 'is-food-hidden' : ''}`} key={log._id}>
                   <DiaryImage log={log} />
                   <div className="fd-food-copy"><h3>{log.foodName}</h3>{log.foodHidden && <span className="fd-hidden-food-badge"><i className="bi bi-eye-slash-fill" />Món ăn đã bị ẩn</span>}<p>{amount(log.servings || 1, 1)} khẩu phần</p><div className="fd-food-macros"><span className="protein"><i className="bi bi-droplet-half" />Đạm {amount(logValue(log, 'protein'), 1)}g</span><span className="carbs"><i className="bi bi-lightning-charge" />Carbs {amount(logValue(log, 'carbs'), 1)}g</span><span className="fat"><i className="bi bi-droplet" />Béo {amount(logValue(log, 'fat'), 1)}g</span></div></div>
-                  <div className="fd-food-actions"><strong className="fd-food-calories">{amount(logValue(log, 'calories'))}<small>kcal</small></strong><div>{log.foodHidden ? <button type="button" className="fd-edit-button" onClick={() => setViewingLog(log)}><i className="bi bi-eye" />Chi tiết</button> : <button type="button" className="fd-edit-button" onClick={() => openEdit(log)}><i className="bi bi-pencil" />Sửa</button>}<button type="button" className="fd-delete-button" onClick={() => deleteLog(log)} disabled={deletingLogId === log._id}><i className="bi bi-trash3" />{deletingLogId === log._id ? 'Đang xóa' : 'Xóa'}</button></div></div>
+                  <div className="fd-food-actions"><strong className="fd-food-calories">{amount(logValue(log, 'calories'))}<small>kcal</small></strong><div>{log.foodHidden ? <button type="button" className="fd-edit-button" onClick={() => setViewingLog(log)}><i className="bi bi-eye" />Chi tiết</button> : <button type="button" className="fd-edit-button" onClick={() => openEdit(log)}><i className="bi bi-pencil" />Sửa</button>}<button type="button" className="fd-delete-button" onClick={() => openDelete(log)} disabled={deletingLogId === log._id}><i className="bi bi-trash3" />{deletingLogId === log._id ? 'Đang xóa' : 'Xóa'}</button></div></div>
                 </article>)}
               </section>)}
             </div> : <div className="fd-empty"><span><i className="bi bi-journal-plus" /></span><strong>{activeMeal === 'all' ? 'Chưa có món ăn trong ngày này' : `Chưa có món ${MEALS.find((meal) => meal.value === activeMeal)?.label.toLowerCase()} nào`}</strong><p>Ghi nhận món ăn để theo dõi calories và dinh dưỡng tại đây.</p><Link to="/food-scan"><i className="bi bi-camera" />Nhận diện món ăn</Link></div>}
@@ -340,7 +353,7 @@ export default function MealDiaryPage() {
             <div><dt>Thời gian ghi</dt><dd>{formatTime(viewingLog.createdAt)}</dd></div>
           </dl>
           {error && <p className="fd-edit-error" role="alert">{error}</p>}
-          <footer><button type="button" className="fd-detail-delete" onClick={deleteViewedLog} disabled={deletingLogId === viewingLog._id}><i className="bi bi-trash3" />{deletingLogId === viewingLog._id ? 'Đang xóa...' : 'Xóa bản ghi'}</button></footer>
+          <footer><button type="button" className="fd-detail-delete" onClick={() => openDelete(viewingLog)} disabled={deletingLogId === viewingLog._id}><i className="bi bi-trash3" />{deletingLogId === viewingLog._id ? 'Đang xóa...' : 'Xóa bản ghi'}</button></footer>
         </section>
       </div>}
       {editingLog && <div className="fd-edit-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditingLog(null) }}>
@@ -354,6 +367,9 @@ export default function MealDiaryPage() {
           <footer><button type="button" onClick={() => setEditingLog(null)}>Hủy</button><button type="submit" disabled={savingEdit}><i className={`bi ${savingEdit ? 'bi-hourglass-split' : 'bi-check2'}`} />{savingEdit ? 'Đang lưu...' : 'Lưu thay đổi'}</button></footer>
         </form>
       </div>}
+      {deleteTarget && <DeleteConfirmDialog title="Xóa món ăn?" note="Thao tác này không thể hoàn tác." deleting={Boolean(deletingLogId)} error={deleteError} onCancel={cancelDelete} onConfirm={deleteLog}>
+        Bạn có chắc chắn muốn xóa <strong>“{deleteTarget.foodName}”</strong> khỏi nhật ký bữa ăn?
+      </DeleteConfirmDialog>}
       <UserFooter />
     </div>
   )

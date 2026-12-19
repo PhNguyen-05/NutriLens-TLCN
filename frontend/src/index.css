@@ -3484,6 +3484,7 @@ input[type='password']::-webkit-strong-password-auto-fill-button {
 .fs-request-table-delete { border-color: #f0d1ce; color: #b54840; }
 .fs-request-table-delete:hover { background: #fff5f4; }
 .fs-request-table-delete:disabled { cursor: wait; opacity: 0.65; }
+.fs-request-delete-notice { margin-bottom: 12px; }
 .fs-request-list-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 3px 0; color: #4f707f; font-size: 0.82rem; }
 .fs-request-list-footer > div { display: flex; align-items: center; gap: 8px; }
 .fs-request-list-footer button, .fs-request-list-footer strong { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #dce9ed; border-radius: 7px; background: #fff; color: #587482; }
@@ -8521,6 +8522,8 @@ td.fdm-td-center { text-align: center !important; }
 }
 .ex-dialog--confirm h3 { font-size: 1.2rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
 .ex-dialog--confirm p  { font-size: 0.88rem; color: #475569; line-height: 1.6; margin: 0 0 20px; }
+.delete-confirm-dialog { overflow-wrap: anywhere; }
+.delete-confirm-dialog .delete-confirm-error { color: #b43f38; }
 
 .ex-dialog-head {
   padding: 18px 22px;

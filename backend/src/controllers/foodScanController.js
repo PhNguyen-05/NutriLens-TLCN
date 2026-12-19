@@ -13,6 +13,7 @@ const { predictFood } = require('../utils/aiService');
 const Food    = require('../models/Food');
 const MealLog = require('../models/MealLog');
 const FoodRequest = require('../models/FoodRequest');
+const { saveFoodRequestImage } = require('../services/foodRequestImageStorage');
 const { uploadFileToCloudinary, isCloudinaryConfigured } = require('../services/cloudinaryStorage');
 const { createNotification } = require('../services/notificationService');
 
@@ -193,17 +194,11 @@ async function createFoodRequest(req, res, next) {
 
     let uploadedImageUrl = null;
     if (req.file) {
-      if (isCloudinaryConfigured()) {
-        try {
-          uploadedImageUrl = await uploadFileToCloudinary(
-            req.file,
-            process.env.CLOUDINARY_FOOD_REQUEST_FOLDER || 'nutrilens/food-requests'
-          );
-        } catch (uploadErr) {
-          console.warn('[requestFood] Upload ảnh món ăn lên Cloudinary thất bại:', uploadErr.message);
-        }
-      } else {
-        console.warn('[requestFood] Chưa cấu hình Cloudinary, tiếp tục tạo yêu cầu không có ảnh upload');
+      try {
+        uploadedImageUrl = await saveFoodRequestImage(req.file);
+      } catch (error) {
+        console.error('[createFoodRequest] Không thể lưu ảnh:', error.message);
+        return res.status(500).json({ message: 'Không thể lưu ảnh minh họa. Vui lòng thử lại.' });
       }
     }
 
@@ -264,17 +259,11 @@ async function updateFoodRequest(req, res, next) {
 
     let uploadedImageUrl = null;
     if (req.file) {
-      if (isCloudinaryConfigured()) {
-        try {
-          uploadedImageUrl = await uploadFileToCloudinary(
-            req.file,
-            process.env.CLOUDINARY_FOOD_REQUEST_FOLDER || 'nutrilens/food-requests'
-          );
-        } catch (uploadErr) {
-          console.warn('[updateFoodRequest] Upload ảnh lên Cloudinary thất bại:', uploadErr.message);
-        }
-      } else {
-        console.warn('[updateFoodRequest] Chưa cấu hình Cloudinary, tiếp tục cập nhật không có ảnh upload');
+      try {
+        uploadedImageUrl = await saveFoodRequestImage(req.file);
+      } catch (error) {
+        console.error('[updateFoodRequest] Không thể lưu ảnh:', error.message);
+        return res.status(500).json({ message: 'Không thể lưu ảnh minh họa. Vui lòng thử lại.' });
       }
     }
     const imageUrl = uploadedImageUrl
