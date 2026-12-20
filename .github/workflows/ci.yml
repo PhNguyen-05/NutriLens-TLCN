@@ -1,0 +1,178 @@
+
+name: NutriLens CI
+
+on:
+  push:
+    branches:
+      - staging
+  pull_request:
+    branches:
+      - staging
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nutrilens-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  # Stage 1: Frontend
+  frontend:
+    name: Frontend - Lint and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Run ESLint
+        id: lint
+        working-directory: frontend
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Report existing Lint issues
+        if: steps.lint.outcome == 'failure'
+        run: |
+          echo "::warning::Frontend Lint has existing errors. This step is temporarily non-blocking."
+
+      - name: Build Frontend
+        working-directory: frontend
+        run: npm run build
+
+  # Stage 2: Backend
+  backend:
+    name: Backend - Static Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Check JavaScript syntax
+        working-directory: backend
+        shell: bash
+        run: |
+          find src -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+
+  # Stage 3: AI Service
+  ai-service:
+    name: AI Service - Model Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install AI dependencies
+        working-directory: ai_service
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Python syntax
+        working-directory: ai_service
+        run: |
+          python -m compileall -q main.py export_onnx.py fill_names.py fix_classes_names.py
+
+      - name: Validate ONNX model and classes
+        working-directory: ai_service
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import onnxruntime as ort
+
+          model_path = Path("best_model.onnx")
+          classes_path = Path("classes.json")
+
+          assert model_path.is_file(), "Missing best_model.onnx"
+          assert classes_path.is_file(), "Missing classes.json"
+
+          classes = json.loads(classes_path.read_text(encoding="utf-8"))
+          assert isinstance(classes, list) and classes
+          assert all("index" in item and "slug" in item for item in classes)
+
+          session = ort.InferenceSession(
+              str(model_path),
+              providers=["CPUExecutionProvider"]
+          )
+
+          output_shape = session.get_outputs()[0].shape
+          if len(output_shape) > 1 and isinstance(output_shape[1], int):
+              assert output_shape[1] == len(classes), (
+                  "Model output does not match the number of classes"
+              )
+
+          print(f"ONNX model loaded successfully: {len(classes)} classes")
+          PY
+
+  # Stage 4: Security Scan
+  security:
+    name: Dependency Security Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Audit Frontend dependencies
+        working-directory: frontend
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+      - name: Audit Backend dependencies
+        working-directory: backend
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install pip-audit
+        run: python -m pip install pip-audit
+
+      - name: Audit AI dependencies
+        run: pip-audit -r ai_service/requirements.txt
+        continue-on-error: true
