@@ -4,7 +4,7 @@
 
 - **Critical/Blocker đang được ghi nhận trong tracker này: 0.** Đây là số lỗi đã được ghi nhận và phân loại trong repo, không thay cho xác nhận triage toàn hệ thống từ nhóm/Issue tracker.
 - **Nguồn kiểm tra:** mã nguồn và test trong repo; chưa có export GitHub Issues/Jira để đối chiếu lỗi bên ngoài repo.
-- **Bằng chứng CI gần nhất đã xác minh:** GitHub Actions run **#13**, commit **`5b6a364`**, trạng thái **Success**. Artifacts: Backend **16 suites / 237 tests pass**, AI **2 passed**, Frontend **13 passed / 0 failed**. Các test case bổ sung sau run này đã pass local (API 53 tests, frontend unit 5 tests); cần push để có run CI mới bao gồm chúng. URL đầy đủ chưa được cung cấp.
+- **Bằng chứng test mới nhất được cung cấp:** Backend unit **164/164**, integration **73/73**, API **62/62**, coverage **237/237**; AI **2/2**; Frontend unit **6/6**, E2E **19/19**. Các gói có log, JUnit/Playwright report và backend HTML coverage. ZIP không chứa số run hoặc URL Actions; bổ sung link run cụ thể để truy vết CI trực tiếp.
 
 ## Vòng đời lỗi
 
@@ -27,7 +27,7 @@ Severity:
 
 | ID | Loại / mô tả | Severity | Trạng thái | Regression test | Bằng chứng sửa/xác minh |
 |---|---|---|---|---|---|
-| BUG-TEST-001 | Lỗi test harness: mock Google verifier không trả Promise/reject nên credential sai tạo TypeError `ticket.getPayload`; cập nhật mock để reject `invalid Google credential` và xác nhận nhánh HTTP 401. Không phải lỗi production đã xác nhận. | Low (test tooling) | Regression Verified | `TC-AUTH-009` — `backend/tests/integration/authController.integration.test.js` | `npm run test:coverage`: 16 suites, 237 tests pass; coverage 80.21% statements / 70.53% branches / 81.61% lines. CI run #13, commit `5b6a364`: Success; artifacts backend, AI và E2E đều có kết quả pass. |
+| BUG-TEST-001 | Lỗi test harness: mock Google verifier không trả Promise/reject nên credential sai tạo TypeError `ticket.getPayload`; cập nhật mock để reject `invalid Google credential` và xác nhận nhánh HTTP 401. Không phải lỗi production đã xác nhận. | Low (test tooling) | Regression Verified | `TC-AUTH-009` — `backend/tests/integration/authController.integration.test.js` | Backend coverage 16 suites/237 tests pass; 80.21% statements / 70.53% branches / 81.61% lines. Evidence ZIP mới nhất tiếp tục ghi backend, AI và frontend pass. |
 
 Các test hồi quy chức năng đã có nhưng **không được ghi là lỗi production đã sửa nếu chưa có bug report tương ứng**:
 
@@ -41,8 +41,7 @@ Các test hồi quy chức năng đã có nhưng **không được ghi là lỗi
 ## Bằng chứng CI cuối
 
 - Workflow: `.github/workflows/ci.yml`
-- GitHub Actions run: **#13**, commit **`5b6a364`** (ảnh do người dùng cung cấp; điền URL đầy đủ từ thanh địa chỉ nếu cần liên kết trực tiếp).
-- Kết quả gần nhất đã xác minh: **Success**; Backend **16 suites / 237 tests**, AI **2 tests**, Frontend **13 E2E tests** đều pass. Run này trước phần test bổ sung mới.
-- Artifacts đã tải và kiểm tra: backend có log và coverage HTML; AI có pytest log + JUnit XML; frontend có Playwright log + HTML report.
-- Test mới hiện pass local: Backend API **53 tests**, Frontend unit **5 tests**. Workflow đã được cập nhật để chạy frontend unit; cần push và chạy CI lại trước khi ghi bằng chứng cuối cho các test này.
-- Còn lại để chốt tracker: nhóm xác nhận triage `0 Critical/Blocker` và thêm URL đầy đủ của CI run mới.
+- Evidence ZIP mới nhất được kiểm tra: backend unit **164**, integration **73**, API **62**, coverage **237** test pass; AI **2** test pass; frontend unit **6** và E2E **19** test pass.
+- Artifacts gồm backend log + coverage HTML, AI pytest log + JUnit XML, frontend unit/E2E log + Playwright HTML report.
+- ZIP không ghi số run, commit SHA hoặc URL Actions. Cần dán URL run cuối vào đây để bằng chứng truy vết hoàn chỉnh.
+- Tracker ghi nhận `0 Critical/Blocker`; nhóm vẫn cần xác nhận số này với Issue tracker ngoài repo nếu có.

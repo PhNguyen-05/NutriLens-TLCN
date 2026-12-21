@@ -2,7 +2,7 @@
 
 ## 1. Mục đích và phạm vi
 
-Tài liệu này lập kế hoạch cho bốn tầng kiểm thử trong phạm vi đồ án: **Unit**, **Integration**, **API** và **E2E/UI**. Không bao gồm kiểm thử phi chức năng theo phạm vi đã thống nhất. Các acceptance criteria được suy ra từ chức năng, route và test hiện có trong repo; nhóm cần đối chiếu lại với đặc tả/use case được giảng viên duyệt trước khi chốt bản bảo vệ.
+Tài liệu này lập kế hoạch cho bốn tầng kiểm thử chức năng: **Unit**, **Integration**, **API** và **E2E/UI**. Kiểm thử phi chức năng (ví dụ hiệu năng/tải) hiện chưa được triển khai và vẫn là phần thiếu nếu rubric bảo vệ yêu cầu tầng này. Các acceptance criteria được suy ra từ chức năng, route và test hiện có trong repo; nhóm cần đối chiếu lại với đặc tả/use case được giảng viên duyệt trước khi chốt bản bảo vệ.
 
 Trạng thái trong bảng:
 
@@ -130,9 +130,11 @@ Không dùng dữ liệu người dùng thật. Với backend thật, cần cấ
 
 | Bộ kiểm thử | Lệnh | Kết quả | Ghi chú |
 |---|---|---|---|
-| E2E/UI Playwright desktop | `npm run test:e2e` (thư mục `frontend`) | 14 tests: 13 passed, 1 skipped, 0 failed; 17.7 giây | Kết quả Playwright report do người dùng cung cấp, 21/12/2026 6:29:19 PM. 13 pass, 0 fail, 0 flaky. |
-| E2E smoke backend thật | `npm.cmd run test:e2e -- e2e/live-backend.smoke.spec.js` (thư mục `frontend`, `LIVE_API=1`, `API_BASE_URL=http://127.0.0.1:5000/api`) | 1 passed, 0 failed, 8.6 giây | Kết quả terminal do người dùng cung cấp sau khi backend/MongoDB đã sẵn sàng; kiểm tra endpoint public blog và community. |
-| GitHub Actions CI #13 | `.github/workflows/ci.yml`, commit `5b6a364` | Backend 16 suites/237 tests; AI 2 passed; Frontend 13 passed/0 failed | Artifacts CI được tải và kiểm tra; sau khi bổ sung test case mới cần push và tạo run mới để cập nhật bằng chứng cuối. |
-| Test bổ sung còn lại | `backend: npm run test:api -- --runInBand`; `frontend: npm run test:unit` | Backend API 53 tests pass; Frontend unit 5 tests pass | Kết quả local sau khi bổ sung Community, Blog, Admin, Analytics và Redux. Chưa nằm trong CI #13; cần push để lấy CI run mới. |
+| Backend unit | `npm run test:unit` (thư mục `backend`) | 9 suites, 164 tests pass | Log trong `backend-test-evidence` do người dùng cung cấp. |
+| Backend integration | `npm run test:integration` (thư mục `backend`) | 7 suites, 73 tests pass | Dùng MongoDB Memory Server; log trong evidence ZIP. |
+| Backend API và coverage | `npm run test:api -- --runInBand`; `npm run test:coverage` | API: 5 suites/62 tests pass; coverage: 16 suites/237 tests pass; 81.61% lines, 80.21% statements, 70.53% branches | HTML coverage report nằm trong `backend-test-evidence`. |
+| AI service | `python -m pytest -q ai_service/test_main.py` | 2 passed, 0 failed | Có pytest log và JUnit XML trong `ai-service-test-evidence`. |
+| Frontend unit | `npm run test:unit` (thư mục `frontend`) | 6 passed, 0 failed | Có trong `frontend-e2e-ci.log` của evidence ZIP. |
+| Frontend E2E/UI | `npm run test:e2e` (thư mục `frontend`) | 19 passed, 0 failed, 0 skipped | Có Playwright log và HTML report trong `frontend-playwright-evidence`; smoke test backend thật không nằm trong bộ CI này. |
 
-Lần E2E UI tổng thể trước đó có 1 skip do chưa bật `LIVE_API`. Sau đó smoke test được chạy riêng khi backend/MongoDB sẵn sàng và đã pass. Một lần thử trước khi backend khởi động trả `ECONNREFUSED 127.0.0.1:5000`; đó là lỗi môi trường và đã được khắc phục ở lần chạy smoke test nêu trên.
+Các kết quả trên được đọc từ ba evidence ZIP do người dùng cung cấp. Tên run và URL GitHub Actions không có trong các file log/XML/HTML này; bổ sung link run cụ thể nếu cần truy vết trực tiếp từ tài liệu. Smoke test backend thật là kiểm thử tùy chọn, đã pass trong lần chạy thủ công trước khi backend/MongoDB sẵn sàng; CI bỏ qua vì không khởi chạy backend thật.
