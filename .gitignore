@@ -23,3 +23,5 @@ backend/uploads/*
 *.log
 .DS_Store
 Thumbs.db
+# Thông tin đăng nhập Docker staging - không đưa lên Git
+.env.docker.staging

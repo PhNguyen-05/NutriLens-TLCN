@@ -1,0 +1,45 @@
+services:
+  ai-service:
+    image: nutrilens-ai:staging
+    pull_policy: never
+    restart: unless-stopped
+    expose:
+      - "8000"
+    networks:
+      - nutrilens-network
+
+  backend:
+    image: nutrilens-backend:staging
+    pull_policy: never
+    restart: unless-stopped
+    env_file:
+      - .env.docker.staging
+    environment:
+      NODE_ENV: production
+      DEPLOY_ENV: staging
+      PORT: "5000"
+      AI_SERVICE_URL: http://ai-service:8000
+      AI_TIMEOUT_MS: "15000"
+    expose:
+      - "5000"
+    depends_on:
+      ai-service:
+        condition: service_healthy
+    networks:
+      - nutrilens-network
+
+  frontend:
+    image: nutrilens-frontend:staging
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - nutrilens-network
+
+networks:
+  nutrilens-network:
+    driver: bridge
