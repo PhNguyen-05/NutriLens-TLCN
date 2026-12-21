@@ -57,7 +57,7 @@ jobs:
 
   # Stage 2: Backend
   backend:
-    name: Backend - Static Validation
+    name: Backend - Unit Tests and Coverage
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -82,6 +82,25 @@ jobs:
         run: |
           find src -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
 
+      - name: Run Backend Unit Tests
+        working-directory: backend
+        run: npm test
+
+      - name: Generate Backend Coverage Report
+        working-directory: backend
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:coverage 2>&1 | tee coverage-report.txt
+
+      - name: Upload Backend Coverage Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage-${{ github.run_number }}
+          path: backend/coverage-report.txt
+          if-no-files-found: ignore
+          retention-days: 14
   # Stage 3: AI Service
   ai-service:
     name: AI Service - Model Validation
