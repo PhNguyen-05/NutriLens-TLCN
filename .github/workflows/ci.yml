@@ -157,13 +157,11 @@ jobs:
 
       - name: Audit Frontend dependencies
         working-directory: frontend
-        run: npm audit --audit-level=high
-        continue-on-error: true
+        run: npm audit
 
       - name: Audit Backend dependencies
         working-directory: backend
-        run: npm audit --audit-level=high
-        continue-on-error: true
+        run: npm audit
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -175,4 +173,3 @@ jobs:
 
       - name: Audit AI dependencies
         run: pip-audit -r ai_service/requirements.txt
-        continue-on-error: true
