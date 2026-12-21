@@ -54,7 +54,8 @@ async function register(req, res) {
       return res.status(400).json({ message: 'Mật khẩu xác nhận không khớp' });
     }
 
-    if (!EMAIL_REGEX.test(email)) {
+    // Bỏ khoảng trắng đầu/cuối trước khi kiểm tra định dạng email.
+    if (!EMAIL_REGEX.test(String(email).trim())) {
       return res.status(400).json({ message: 'Email không đúng định dạng' });
     }
 

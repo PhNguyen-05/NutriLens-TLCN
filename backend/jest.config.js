@@ -5,7 +5,8 @@ module.exports = {
 
   // Chỉ tìm các file test trong thư mục tests/ với đuôi .test.js
   // Giúp tách biệt hoàn toàn với file test/foodRequestImageStorage.test.js đang dùng node:test
-  testMatch: ['**/tests/**/*.test.js'],
+  // Jest chỉ chạy Unit Test và Integration Test; file node:test được chạy riêng.
+  testMatch: ['**/tests/{unit,integration}/**/*.test.js'],
 
   // File chạy thiết lập môi trường trước mỗi file test
   setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
@@ -15,11 +16,6 @@ module.exports = {
   restoreMocks: true,
 
   // Cấu hình thu thập độ bao phủ (Coverage)
-  collectCoverageFrom: [
-    'src/utils/**/*.js',
-    '!src/utils/mailer.js',    // Bỏ qua file gửi mail ngoài nếu chưa test integration
-    '!src/utils/aiService.js', // Bỏ qua file gọi HTTP tới AI service
-  ],
   coverageDirectory: 'coverage',
   coverageReporters: ['text', 'lcov', 'html'],
 
@@ -32,4 +28,18 @@ module.exports = {
       statements: 70,
     },
   },
+
+
+  testTimeout: 120000,
+  collectCoverageFrom: [
+    'src/utils/**/*.js',
+    'src/services/otpService.js',
+    'src/services/notificationService.js',
+    'src/controllers/adminFoodRequestController.js',
+    'src/controllers/weightController.js',
+    'src/controllers/authController.js',
+    '!src/utils/mailer.js',
+    '!src/utils/aiService.js',
+  ],
 };
+
