@@ -1,6 +1,6 @@
 const UserProfile = require('../../src/models/UserProfile');
 const WeightLog = require('../../src/models/WeightLog');
-const { saveWeightLog, applyMilestoneWeight } = require('../../src/controllers/weightController');
+const { getWeightLogs, saveWeightLog, deleteWeightLog, applyMilestoneWeight } = require('../../src/controllers/weightController');
 const { getTodayDate } = require('../../src/utils/weightBaselineUtils');
 const { connectTestDatabase, clearTestDatabase, closeTestDatabase } = require('../helpers/db');
 const { createTestUser, createTestUserProfile, createMockHttpContext } = require('../helpers/factory');
@@ -20,6 +20,28 @@ describe('Integration: weightController + UserProfile + WeightLog', () => {
     await saveWeightLog(ctx.mockRequest, ctx.mockResponse); return ctx.mockResponse;
   }
 
+  test('getWeightLogs [Dương] trả danh sách có thứ tự và trạng thái baseline', async () => {
+    const user = await profileFor(65);
+    await save(user.id, { weightKg: 65, recordedDate: today() });
+    const ctx = createMockHttpContext({ user: { id: user.id, role: 'user' } });
+    await getWeightLogs(ctx.mockRequest, ctx.mockResponse);
+    expect(ctx.mockResponse.statusCode).toBe(200);
+    expect(ctx.mockResponse.jsonPayload.weightLogs).toHaveLength(1);
+    expect(ctx.mockResponse.jsonPayload.baselineStatus).toBeDefined();
+  });
+
+  test('deleteWeightLog [Dương/Âm] xóa đúng log của user và 404 với log không thuộc user', async () => {
+    const owner = await profileFor(65); const other = await profileFor(70);
+    await save(owner.id, { weightKg: 65, recordedDate: today() });
+    const log = await WeightLog.findOne({ user: owner.id });
+    const own = createMockHttpContext({ params: { id: log.id }, user: { id: owner.id } });
+    await deleteWeightLog(own.mockRequest, own.mockResponse);
+    expect(own.mockResponse.statusCode).toBe(200);
+    const foreign = createMockHttpContext({ params: { id: log.id }, user: { id: other.id } });
+    await deleteWeightLog(foreign.mockRequest, foreign.mockResponse);
+    expect(foreign.mockResponse.statusCode).toBe(404);
+  });
+
   test('saveWeightLog [Dương] tạo log mới trong database và trả 201', async () => {
     const user = await profileFor(65); const res = await save(user.id, { weightKg: 65.5, recordedDate: today() });
     expect(res.statusCode).toBe(201); expect(await WeightLog.countDocuments({ user: user.id })).toBe(1);
@@ -33,6 +55,16 @@ describe('Integration: weightController + UserProfile + WeightLog', () => {
   test('saveWeightLog [Âm] từ chối cân nặng ngoài khoảng', async () => {
     const user = await profileFor(); const res = await save(user.id, { weightKg: 301, recordedDate: today() });
     expect(res.statusCode).toBe(400); expect(await WeightLog.countDocuments({ user: user.id })).toBe(0);
+  });
+  test('saveWeightLog [Âm/Biên] từ chối ngày sai định dạng và bước nhảy không thực tế', async () => {
+    const user = await profileFor(65);
+    const invalidDate = await save(user.id, { weightKg: 65, recordedDate: 'not-a-date' });
+    expect(invalidDate.statusCode).toBe(400);
+    const olderDate = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    await WeightLog.create({ user: user.id, weightKg: 65, recordedDate: new Date(`${olderDate}T00:00:00.000Z`) });
+    const jump = await save(user.id, { weightKg: 90, recordedDate: today() });
+    expect(jump.statusCode).toBe(400);
+    expect(jump.jsonPayload.code).toBe('UNREALISTIC_WEIGHT_CHANGE');
   });
   test('saveWeightLog [Âm] từ chối ngày tương lai', async () => {
     const user = await profileFor(); const res = await save(user.id, { weightKg: 65, recordedDate: '2999-01-01' });
@@ -75,6 +107,13 @@ describe('Integration: weightController + UserProfile + WeightLog', () => {
     const user = await profileFor(65); const ctx = createMockHttpContext({ user: { id: user.id }, body: {} });
     await applyMilestoneWeight(ctx.mockRequest, ctx.mockResponse);
     expect(ctx.mockResponse.statusCode).toBe(400); expect(ctx.mockResponse.jsonPayload.code).toBe('MILESTONE_NOT_REACHED');
+  });
+  test('applyMilestoneWeight [Âm/Biên] từ chối cân nặng ngoài phạm vi sau khi milestone đến hạn', async () => {
+    const user = await profileFor(65); const oldDate = new Date(Date.now() - 16 * 86400000);
+    await UserProfile.updateOne({ user: user.id }, { $set: { baselineWeightUpdatedAt: oldDate, currentWeightRecordedDate: oldDate } });
+    const ctx = createMockHttpContext({ user: { id: user.id }, body: { weightKg: 301 } });
+    await applyMilestoneWeight(ctx.mockRequest, ctx.mockResponse);
+    expect(ctx.mockResponse.statusCode).toBe(400);
   });
   test('applyMilestoneWeight [Biên] dùng latest log khi body không truyền cân nặng', async () => {
     const user = await profileFor(65); const oldDate = new Date(Date.now() - 16 * 86400000);

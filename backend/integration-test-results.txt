@@ -1,0 +1,2 @@
+  Invalid testPattern tests/integration|* supplied. Running all tests instead.
+  Invalid testPattern tests/integration|* supplied. Running all tests instead.

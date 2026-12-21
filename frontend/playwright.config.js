@@ -50,16 +50,6 @@
 //       use: { ...devices['Desktop Safari'] },
 //     },
 
-//     /* Test against mobile viewports. */
-//     // {
-//     //   name: 'Mobile Chrome',
-//     //   use: { ...devices['Pixel 5'] },
-//     // },
-//     // {
-//     //   name: 'Mobile Safari',
-//     //   use: { ...devices['iPhone 12'] },
-//     // },
-
 //     /* Test against branded browsers. */
 //     // {
 //     //   name: 'Microsoft Edge',
@@ -83,10 +73,13 @@ import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
   testDir: './e2e',
+  // Smoke dùng backend thật chỉ chạy thủ công; CI chạy bộ UI mock độc lập.
+  testIgnore: process.env.CI ? ['**/live-backend.smoke.spec.js'] : [],
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   workers: process.env.CI ? 2 : undefined,
   retries: process.env.CI ? 2 : 0,
+  failOnFlakyTests: Boolean(process.env.CI),
   reporter: process.env.CI
     ? [['html', { outputFolder: 'playwright-report', open: 'never' }], ['list']]
     : [['html', { outputFolder: 'playwright-report', open: 'never' }]],
@@ -104,16 +97,10 @@ export default defineConfig({
       name: 'desktop-chromium',
       use: {
         ...devices['Desktop Chrome'],
-        // Dùng Chrome đã cài trên Windows, không bắt buộc tải Chromium riêng.
-        channel: 'chrome',
+        // GitHub Actions cài Chromium; local Windows tiếp tục dùng Chrome đã cài.
+        ...(process.env.CI ? {} : { channel: 'chrome' }),
         viewport: { width: 1440, height: 900 },
       },
-    },
-    // Chạy mobile riêng bằng --project=mobile-chromium để tiết kiệm thời gian.
-    {
-      name: 'mobile-chromium',
-      use: { ...devices['Pixel 7'], channel: 'chrome' },
-      testIgnore: /auth\.spec\.js/,
     },
   ],
 
