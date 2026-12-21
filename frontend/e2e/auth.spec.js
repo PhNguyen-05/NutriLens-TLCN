@@ -15,6 +15,47 @@ const quanTriVien = {
 }
 
 async function taoPhien(page, user = nguoiDung) {
+  await page.route('**/api/**', async (route) => {
+    const url = route.request().url()
+    // Glob cũng khớp module frontend `/src/api/...`; chỉ mock request API backend.
+    if (new URL(url).pathname.startsWith('/src/api/')) {
+      await route.continue()
+      return
+    }
+    if (url.includes('/api/profile/dashboard-stats')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          isToday: true,
+          profile: { heightCm: 170, currentWeightKg: 65, healthMetrics: { bmi: 22.5, tdee: 2000 } },
+          baselineStatus: { isLocked: false, inGracePeriod: false },
+          meals: [],
+          latestMeals: [],
+          exercises: [],
+          netCalories: 0,
+          avgDeficit: 0,
+          weeklySeries: [],
+        }),
+      })
+      return
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        success: true,
+        data: [],
+        items: [],
+        posts: [],
+        users: [],
+        foods: [],
+        exercises: [],
+        unreadCount: 0,
+        profile: null,
+      }),
+    })
+  })
   await page.addInitScript(({ currentUser }) => {
     localStorage.setItem('nutrilens_access_token', 'e2e-access-token')
     localStorage.setItem('nutrilens_refresh_token', 'e2e-refresh-token')
@@ -63,7 +104,7 @@ test('E2E-AUTH-002 | Âm | đăng nhập sai thông tin hiển thị lỗi', asy
 test('E2E-AUTH-003 | Biên | user thường không được mở trang admin', async ({ page }) => {
   await taoPhien(page, nguoiDung)
 
-  await page.goto('/admin')
+  await page.goto('/admin', { waitUntil: 'domcontentloaded' })
 
   // Route guard của NutriLens chuyển user thường về dashboard.
   await expect(page).toHaveURL(/\/dashboard$/)
@@ -72,7 +113,7 @@ test('E2E-AUTH-003 | Biên | user thường không được mở trang admin', a
 test('E2E-AUTH-004 | Dương | admin mở được trang quản trị', async ({ page }) => {
   await taoPhien(page, quanTriVien)
 
-  await page.goto('/admin')
+  await page.goto('/admin', { waitUntil: 'domcontentloaded' })
 
   await expect(page).toHaveURL(/\/admin$/)
 })

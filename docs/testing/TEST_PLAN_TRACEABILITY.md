@@ -34,20 +34,20 @@ Không dùng dữ liệu người dùng thật. Với backend thật, cần cấ
 | AC-AI-02 | AI service từ chối MIME không hỗ trợ và bytes ảnh không đọc được | TC-AI-002, TC-AI-003 | API (FastAPI) | Đã xác minh — `ai_service/test_main.py` (pytest) |
 | AC-FOOD-01 | Backend chuyển ảnh scan hợp lệ sang AI service và trả kết quả | TC-FOOD-001 | API | Có test — `backend/tests/api/extended-flows.test.js` |
 | AC-FOOD-02 | Backend trả lỗi gateway khi AI timeout/kết nối lỗi; file sai loại bị từ chối | TC-FOOD-002, TC-FOOD-003 | API | Có test — `backend/tests/api/extended-flows.test.js` |
-| AC-COM-01 | User tạo bài, bình luận, thích/bỏ thích, sửa và xóa bài của mình | TC-COM-001, TC-COM-002, TC-COM-003 | API | Có test một phần — `backend/tests/api/extended-flows.test.js`; cần bổ sung assert bỏ thích và quyền sở hữu |
-| AC-COM-02 | User gửi report; admin xem và xử lý report bằng giữ/ẩn/khôi phục bài | TC-COM-004, TC-COM-005 | API | Có test một phần (ẩn bài); report/keep/restore cần bổ sung |
-| AC-COM-03 | Guest/user xem danh sách cộng đồng; lỗi đầu vào và truy cập trái quyền được xử lý | TC-COM-006, TC-COM-007 | API/E2E | Có smoke API public một phần; E2E mock hiện có trong `frontend/e2e/` |
-| AC-BLOG-01 | Admin tạo, cập nhật, xuất bản và xóa mềm bài blog | TC-BLOG-001, TC-BLOG-002 | API | Có test một phần — `backend/tests/api/extended-flows.test.js`; update cần bổ sung |
-| AC-BLOG-02 | Guest xem bài đã xuất bản; draft/hidden không xuất hiện công khai | TC-BLOG-003, TC-BLOG-004 | API/E2E | Có test API public listing; E2E backend thật chỉ smoke endpoint, chưa xác nhận UI |
-| AC-ADMIN-01 | Admin khóa/mở khóa user; user thường không được gọi chức năng admin | TC-ADMIN-001, TC-ADMIN-002 | API | Có test khóa đăng nhập trong `auth.test.js`; API khóa/mở khóa và RBAC cần bổ sung |
-| AC-ADMIN-02 | Admin tạo/sửa/ẩn/xóa món ăn và nhóm món ăn | TC-ADMIN-003, TC-ADMIN-004 | API | Cần bổ sung |
-| AC-ADMIN-03 | Admin tạo/sửa/ẩn/xóa bài tập | TC-ADMIN-005, TC-ADMIN-006 | API | Cần bổ sung |
-| AC-ANALYTICS-01 | User/admin lấy thống kê với khoảng ngày hợp lệ; dữ liệu có schema dự kiến | TC-AN-001, TC-AN-002 | API | Cần bổ sung |
-| AC-ANALYTICS-02 | Từ chối ngày sai định dạng hoặc khoảng thống kê vượt giới hạn | TC-AN-003 | API | Cần bổ sung |
+| AC-COM-01 | User tạo bài, bình luận, thích/bỏ thích, sửa và xóa bài của mình | TC-COM-001, TC-COM-002, TC-COM-003 | API | Có test — `backend/tests/api/extended-flows.test.js` |
+| AC-COM-02 | User gửi report; admin xem và xử lý report bằng giữ/ẩn/khôi phục bài | TC-COM-004, TC-COM-005, TC-COM-006 | API | Có test — `backend/tests/api/extended-flows.test.js` |
+| AC-COM-03 | Guest/user xem danh sách cộng đồng; lỗi đầu vào và truy cập trái quyền được xử lý | TC-COM-007 | API/E2E | Có test auth cộng đồng — `backend/tests/api/extended-flows.test.js`; UI mock — `frontend/e2e/` |
+| AC-BLOG-01 | Admin tạo, cập nhật, xuất bản và xóa mềm bài blog | TC-BLOG-001, TC-BLOG-002 | API | Có test — `backend/tests/api/extended-flows.test.js` |
+| AC-BLOG-02 | Guest xem bài đã xuất bản; draft/hidden không xuất hiện công khai | TC-BLOG-003, TC-BLOG-004 | API/E2E | Có test chi tiết published và draft 404 — `backend/tests/api/extended-flows.test.js` |
+| AC-ADMIN-01 | Admin khóa/mở khóa user; user thường không được gọi chức năng admin | TC-ADMIN-001, TC-ADMIN-002 | API | Có test — `backend/tests/api/extended-flows.test.js` |
+| AC-ADMIN-02 | Admin tạo/sửa/ẩn/xóa món ăn và nhóm món ăn | TC-ADMIN-003, TC-ADMIN-004 | API | Có test CRUD dương/âm — `backend/tests/api/extended-flows.test.js` |
+| AC-ADMIN-03 | Admin tạo/sửa/ẩn/xóa bài tập | TC-ADMIN-005, TC-ADMIN-006 | API | Có test CRUD dương/âm — `backend/tests/api/extended-flows.test.js` |
+| AC-ANALYTICS-01 | User/admin lấy thống kê với khoảng ngày hợp lệ; dữ liệu có schema dự kiến | TC-AN-001, TC-AN-002 | API | Có test — `backend/tests/api/extended-flows.test.js` |
+| AC-ANALYTICS-02 | Từ chối ngày sai định dạng hoặc khoảng thống kê vượt giới hạn | TC-AN-003 | API | Có test ngày sai/đảo chiều — `backend/tests/api/extended-flows.test.js` |
 | AC-FE-01 | Validator calo và tiện ích ngày trả kết quả đúng ở ca chuẩn, âm và biên | TC-FE-001, TC-FE-002 | Unit | Có test — `frontend/test/utils.test.js` |
-| AC-FE-02 | Redux slice thể hiện đúng pending/fulfilled/rejected và state tương ứng | TC-FE-003 | Unit | Cần bổ sung |
+| AC-FE-02 | Redux slice thể hiện đúng pending/fulfilled/rejected và state tương ứng | TC-FE-003 | Unit | Có test — `frontend/test/authSlice.test.js` |
 | AC-E2E-01 | User thao tác giao diện đăng nhập/hồ sơ/bữa ăn và nhìn thấy trạng thái tương ứng | TC-E2E-001, TC-E2E-002 | E2E/UI | Có test mock — `frontend/e2e/auth.spec.js`, `profile.spec.js`, `meal-exercise.spec.js` |
-| AC-E2E-02 | Luồng UI có thể gọi backend thật và nhận hợp đồng response từ MongoDB test | TC-E2E-003 | E2E/UI | Có smoke endpoint mới, chưa xác minh; chưa phải luồng UI đầu-cuối |
+| AC-E2E-02 | Luồng UI có thể gọi backend thật và nhận hợp đồng response từ MongoDB test | TC-E2E-003 | E2E/UI | Smoke endpoint đã chạy riêng; không thuộc 13 UI E2E CI tests |
 
 ## 4. Đặc tả test case
 
@@ -69,9 +69,9 @@ Không dùng dữ liệu người dùng thật. Với backend thật, cần cấ
 
 | Test case | AC | Loại | Điều kiện đầu vào | Bước chạy | Kết quả mong đợi | Trạng thái/vị trí |
 |---|---|---|---|---|---|---|
-| TC-AI-001 | AC-AI-01 | Dương | ONNX session stub trả logits 2 lớp; class metadata khớp | GET `/health`, sau đó POST `/predict` với JPEG hợp lệ | Health 200; predict 200; `recognized` boolean và prediction có slug/confidence | Có test mới — `ai_service/test_main.py`; chưa chạy vì thiếu pytest trong máy |
-| TC-AI-002 | AC-AI-02 | Âm | File upload MIME `image/webp` | POST `/predict` với MIME không hỗ trợ | HTTP 415; không gọi inference | Có test mới — `ai_service/test_main.py`; chưa xác minh |
-| TC-AI-003 | AC-AI-02 | Âm | MIME JPEG nhưng bytes không phải ảnh | POST `/predict` với payload hỏng | HTTP 400 với thông báo ảnh không hợp lệ | Có test mới — `ai_service/test_main.py`; chưa xác minh |
+| TC-AI-001 | AC-AI-01 | Dương | ONNX session stub trả logits 2 lớp; class metadata khớp | GET `/health`, sau đó POST `/predict` với JPEG hợp lệ | Health 200; predict 200; `recognized` boolean và prediction có slug/confidence | Đã xác minh CI — `ai_service/test_main.py` |
+| TC-AI-002 | AC-AI-02 | Âm | File upload MIME `image/webp` | POST `/predict` với MIME không hỗ trợ | HTTP 415; không gọi inference | Đã xác minh CI — `ai_service/test_main.py` |
+| TC-AI-003 | AC-AI-02 | Âm | MIME JPEG nhưng bytes không phải ảnh | POST `/predict` với payload hỏng | HTTP 400 với thông báo ảnh không hợp lệ | Đã xác minh CI — `ai_service/test_main.py` |
 | TC-FOOD-001 | AC-FOOD-01 | Dương | `predictFood` mock trả recognized/prediction hợp lệ | POST `/api/food/scan` multipart field `file` JPEG | HTTP 200; kết quả được trả; mock nhận buffer, MIME, tên file | Có — `backend/tests/api/extended-flows.test.js` |
 | TC-FOOD-002 | AC-FOOD-02 | Âm/Biên | `predictFood` mock reject lỗi timeout | POST `/api/food/scan` với JPEG | HTTP 502; body nêu AI timeout; không làm request treo | Có — `backend/tests/api/extended-flows.test.js` |
 | TC-FOOD-003 | AC-FOOD-02 | Âm | Upload file WebP | POST `/api/food/scan` multipart WebP | HTTP 415; AI service không được gọi | Có — `backend/tests/api/extended-flows.test.js` |
@@ -82,29 +82,29 @@ Không dùng dữ liệu người dùng thật. Với backend thật, cần cấ
 |---|---|---|---|---|---|---|
 | TC-COM-001 | AC-COM-01 | Dương | User A có access token | POST `/api/community/posts` với content hợp lệ | HTTP 201; bài được lưu, tác giả là User A | Có — `extended-flows.test.js` |
 | TC-COM-002 | AC-COM-01 | Dương | Bài của User A tồn tại; User A đăng nhập | POST comments, sau đó POST like | Bình luận được lưu và likeCount tăng đúng 1 | Có — `extended-flows.test.js` |
-| TC-COM-003 | AC-COM-01 | Dương/Âm | Bài User A tồn tại; User A và User B có token riêng | A sửa/xóa bài; B thử sửa/xóa bài A | A thành công; B bị từ chối; bài bị xóa không còn public | Có một phần — sửa/xóa của chủ bài có test; case B và toggle unlike cần bổ sung |
-| TC-COM-004 | AC-COM-02 | Dương | User A có bài; User B đăng nhập | B POST `/posts/:id/report` với lý do hợp lệ | HTTP thành công; PostReport lưu đúng reporter/post/status pending | Cần bổ sung |
+| TC-COM-003 | AC-COM-01 | Dương/Âm | Bài User A tồn tại; User A và User B có token riêng | A sửa/xóa bài; B thử sửa/xóa bài A; A like rồi unlike | A thành công; B bị từ chối; likeCount trở về 0 | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-COM-004 | AC-COM-02 | Dương/Âm | User A có bài; User B đăng nhập | B gửi report rồi gửi trùng lần hai | Report pending được lưu; lần trùng trả 409 | Có — `backend/tests/api/extended-flows.test.js` |
 | TC-COM-005 | AC-COM-02 | Dương/Âm | Bài published tồn tại; có admin và user thường | User thường PATCH moderation; admin PATCH action `hide`; kiểm tra DB | User thường 403; admin 200 và status `hidden` | Có — `extended-flows.test.js` |
-| TC-COM-006 | AC-COM-02 | Dương/Biên | Bài hidden và admin tồn tại | Admin gửi action `restore`; sau đó gửi action không hợp lệ | Restore trả 200/status published; action lạ trả 400 | Cần bổ sung |
-| TC-COM-007 | AC-COM-03 | Âm | Không có token hoặc token giả | Gọi endpoint yêu cầu auth như tạo bài/like | HTTP 401; DB không đổi | Có auth middleware coverage rải rác; cần gắn case rõ tới Community |
+| TC-COM-006 | AC-COM-02 | Dương/Biên | Bài tồn tại, admin có token | Admin hide, restore, keep; gửi action lạ | Restore đưa bài về published; action lạ trả 400 | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-COM-007 | AC-COM-03 | Dương/Âm | Guest không có token | Guest xem feed công khai, sau đó thử tạo bài và report | Feed trả bài published; thao tác ghi trả HTTP 401 | Có — `backend/tests/api/extended-flows.test.js` |
 
 ### 4.4 Blog, admin và thống kê
 
 | Test case | AC | Loại | Điều kiện đầu vào | Bước chạy | Kết quả mong đợi | Trạng thái/vị trí |
 |---|---|---|---|---|---|---|
-| TC-BLOG-001 | AC-BLOG-01 | Dương | Admin đăng nhập | POST `/api/admin/blog` với title/content/status Nháp; PUT cập nhật nội dung | Tạo trả 201; update trả 200; DB phản ánh nội dung mới | Có một phần — create có; update cần bổ sung |
+| TC-BLOG-001 | AC-BLOG-01 | Dương | Admin đăng nhập | POST bài Nháp; PUT cập nhật; publish | Tạo trả 201; update/publish trả 200; public detail phản ánh nội dung mới | Có — `backend/tests/api/extended-flows.test.js` |
 | TC-BLOG-002 | AC-BLOG-01 | Dương | Bài nháp tồn tại, admin đăng nhập | PATCH status thành `Đã xuất bản`, DELETE bài | Bài có thể xuất bản; delete chuyển status `Đã xóa` (soft delete) | Có — `extended-flows.test.js` |
-| TC-BLOG-003 | AC-BLOG-02 | Dương | Có một bài published và một draft | GET `/api/blog`; GET chi tiết published | Danh sách chỉ có published; chi tiết published trả 200 | Có list public test trong `extended-flows.test.js`; chi tiết cần bổ sung |
-| TC-BLOG-004 | AC-BLOG-02 | Âm | Draft/hidden tồn tại | Guest GET chi tiết draft/hidden | HTTP 404; không lộ content | Cần bổ sung |
-| TC-ADMIN-001 | AC-ADMIN-01 | Dương | Admin và user active tồn tại | Admin PATCH `/api/admin/users/:id/status` để khóa rồi mở lại | Status đổi theo yêu cầu; admin action log ghi nhận nếu hợp đồng yêu cầu | Cần bổ sung |
-| TC-ADMIN-002 | AC-ADMIN-01 | Âm | User thường có token hợp lệ | User thường gọi PATCH status admin | HTTP 403; status mục tiêu không đổi | Cần bổ sung |
-| TC-ADMIN-003 | AC-ADMIN-02 | Dương | Admin token; dữ liệu Food hợp lệ, slug chưa tồn tại | POST food, PUT cập nhật, PATCH status hidden | Tạo/cập nhật/ẩn trả status đúng; DB phản ánh từng bước | Cần bổ sung |
-| TC-ADMIN-004 | AC-ADMIN-02 | Âm/Biên | Admin token; payload thiếu trường hoặc slug bị trùng | POST food với payload lỗi/trùng | HTTP 400/409 theo hợp đồng; không tạo bản ghi lỗi | Cần bổ sung |
-| TC-ADMIN-005 | AC-ADMIN-03 | Dương | Admin token; exercise hợp lệ, slug chưa tồn tại | POST exercise, PUT cập nhật, PATCH status | Bài tập lưu đúng; status cập nhật đúng | Cần bổ sung |
-| TC-ADMIN-006 | AC-ADMIN-03 | Âm/Biên | Admin token; MET ngoài khoảng hoặc category sai | POST exercise với dữ liệu không hợp lệ | HTTP 400; không tạo document | Cần bổ sung |
-| TC-AN-001 | AC-ANALYTICS-01 | Dương | Admin; dữ liệu fixture có ngày trong khoảng | GET endpoint analytics với `from/to` hợp lệ | HTTP 200; response có summary/daily và số đếm khớp fixture | Cần bổ sung |
-| TC-AN-002 | AC-ANALYTICS-01 | Dương | User có profile/log fixture | GET `/api/profile/trends` với query hợp lệ | HTTP 200; dữ liệu chỉ thuộc user đang đăng nhập và schema hợp đồng | Cần bổ sung |
-| TC-AN-003 | AC-ANALYTICS-02 | Âm/Biên | Admin token | Gọi analytics với ngày sai, `from > to`, hoặc range trên giới hạn | HTTP 400; response nêu lỗi validation | Cần bổ sung |
+| TC-BLOG-003 | AC-BLOG-02 | Dương | Có bài published | Guest GET chi tiết published | HTTP 200; response trả đúng nội dung đã cập nhật | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-BLOG-004 | AC-BLOG-02 | Âm | Draft tồn tại | Guest GET chi tiết draft | HTTP 404; không lộ content | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-ADMIN-001 | AC-ADMIN-01 | Dương | Admin và user active tồn tại | Admin khóa rồi mở user bằng lý do và evidence file | Status locked/active và action log đúng | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-ADMIN-002 | AC-ADMIN-01 | Âm | User thường có token hợp lệ | User thường PATCH status admin | HTTP 403; status mục tiêu không đổi | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-ADMIN-003 | AC-ADMIN-02 | Dương | Admin token; Food/group hợp lệ | Tạo, cập nhật, ẩn, xóa Food; tạo, đổi tên, xóa group | DB phản ánh thay đổi | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-ADMIN-004 | AC-ADMIN-02 | Âm/Biên | Admin token | Payload Food thiếu trường hoặc trùng tên | HTTP 400/409; không tạo bản ghi lỗi | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-ADMIN-005 | AC-ADMIN-03 | Dương | Admin token; exercise hợp lệ | Tạo, cập nhật, ẩn và xóa exercise | DB phản ánh thay đổi | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-ADMIN-006 | AC-ADMIN-03 | Âm/Biên | Admin token; MET ngoài khoảng hoặc tên rỗng | POST exercise không hợp lệ | HTTP 400; không tạo document | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-AN-001 | AC-ANALYTICS-01 | Dương | Admin; from/to hợp lệ | GET `/api/admin/foods/analytics` | HTTP 200; response có summary và daily array | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-AN-002 | AC-ANALYTICS-01 | Dương | Hai user có profile riêng | User gọi `/api/profile/trends?period=7d` | HTTP 200; dữ liệu thuộc user hiện hành | Có — `backend/tests/api/extended-flows.test.js` |
+| TC-AN-003 | AC-ANALYTICS-02 | Âm/Biên | Admin token | Analytics với ngày sai định dạng hoặc from > to | HTTP 400 | Có — `backend/tests/api/extended-flows.test.js` |
 
 ### 4.5 Frontend và E2E
 
@@ -112,10 +112,10 @@ Không dùng dữ liệu người dùng thật. Với backend thật, cần cấ
 |---|---|---|---|---|---|---|
 | TC-FE-001 | AC-FE-01 | Dương | Calorie/macros hợp lệ | Gọi `evaluateCalorieMacroDiscrepancy` | `theoKcal`, `totalGrams`, discrepancy và tỷ lệ macro đúng | Có — `frontend/test/utils.test.js` |
 | TC-FE-002 | AC-FE-01 | Âm/Biên | Calories rỗng, macro bằng 0, ngày nhuận và ngày sai | Gọi calorie/date utilities với dữ liệu từng case | Giá trị rỗng/0 xử lý theo hợp đồng; leap day hợp lệ, ngày sai trả false/rỗng | Có — `frontend/test/utils.test.js` |
-| TC-FE-003 | AC-FE-02 | Dương/Âm | Redux slice có async thunk | Dispatch pending, fulfilled, rejected | Loading/data/error chuyển đúng state ở mỗi action | Cần bổ sung |
+| TC-FE-003 | AC-FE-02 | Dương/Âm | Auth Redux slice có async thunk | Dispatch pending, fulfilled, rejected và logout | Loading/user/token/error/storage chuyển đúng | Có — `frontend/test/authSlice.test.js` |
 | TC-E2E-001 | AC-E2E-01 | Dương | Playwright; API route được mock; user fixture | Mở UI, thao tác login hoặc lưu profile | Điều hướng/thông báo và dữ liệu UI đúng | Có — E2E auth/profile hiện có |
 | TC-E2E-002 | AC-E2E-01 | Âm/Biên | Playwright; API mock trả lỗi hoặc input ở ngưỡng | Gửi dữ liệu sai/biên trên UI | Hiển thị lỗi hoặc chấp nhận đúng boundary; không điều hướng sai | Có — E2E auth/profile/meal-exercise hiện có |
-| TC-E2E-003 | AC-E2E-02 | Dương | Backend test đang chạy; API_BASE_URL trỏ tới backend + MongoDB test | Gọi smoke blog/community; bản mở rộng cần thao tác qua UI và xác nhận dữ liệu | Endpoint trả schema hợp lệ; bản đầy đủ phải xác nhận hành vi UI xuyên backend | Có smoke mới, chưa xác minh — `frontend/e2e/live-backend.smoke.spec.js` |
+| TC-E2E-003 | AC-E2E-02 | Dương | Backend test đang chạy; API_BASE_URL trỏ tới backend + MongoDB test | Gọi smoke blog/community; bản mở rộng cần thao tác qua UI và xác nhận dữ liệu | Endpoint trả schema hợp lệ; bản đầy đủ phải xác nhận hành vi UI xuyên backend | Smoke endpoint đã pass trong lần chạy thủ công trước; workflow CI bỏ qua vì cần backend thật |
 
 ## 5. Quy tắc cập nhật và tiêu chí hoàn thành
 
@@ -132,5 +132,7 @@ Không dùng dữ liệu người dùng thật. Với backend thật, cần cấ
 |---|---|---|---|
 | E2E/UI Playwright desktop | `npm run test:e2e` (thư mục `frontend`) | 14 tests: 13 passed, 1 skipped, 0 failed; 17.7 giây | Kết quả Playwright report do người dùng cung cấp, 21/12/2026 6:29:19 PM. 13 pass, 0 fail, 0 flaky. |
 | E2E smoke backend thật | `npm.cmd run test:e2e -- e2e/live-backend.smoke.spec.js` (thư mục `frontend`, `LIVE_API=1`, `API_BASE_URL=http://127.0.0.1:5000/api`) | 1 passed, 0 failed, 8.6 giây | Kết quả terminal do người dùng cung cấp sau khi backend/MongoDB đã sẵn sàng; kiểm tra endpoint public blog và community. |
+| GitHub Actions CI #13 | `.github/workflows/ci.yml`, commit `5b6a364` | Backend 16 suites/237 tests; AI 2 passed; Frontend 13 passed/0 failed | Artifacts CI được tải và kiểm tra; sau khi bổ sung test case mới cần push và tạo run mới để cập nhật bằng chứng cuối. |
+| Test bổ sung còn lại | `backend: npm run test:api -- --runInBand`; `frontend: npm run test:unit` | Backend API 53 tests pass; Frontend unit 5 tests pass | Kết quả local sau khi bổ sung Community, Blog, Admin, Analytics và Redux. Chưa nằm trong CI #13; cần push để lấy CI run mới. |
 
 Lần E2E UI tổng thể trước đó có 1 skip do chưa bật `LIVE_API`. Sau đó smoke test được chạy riêng khi backend/MongoDB sẵn sàng và đã pass. Một lần thử trước khi backend khởi động trả `ECONNREFUSED 127.0.0.1:5000`; đó là lỗi môi trường và đã được khắc phục ở lần chạy smoke test nêu trên.

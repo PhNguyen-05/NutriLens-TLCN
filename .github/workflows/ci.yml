@@ -92,8 +92,10 @@ jobs:
         run: npm ci
       - name: Install Playwright Chromium and OS dependencies
         run: npx playwright install --with-deps chromium
+      - name: Run frontend unit tests
+        run: npm run test:unit 2>&1 | tee frontend-e2e-ci.log
       - name: Run frontend E2E tests
-        run: npm run test:e2e 2>&1 | tee frontend-e2e-ci.log
+        run: npm run test:e2e 2>&1 | tee -a frontend-e2e-ci.log
       - name: Upload Playwright evidence
         if: always()
         uses: actions/upload-artifact@v4

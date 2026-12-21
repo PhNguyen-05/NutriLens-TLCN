@@ -71,6 +71,8 @@
 
 import { defineConfig, devices } from '@playwright/test'
 
+const e2ePort = process.env.E2E_PORT || '5187'
+
 export default defineConfig({
   testDir: './e2e',
   // Smoke dùng backend thật chỉ chạy thủ công; CI chạy bộ UI mock độc lập.
@@ -85,7 +87,7 @@ export default defineConfig({
     : [['html', { outputFolder: 'playwright-report', open: 'never' }]],
 
   use: {
-    baseURL: process.env.BASE_URL || 'http://127.0.0.1:5175',
+    baseURL: process.env.BASE_URL || `http://127.0.0.1:${e2ePort}`,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     // Video dùng ffmpeg đi kèm Playwright; bật sau khi cài ffmpeg bằng PW_VIDEO=1.
@@ -108,9 +110,10 @@ export default defineConfig({
     ? undefined
     : {
         // 5173 đã bị process khác giữ trên một số máy Windows; khóa cổng riêng cho test.
-        command: 'npm run dev -- --host 127.0.0.1 --port 5175 --strictPort',
-        url: 'http://127.0.0.1:5175',
-        reuseExistingServer: !process.env.CI,
+        command: `npm run dev -- --host 127.0.0.1 --port ${e2ePort} --strictPort`,
+        url: `http://127.0.0.1:${e2ePort}`,
+        // Không dùng lại server ngoài test: port 5175 có thể đang trỏ tới server cũ/ứng dụng khác.
+        reuseExistingServer: false,
         timeout: 120_000,
       },
 })

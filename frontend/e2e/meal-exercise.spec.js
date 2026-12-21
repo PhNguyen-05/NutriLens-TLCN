@@ -1,6 +1,13 @@
 import { test, expect } from '@playwright/test'
 
 async function taoPhien(page) {
+  await page.route('**/api/notifications**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, data: [], unreadCount: 0 }),
+    })
+  })
   await page.addInitScript(() => {
     localStorage.setItem('nutrilens_access_token', 'e2e-access-token')
     localStorage.setItem('nutrilens_refresh_token', 'e2e-refresh-token')
