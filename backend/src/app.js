@@ -64,7 +64,7 @@ app.use((req, res) => {
 
 app.use((err, req, res, next) => {
   console.error('[app] Lỗi không xử lý:', err.message);
-  res.status(err.status || 500).json({
+  res.status(err.status || err.statusCode || 500).json({
     message: err.message || 'Lỗi hệ thống, vui lòng thử lại sau',
   });
 });

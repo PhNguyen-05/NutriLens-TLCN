@@ -173,7 +173,9 @@ async function resendOtp(req, res) {
 
 async function issueTokens(user) {
   const accessToken = signAccessToken({ id: user._id.toString(), role: user.role });
-  const refreshToken = signRefreshToken({ id: user._id.toString() });
+  // Ensure token rotation always creates a distinct credential, including
+  // multiple refreshes issued within the same JWT timestamp second.
+  const refreshToken = signRefreshToken({ id: user._id.toString(), jti: crypto.randomUUID() });
 
   const tokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex');
   user.refreshTokens.push({
