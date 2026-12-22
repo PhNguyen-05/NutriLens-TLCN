@@ -331,10 +331,12 @@ async function createExerciseLog(req, res) {
 
     // Luồng ngoại lệ 5b: Người dùng chưa có thông tin cân nặng trong hồ sơ
     const weight = customWeightKg ? Number(customWeightKg) : await getUserCurrentWeight(req.user.id);
-    if (!weight || weight <= 0) {
+    if (!weight || weight < 20 || weight > 300) {
       return res.status(400).json({
-        message: 'Vui lòng cập nhật cân nặng trong hồ sơ sức khỏe',
-        missingWeight: true,
+        message: customWeightKg
+          ? 'Cân nặng phải trong khoảng từ 20 đến 300 kg'
+          : 'Vui lòng cập nhật cân nặng trong hồ sơ sức khỏe',
+        missingWeight: !customWeightKg,
       });
     }
 
