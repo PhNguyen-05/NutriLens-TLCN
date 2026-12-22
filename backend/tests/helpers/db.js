@@ -43,7 +43,9 @@ async function connectTestDatabase({ useReplicaSet = false } = {}) {
     const uri = new URL(mongoServer.getUri());
     testDatabaseName = `nutrilens_test_${randomUUID().replace(/-/g, '')}`;
     uri.pathname = `/${testDatabaseName}`;
-    await mongoose.connect(uri.toString());
+    await mongoose.connect(uri.toString(), {
+      runtimeAdapters: { os: require('node:os') },
+    });
     testClient = mongoose.connection.getClient();
     assertTestConnection();
 
