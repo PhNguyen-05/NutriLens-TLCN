@@ -8,11 +8,12 @@ on:
   pull_request:
     branches:
       - staging
+    branches: ["**"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-
 concurrency:
   group: nutrilens-ci-${{ github.ref }}
   cancel-in-progress: false
@@ -511,3 +512,101 @@ jobs:
 
           echo "::error::AI Service Health Check failed."
           exit 1
+jobs:
+  backend:
+    name: Backend unit, integration, API and coverage
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install backend dependencies
+        run: npm ci
+      - name: Run unit tests
+        run: npm run test:unit 2>&1 | tee backend-ci.log
+      - name: Run integration tests
+        run: npm run test:integration 2>&1 | tee -a backend-ci.log
+      - name: Run API tests
+        run: npm run test:api -- --runInBand 2>&1 | tee -a backend-ci.log
+      - name: Enforce backend coverage thresholds
+        run: npm run test:coverage -- --runInBand 2>&1 | tee -a backend-ci.log
+      - name: Upload backend test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-evidence
+          path: |
+            backend/backend-ci.log
+            backend/coverage/lcov-report
+          if-no-files-found: warn
+          retention-days: 30
+
+  ai-service:
+    name: AI service pytest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ai_service/requirements-test.txt
+      - name: Install AI test dependencies
+        run: python -m pip install -r ai_service/requirements-test.txt
+      - name: Run AI service tests
+        run: python -m pytest -q ai_service/test_main.py --junitxml=ai-service-junit.xml 2>&1 | tee ai-service-ci.log
+      - name: Upload AI test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-service-test-evidence
+          path: |
+            ai-service-ci.log
+            ai-service-junit.xml
+          if-no-files-found: warn
+          retention-days: 30
+
+  frontend:
+    name: Frontend Playwright E2E
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Install Playwright Chromium and OS dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Run frontend unit tests
+        run: npm run test:unit 2>&1 | tee frontend-e2e-ci.log
+      - name: Run frontend E2E tests
+        run: npm run test:e2e 2>&1 | tee -a frontend-e2e-ci.log
+      - name: Upload Playwright evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-playwright-evidence
+          path: |
+            frontend/frontend-e2e-ci.log
+            frontend/playwright-report
+            frontend/test-results
+          if-no-files-found: warn
+          retention-days: 30
