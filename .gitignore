@@ -26,3 +26,6 @@ backend/uploads/*
 Thumbs.db
 # Thông tin đăng nhập Docker staging - không đưa lên Git
 .env.docker.staging
+**/node_modules/
+/backend/audit-report.json
+**/coverage/
