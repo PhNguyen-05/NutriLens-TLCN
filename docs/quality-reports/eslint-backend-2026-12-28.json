@@ -1,0 +1,831 @@
+{
+  "generatedAt": "2026-12-28T11:38:00.291Z",
+  "tool": {
+    "name": "ESLint",
+    "version": "10.17.0"
+  },
+  "scope": "backend/src/**/*.js",
+  "config": "backend/eslint.config.cjs",
+  "summary": {
+    "filesScanned": 70,
+    "filesWithFindings": 13,
+    "errors": 18,
+    "warnings": 0,
+    "fatalErrors": 0,
+    "fixableErrors": 0,
+    "fixableWarnings": 0
+  },
+  "findingsByRule": {
+    "no-unused-vars": 13,
+    "no-undef": 4,
+    "no-useless-assignment": 1
+  },
+  "files": [
+    {
+      "filePath": "backend/src/app.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'next' is defined but never used.",
+          "line": 65,
+          "column": 25,
+          "endLine": 65,
+          "endColumn": 29
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/config/db.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'indexErr' is defined but never used.",
+          "line": 135,
+          "column": 12,
+          "endLine": 135,
+          "endColumn": 20
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/constants/defaultExercises.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/adminBlogController.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/adminCommunityController.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/adminExerciseController.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'previousTo' is assigned a value but never used.",
+          "line": 62,
+          "column": 11,
+          "endLine": 62,
+          "endColumn": 21
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/adminFoodController.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/adminFoodGroupController.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'reqRes' is assigned a value but never used.",
+          "line": 192,
+          "column": 11,
+          "endLine": 192,
+          "endColumn": 17
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/adminFoodRequestController.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/adminUserController.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/authController.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'err' is defined but never used.",
+          "line": 362,
+          "column": 14,
+          "endLine": 362,
+          "endColumn": 17
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/communityController.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'e' is defined but never used.",
+          "line": 29,
+          "column": 16,
+          "endLine": 29,
+          "endColumn": 17
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/dashboardAnalyticsController.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'daysWithMeals' is assigned a value but never used.",
+          "line": 496,
+          "column": 9,
+          "endLine": 496,
+          "endColumn": 22
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'daysWithExercises' is assigned a value but never used.",
+          "line": 497,
+          "column": 9,
+          "endLine": 497,
+          "endColumn": 26
+        }
+      ],
+      "errorCount": 2,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/exerciseController.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/foodImageController.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/foodScanController.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/notificationController.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/passwordController.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'err' is defined but never used.",
+          "line": 175,
+          "column": 14,
+          "endLine": 175,
+          "endColumn": 17
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/profileController.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'MACRO_RATIOS' is assigned a value but never used.",
+          "line": 23,
+          "column": 3,
+          "endLine": 23,
+          "endColumn": 15
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'safetyWarning' is assigned a value but never used.",
+          "line": 280,
+          "column": 9,
+          "endLine": 280,
+          "endColumn": 22
+        }
+      ],
+      "errorCount": 2,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/controllers/weightController.js",
+      "messages": [
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'profile' is not defined.",
+          "line": 177,
+          "column": 62,
+          "endLine": 177,
+          "endColumn": 69
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'profile' is not defined.",
+          "line": 181,
+          "column": 24,
+          "endLine": 181,
+          "endColumn": 31
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'profile' is not defined.",
+          "line": 181,
+          "column": 43,
+          "endLine": 181,
+          "endColumn": 50
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'profile' is not defined.",
+          "line": 181,
+          "column": 64,
+          "endLine": 181,
+          "endColumn": 71
+        }
+      ],
+      "errorCount": 4,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/middleware/auth.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'err' is defined but never used.",
+          "line": 42,
+          "column": 12,
+          "endLine": 42,
+          "endColumn": 15
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/middleware/authorize.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/middleware/rateLimiters.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/AdminActionLog.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/BlogEngagementEvent.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/BlogPost.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/CommunityPost.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/Exercise.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/ExerciseLog.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/Food.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/FoodGroup.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/FoodRequest.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/MealLog.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/Notification.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/OtpToken.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/PostReport.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/User.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/UserProfile.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/models/WeightLog.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/adminBlogRoutes.js",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'next' is defined but never used.",
+          "line": 35,
+          "column": 41,
+          "endLine": 35,
+          "endColumn": 45
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/adminCommunityRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/adminExerciseRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/adminFoodRequestRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/adminFoodRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/adminUserRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/authRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/blogRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/communityRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/exerciseRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/foodRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/mediaRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/notificationRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/routes/profileRoutes.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/server.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/services/cloudinaryStorage.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/services/foodRequestImageStorage.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/services/mediaStorage.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/services/notificationService.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/services/otpService.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/adminLock.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/aiService.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/calorieValidator.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/hash.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/healthMetrics.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/jwt.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/mailer.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/nutritionGoalUtils.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/otp.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/userUtils.js",
+      "messages": [],
+      "errorCount": 0,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    },
+    {
+      "filePath": "backend/src/utils/weightBaselineUtils.js",
+      "messages": [
+        {
+          "ruleId": "no-useless-assignment",
+          "severity": "error",
+          "message": "The value assigned to 'editHistory' is not used in subsequent statements.",
+          "line": 50,
+          "column": 7,
+          "endLine": 50,
+          "endColumn": 18
+        }
+      ],
+      "errorCount": 1,
+      "warningCount": 0,
+      "fatalErrorCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0
+    }
+  ],
+  "note": "Static analysis report. No source files were modified. Absolute paths and source snippets were excluded."
+}

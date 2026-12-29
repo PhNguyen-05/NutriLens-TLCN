@@ -1,0 +1,149 @@
+{
+  "generatedAt": "2026-12-28T11:51:51.190Z",
+  "tool": {
+    "name": "Ruff",
+    "version": "0.17.8"
+  },
+  "scope": "ai_service/**/*.py",
+  "config": "ai_service/ruff.toml",
+  "lint": {
+    "filesWithFindings": 3,
+    "totalFindings": 11,
+    "findingsByRule": {
+      "I001": 1,
+      "PLR0402": 1,
+      "RUF046": 2,
+      "B008": 1,
+      "B904": 1,
+      "PLR2004": 5
+    },
+    "files": [
+      {
+        "filePath": "ai_service/export_onnx.py",
+        "messages": [
+          {
+            "ruleId": "I001",
+            "message": "Import block is un-sorted or un-formatted",
+            "line": 5,
+            "column": 1,
+            "endLine": 10,
+            "endColumn": 31,
+            "fixAvailable": true
+          },
+          {
+            "ruleId": "PLR0402",
+            "message": "Use `from torch import nn` in lieu of alias",
+            "line": 9,
+            "column": 8,
+            "endLine": 9,
+            "endColumn": 22,
+            "fixAvailable": true
+          }
+        ]
+      },
+      {
+        "filePath": "ai_service/main.py",
+        "messages": [
+          {
+            "ruleId": "RUF046",
+            "message": "Value being cast to `int` is already an integer",
+            "line": 72,
+            "column": 17,
+            "endLine": 72,
+            "endColumn": 49,
+            "fixAvailable": true
+          },
+          {
+            "ruleId": "RUF046",
+            "message": "Value being cast to `int` is already an integer",
+            "line": 75,
+            "column": 17,
+            "endLine": 75,
+            "endColumn": 49,
+            "fixAvailable": true
+          },
+          {
+            "ruleId": "B008",
+            "message": "Do not perform function call `File` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+            "line": 102,
+            "column": 32,
+            "endLine": 102,
+            "endColumn": 41,
+            "fixAvailable": false
+          },
+          {
+            "ruleId": "B904",
+            "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+            "line": 117,
+            "column": 9,
+            "endLine": 117,
+            "endColumn": 72,
+            "fixAvailable": false
+          }
+        ]
+      },
+      {
+        "filePath": "ai_service/test_main.py",
+        "messages": [
+          {
+            "ruleId": "PLR2004",
+            "message": "Magic value used in comparison, consider replacing `200` with a constant variable",
+            "line": 52,
+            "column": 34,
+            "endLine": 52,
+            "endColumn": 37,
+            "fixAvailable": false
+          },
+          {
+            "ruleId": "PLR2004",
+            "message": "Magic value used in comparison, consider replacing `2` with a constant variable",
+            "line": 53,
+            "column": 44,
+            "endLine": 53,
+            "endColumn": 45,
+            "fixAvailable": false
+          },
+          {
+            "ruleId": "PLR2004",
+            "message": "Magic value used in comparison, consider replacing `200` with a constant variable",
+            "line": 55,
+            "column": 36,
+            "endLine": 55,
+            "endColumn": 39,
+            "fixAvailable": false
+          },
+          {
+            "ruleId": "PLR2004",
+            "message": "Magic value used in comparison, consider replacing `415` with a constant variable",
+            "line": 61,
+            "column": 102,
+            "endLine": 61,
+            "endColumn": 105,
+            "fixAvailable": false
+          },
+          {
+            "ruleId": "PLR2004",
+            "message": "Magic value used in comparison, consider replacing `400` with a constant variable",
+            "line": 63,
+            "column": 36,
+            "endLine": 63,
+            "endColumn": 39,
+            "fixAvailable": false
+          }
+        ]
+      }
+    ]
+  },
+  "format": {
+    "checkOnly": true,
+    "filesWouldBeReformatted": 5,
+    "files": [
+      "ai_service/export_onnx.py",
+      "ai_service/fill_names.py",
+      "ai_service/fix_classes_names.py",
+      "ai_service/main.py",
+      "ai_service/test_main.py"
+    ]
+  },
+  "note": "Read-only static analysis. No Python source files, test files, model files or runtime dependencies were modified."
+}

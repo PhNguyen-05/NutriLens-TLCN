@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-28T14:34:35.599Z",
+  "tool": {
+    "name": "Gitleaks",
+    "version": "8.30.1"
+  },
+  "config": "gitleaks.toml",
+  "historyScan": {
+    "commitsScanned": 164,
+    "findings": 0,
+    "status": "passed"
+  },
+  "workingTreeScan": {
+    "totalFindings": 5,
+    "findingsByFile": {
+      ".env.docker.staging": {
+        "count": 3,
+        "findings": [
+          {
+            "ruleId": "generic-api-key",
+            "file": ".env.docker.staging",
+            "startLine": 4,
+            "endLine": 4,
+            "commit": null
+          },
+          {
+            "ruleId": "generic-api-key",
+            "file": ".env.docker.staging",
+            "startLine": 5,
+            "endLine": 5,
+            "commit": null
+          },
+          {
+            "ruleId": "generic-api-key",
+            "file": ".env.docker.staging",
+            "startLine": 6,
+            "endLine": 6,
+            "commit": null
+          }
+        ]
+      },
+      "frontend/.env": {
+        "count": 2,
+        "findings": [
+          {
+            "ruleId": "generic-api-key",
+            "file": "frontend/.env",
+            "startLine": 6,
+            "endLine": 6,
+            "commit": null
+          },
+          {
+            "ruleId": "generic-api-key",
+            "file": "frontend/.env",
+            "startLine": 7,
+            "endLine": 7,
+            "commit": null
+          }
+        ]
+      }
+    },
+    "status": "findings-require-review"
+  },
+  "securityNotes": [
+    "All secret values and matched content were excluded from this report.",
+    "Local environment file findings remain visible and are not allowlisted.",
+    "The two exact historical placeholder exceptions are limited by rule, file, commit and value.",
+    "The report does not establish whether historical credentials were ever used in a deployment environment."
+  ]
+}

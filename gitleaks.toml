@@ -1,0 +1,30 @@
+title = "NutriLens Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+# Exclude only the generated local Python virtual environment.
+[[allowlists]]
+description = "Generated local AI Service virtual environment, not project source."
+paths = [
+    '''(^|/)ai_service/\.venv/'''
+]
+
+# Exact historical JWT placeholders only.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Exact placeholder values in one historical backend environment file."
+condition = "AND"
+commits = [
+    "e91ee6d8fa67771b59ffa267298fa9330a0a65cb"
+]
+paths = [
+    '''^backend/\.env$'''
+]
+regexTarget = "secret"
+regexes = [
+    '''^chuoi_ngau_nhien_dai_it_nhat_32_ky_tu$''',
+    '''^chuoi_ngau_nhien_khac_it_nhat_32_ky_tu$'''
+]

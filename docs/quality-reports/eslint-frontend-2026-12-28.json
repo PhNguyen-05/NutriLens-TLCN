@@ -1,0 +1,1947 @@
+{
+  "generatedAt": "2026-12-28T14:42:23.518Z",
+  "tool": "ESLint",
+  "scope": "frontend/**/*.{js,jsx}",
+  "config": "frontend/eslint.config.js",
+  "summary": {
+    "filesScanned": 126,
+    "filesWithFindings": 67,
+    "errors": 118,
+    "warnings": 4,
+    "findingsByRule": {
+      "no-undef": 14,
+      "react-refresh/only-export-components": 9,
+      "no-unused-vars": 60,
+      "react-hooks/set-state-in-effect": 27,
+      "react-hooks/exhaustive-deps": 4,
+      "react-hooks/refs": 1,
+      "no-useless-escape": 2,
+      "no-useless-assignment": 4,
+      "no-empty": 1
+    }
+  },
+  "files": [
+    {
+      "filePath": "frontend/e2e/admin-surfaces.spec.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/e2e/auth.spec.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/e2e/community-articles-trends.spec.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/e2e/food-scan.spec.js",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'Buffer' is not defined.",
+          "line": 4,
+          "column": 18,
+          "endLine": 4,
+          "endColumn": 24
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/e2e/forgot-password.spec.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/e2e/live-backend.smoke.spec.js",
+      "errorCount": 2,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 5,
+          "column": 13,
+          "endLine": 5,
+          "endColumn": 20
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 6,
+          "column": 16,
+          "endLine": 6,
+          "endColumn": 23
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/e2e/meal-exercise.spec.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/e2e/notifications.spec.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/e2e/profile.spec.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/e2e/weight-tracker.spec.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/eslint.config.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/playwright.config.js",
+      "errorCount": 11,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 74,
+          "column": 17,
+          "endLine": 74,
+          "endColumn": 24
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 79,
+          "column": 15,
+          "endLine": 79,
+          "endColumn": 22
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 81,
+          "column": 23,
+          "endLine": 81,
+          "endColumn": 30
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 82,
+          "column": 12,
+          "endLine": 82,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 83,
+          "column": 12,
+          "endLine": 83,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 84,
+          "column": 29,
+          "endLine": 84,
+          "endColumn": 36
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 85,
+          "column": 13,
+          "endLine": 85,
+          "endColumn": 20
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 90,
+          "column": 14,
+          "endLine": 90,
+          "endColumn": 21
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 94,
+          "column": 12,
+          "endLine": 94,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 103,
+          "column": 13,
+          "endLine": 103,
+          "endColumn": 20
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": "error",
+          "message": "'process' is not defined.",
+          "line": 109,
+          "column": 14,
+          "endLine": 109,
+          "endColumn": 21
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/App.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/api/axiosInstance.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/admin/food-request/FoodRequestDetailModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/admin/food-request/FoodRequestRejectModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/admin/food-request/FoodRequestReviewModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/admin/food-request/foodRequestConstants.jsx",
+      "errorCount": 4,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-refresh/only-export-components",
+          "severity": "error",
+          "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+          "line": 5,
+          "column": 14,
+          "endLine": 5,
+          "endColumn": 33
+        },
+        {
+          "ruleId": "react-refresh/only-export-components",
+          "severity": "error",
+          "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+          "line": 19,
+          "column": 14,
+          "endLine": 19,
+          "endColumn": 34
+        },
+        {
+          "ruleId": "react-refresh/only-export-components",
+          "severity": "error",
+          "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+          "line": 27,
+          "column": 17,
+          "endLine": 27,
+          "endColumn": 28
+        },
+        {
+          "ruleId": "react-refresh/only-export-components",
+          "severity": "error",
+          "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+          "line": 34,
+          "column": 17,
+          "endLine": 34,
+          "endColumn": 34
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/admin/food/ConfirmModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/admin/food/FoodDetailModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'loading' is assigned a value but never used.",
+          "line": 7,
+          "column": 10,
+          "endLine": 7,
+          "endColumn": 17
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/admin/food/FoodFormModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  49 |       const matchingPresets = SERVING_PRESETS.filter((preset) => String(preset.value) === servingSize)\n  50 |       const servingPreset = mappedPreset || (matchingPresets.length === 1 ? matchingPresets[0] : null)\n> 51 |       setForm({\n     |       ^^^^^^^ Avoid calling setState() directly within an effect\n  52 |         name: editTarget.name || '',\n  53 |         foodGroup: g,\n  54 |         servingLabel: servingPreset?.label || '',",
+          "line": 51,
+          "column": 7,
+          "endLine": 51,
+          "endColumn": 14
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/admin/food/FoodGroupManagementModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  45 |   useEffect(() => {\n  46 |     if (isOpen) {\n> 47 |       fetchGroups()\n     |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  48 |       setEditingGroupId(null)\n  49 |       setDeletingGroup(null)\n  50 |       setActionSuccessMsg('')",
+          "line": 47,
+          "column": 7,
+          "endLine": 47,
+          "endColumn": 18
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/admin/food/foodConstants.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/analytics/DayOfWeekChart.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/analytics/EnergyTrendChart.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/analytics/MacroBreakdownChart.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/analytics/MealDistributionChart.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/auth/AuthLayout.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/auth/AuthNotice.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/auth/GoogleAuthButton.jsx",
+      "errorCount": 0,
+      "warningCount": 1,
+      "messages": [
+        {
+          "ruleId": "react-hooks/exhaustive-deps",
+          "severity": "warning",
+          "message": "React Hook useEffect has missing dependencies: 'handleNotifyError' and 'onSuccess'. Either include them or remove the dependency array. If 'onSuccess' changes too often, find the parent component that defines it and wrap that definition in useCallback.",
+          "line": 157,
+          "column": 6,
+          "endLine": 157,
+          "endColumn": 78
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/auth/HealthDisclaimerModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/auth/OtpInput.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/auth/PasswordInput.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/auth/RegisterOtpStep.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/auth/RegisterPersonalInfoStep.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/auth/StepIndicator.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/common/DateInputDdMmYyyy.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/common/DeleteConfirmDialog.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/common/ExerciseNavMenu.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/common/FoodNavMenu.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/common/LoadingButton.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/common/NotificationBell.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/common/UserFooter.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/common/UserHeader.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  11 |   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)\n  12 |\n> 13 |   useEffect(() => setMobileMenuOpen(false), [pathname])\n     |                   ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  14 |\n  15 |   return (\n  16 |     <header className=\"dashboard-header\">",
+          "line": 13,
+          "column": 19,
+          "endLine": 13,
+          "endColumn": 36
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/common/UserNavMenu.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  27 |   const avatarUrl = resolveAvatarUrl(user?.avatarUrl)\n  28 |\n> 29 |   useEffect(() => setAvatarFailed(false), [avatarUrl])\n     |                   ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  30 |\n  31 |   // Tự động đóng dropdown khi click ra ngoài\n  32 |   useEffect(() => {",
+          "line": 29,
+          "column": 19,
+          "endLine": 29,
+          "endColumn": 34
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/community/CommunitySidebar.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/community/CreatePostModal.jsx",
+      "errorCount": 3,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  53 |   useEffect(() => {\n  54 |     if (isOpen) {\n> 55 |       setPostTag(initialTag)\n     |       ^^^^^^^^^^ Avoid calling setState() directly within an effect\n  56 |       setShowNutritionInputs(initialTag === 'Công thức món ăn')\n  57 |     }\n  58 |   }, [isOpen, initialTag])",
+          "line": 55,
+          "column": 7,
+          "endLine": 55,
+          "endColumn": 17
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": "error",
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n  481 |                           className={`mention-item ${isActive ? 'is-active' : ''}`}\n  482 |                           onMouseEnter={() => setActiveMentionIndex(index)}\n> 483 |                           onClick={() => handleSelectMention(item)}\n      |                                          ^^^^^^^^^^^^^^^^^^^ Passing a ref to a function may read its value during render\n  484 |                         >\n  485 |                           {item.type === 'user' ? (\n  486 |                             <div className=\"mention-avatar-wrap\">",
+          "line": 483,
+          "column": 42,
+          "endLine": 483,
+          "endColumn": 61
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/community/DeleteConfirmModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/community/EditPostModal.jsx",
+      "errorCount": 2,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  53 |   useEffect(() => {\n  54 |     if (post) {\n> 55 |       setEditContent(post.content || '')\n     |       ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  56 |       setEditTag(post.tag || 'Chia sẻ chung')\n  57 |       setEditSelectedImageFile(null)\n  58 |       setEditImagePreviewUrl(post.imageUrl ? resolveMediaUrl(post.imageUrl) : '')",
+          "line": 55,
+          "column": 7,
+          "endLine": 55,
+          "endColumn": 21
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/community/PostCard.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/community/PostCommentSection.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/community/ReportPostModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/community/communityUtils.jsx",
+      "errorCount": 2,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-useless-escape",
+          "severity": "error",
+          "message": "Unnecessary escape character: \\..",
+          "line": 104,
+          "column": 70,
+          "endLine": 104,
+          "endColumn": 71
+        },
+        {
+          "ruleId": "no-useless-escape",
+          "severity": "error",
+          "message": "Unnecessary escape character: \\?.",
+          "line": 104,
+          "column": 73,
+          "endLine": 104,
+          "endColumn": 74
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/dashboard/CalorieGaugeCard.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/dashboard/DashboardArticleCard.jsx",
+      "errorCount": 2,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  57 |   useEffect(() => {\n  58 |     const nextUrl = resolveMediaUrl(article?.imageUrl) || getArticleFallbackImage(category)\n> 59 |     setCurrentImg(nextUrl)\n     |     ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  60 |     setImageError(false)\n  61 |   }, [article?.imageUrl, category])\n  62 |",
+          "line": 59,
+          "column": 5,
+          "endLine": 59,
+          "endColumn": 18
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/dashboard/MacroProgressCard.jsx",
+      "errorCount": 2,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n   7 |   useEffect(() => {\n   8 |     if (target === 0) {\n>  9 |       setDisplayValue(0)\n     |       ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  10 |       return\n  11 |     }\n  12 |     const startTime = performance.now()",
+          "line": 9,
+          "column": 7,
+          "endLine": 9,
+          "endColumn": 22
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/dashboard/TodayActivityCard.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/dashboard/WaterTrackerCard.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/exercise/CreateCustomExerciseModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  26 |   useEffect(() => {\n  27 |     if (isOpen) {\n> 28 |       setCustomForm({\n     |       ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  29 |         name: initialName || '',\n  30 |         category: 'cardio',\n  31 |         intensity: 'Trung bình',",
+          "line": 28,
+          "column": 7,
+          "endLine": 28,
+          "endColumn": 20
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/exercise/ExerciseCatalogTab.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  31 |   // Sync incoming searchQ to local state\n  32 |   useEffect(() => {\n> 33 |     setLocalSearch(searchQ)\n     |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  34 |   }, [searchQ])\n  35 |\n  36 |   // Debounce search update (300ms)",
+          "line": 33,
+          "column": 5,
+          "endLine": 33,
+          "endColumn": 19
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/exercise/ExerciseDetailLogModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/exercise/ExerciseDetailModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'loading' is assigned a value but never used.",
+          "line": 31,
+          "column": 10,
+          "endLine": 31,
+          "endColumn": 17
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/exercise/ExerciseEditModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/exercise/ExerciseFormModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'currentIconId' is assigned a value but never used.",
+          "line": 200,
+          "column": 9,
+          "endLine": 200,
+          "endColumn": 22
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/exercise/ExerciseHistoryTab.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/exercise/ExerciseLogModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/exercise/ExerciseVideoModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/exercise/IconPickerModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/exercise/index.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/components/profile/ActivityLevelSection.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/profile/BmiGauge.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/profile/BodyMetricsSection.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/profile/MilestoneReviewModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/profile/NutritionGoalSection.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/profile/PersonalInfoSection.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/profile/UnsafeGoalModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/weight/WeightChart.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/weight/WeightDeleteModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/weight/WeightEditHistoryModal.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/weight/WeightHistoryTable.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/weight/WeightKpiCards.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/weight/WeightLogDialog.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/components/weight/index.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/constants/authConstants.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/constants/exerciseConstants.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/constants/healthConstants.js",
+      "errorCount": 3,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-useless-assignment",
+          "severity": "error",
+          "message": "The value assigned to 'paddedMin' is not used in subsequent statements.",
+          "line": 348,
+          "column": 7,
+          "endLine": 348,
+          "endColumn": 16
+        },
+        {
+          "ruleId": "no-useless-assignment",
+          "severity": "error",
+          "message": "The value assigned to 'paddedMax' is not used in subsequent statements.",
+          "line": 349,
+          "column": 7,
+          "endLine": 349,
+          "endColumn": 16
+        },
+        {
+          "ruleId": "no-useless-assignment",
+          "severity": "error",
+          "message": "The value assigned to 'tickStep' is not used in subsequent statements.",
+          "line": 362,
+          "column": 7,
+          "endLine": 362,
+          "endColumn": 15
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/hooks/useAuth.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/hooks/useCountdown.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/hooks/useIdleTimer.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/main.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/pages/admin/AdminActionLogsModal.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/pages/admin/AdminAnalyticsPage.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/pages/admin/AdminBlogAnalyticsPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'categoryMax' is assigned a value but never used.",
+          "line": 162,
+          "column": 9,
+          "endLine": 162,
+          "endColumn": 20
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/AdminCommunityAnalyticsPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n   95 |   useEffect(() => {\n   96 |     const controller = new AbortController()\n>  97 |     setLoading(true)\n      |     ^^^^^^^^^^ Avoid calling setState() directly within an effect\n   98 |     setLoadError('')\n   99 |\n  100 |     axiosInstance.get('/admin/community/analytics', {",
+          "line": 97,
+          "column": 5,
+          "endLine": 97,
+          "endColumn": 15
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/AdminDashboardPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  111 |     const today = getTodayInVietnam()\n  112 |     const params = { from: today, to: today }\n> 113 |     setDashboardLoading(true)\n      |     ^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  114 |\n  115 |     async function loadDashboard() {\n  116 |       const results = await Promise.allSettled([",
+          "line": 113,
+          "column": 5,
+          "endLine": 113,
+          "endColumn": 24
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/AdminExerciseAnalyticsPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'index' is defined but never used.",
+          "line": 60,
+          "column": 148,
+          "endLine": 60,
+          "endColumn": 153
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/AdminFoodAnalyticsPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'activeShare' is assigned a value but never used.",
+          "line": 136,
+          "column": 9,
+          "endLine": 136,
+          "endColumn": 20
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/AnalyticsChartPeriod.jsx",
+      "errorCount": 5,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-refresh/only-export-components",
+          "severity": "error",
+          "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+          "line": 1,
+          "column": 17,
+          "endLine": 1,
+          "endColumn": 37
+        },
+        {
+          "ruleId": "react-refresh/only-export-components",
+          "severity": "error",
+          "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+          "line": 5,
+          "column": 17,
+          "endLine": 5,
+          "endColumn": 35
+        },
+        {
+          "ruleId": "react-refresh/only-export-components",
+          "severity": "error",
+          "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+          "line": 15,
+          "column": 17,
+          "endLine": 15,
+          "endColumn": 35
+        },
+        {
+          "ruleId": "react-refresh/only-export-components",
+          "severity": "error",
+          "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+          "line": 33,
+          "column": 17,
+          "endLine": 33,
+          "endColumn": 34
+        },
+        {
+          "ruleId": "react-refresh/only-export-components",
+          "severity": "error",
+          "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 40
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/BlogManagementPage.jsx",
+      "errorCount": 2,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'authorName' is assigned a value but never used.",
+          "line": 78,
+          "column": 9,
+          "endLine": 78,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  123 |   useEffect(() => {\n  124 |     const controller = new AbortController()\n> 125 |     loadPosts(controller.signal)\n      |     ^^^^^^^^^ Avoid calling setState() directly within an effect\n  126 |     return () => {\n  127 |       controller.abort()\n  128 |       window.clearTimeout(toastTimerRef.current)",
+          "line": 125,
+          "column": 5,
+          "endLine": 125,
+          "endColumn": 14
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/CommunityModerationPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  128 |   useEffect(() => {\n  129 |     let active = true\n> 130 |     setLoading(true)\n      |     ^^^^^^^^^^ Avoid calling setState() directly within an effect\n  131 |     setLoadError('')\n  132 |     const timer = window.setTimeout(async () => {\n  133 |       try {",
+          "line": 130,
+          "column": 5,
+          "endLine": 130,
+          "endColumn": 15
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/ExerciseManagementPage.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/pages/admin/FoodManagementPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  60 |\n  61 |   useEffect(() => {\n> 62 |     loadGroups()\n     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect\n  63 |   }, [loadGroups, refreshKey])\n  64 |\n  65 |   useEffect(() => {",
+          "line": 62,
+          "column": 5,
+          "endLine": 62,
+          "endColumn": 15
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/FoodRequestManagementPage.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/pages/admin/UserManagementPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'setLimit' is assigned a value but never used.",
+          "line": 63,
+          "column": 17,
+          "endLine": 63,
+          "endColumn": 25
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/admin/communityPostStore.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/pages/auth/ForgotPasswordPage.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/pages/auth/LoginPage.jsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/pages/auth/RegisterPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'confirmPassword' is assigned a value but never used.",
+          "line": 94,
+          "column": 13,
+          "endLine": 94,
+          "endColumn": 28
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/guest/GuestCommunityPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  58 |   useEffect(() => {\n  59 |     let isActive = true\n> 60 |     setLoading(true)\n     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect\n  61 |     axiosInstance.get('/community/posts', {\n  62 |       params: {\n  63 |         page: 1,",
+          "line": 60,
+          "column": 5,
+          "endLine": 60,
+          "endColumn": 15
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/guest/GuestLandingPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  84 |   const navClass = (page) => (currentPage === page ? 'is-current' : undefined)\n  85 |   const currentPageAttr = (page) => (currentPage === page ? 'page' : undefined)\n> 86 |   useEffect(() => setMobileMenuOpen(false), [pathname])\n     |                   ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  87 |   const showMemberLoginNotice = () => {\n  88 |     setMobileMenuOpen(false)\n  89 |     onRequireLogin?.('Bạn cần đăng nhập để sử dụng tính năng dành cho thành viên.')",
+          "line": 86,
+          "column": 19,
+          "endLine": 86,
+          "endColumn": 36
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/user/AnalyticsTrendsPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/user/ArticlesPage.jsx",
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-useless-assignment",
+          "severity": "error",
+          "message": "The value assigned to 'suppressReloadView' is not used in subsequent statements.",
+          "line": 361,
+          "column": 9,
+          "endLine": 361,
+          "endColumn": 27
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/user/CommunityPage.jsx",
+      "errorCount": 4,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'Link' is defined but never used.",
+          "line": 2,
+          "column": 10,
+          "endLine": 2,
+          "endColumn": 14
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  92 |     if (authorId) {\n  93 |       if (user?.id && String(authorId) === String(user.id)) {\n> 94 |         setFeedMode('mine')\n     |         ^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  95 |         setViewedAuthor(null)\n  96 |       } else {\n  97 |         setFeedMode('author')",
+          "line": 94,
+          "column": 9,
+          "endLine": 94,
+          "endColumn": 20
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  109 |   useEffect(() => {\n  110 |     let isActive = true\n> 111 |     setLoading(true)\n      |     ^^^^^^^^^^ Avoid calling setState() directly within an effect\n  112 |\n  113 |     const params = new URLSearchParams()\n  114 |     if (selectedTag && selectedTag !== 'Tất cả') {",
+          "line": 111,
+          "column": 5,
+          "endLine": 111,
+          "endColumn": 15
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/user/DashboardPage.jsx",
+      "errorCount": 4,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'resolveAvatarUrl' is defined but never used.",
+          "line": 16,
+          "column": 10,
+          "endLine": 16,
+          "endColumn": 26
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'handleLogout' is assigned a value but never used.",
+          "line": 230,
+          "column": 17,
+          "endLine": 230,
+          "endColumn": 29
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  251 |   useEffect(() => {\n  252 |     let isActive = true\n> 253 |     setStatsLoading(true)\n      |     ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  254 |\n  255 |     axiosInstance\n  256 |       .get('/profile/dashboard-stats', { params: { date: selectedDate } })",
+          "line": 253,
+          "column": 5,
+          "endLine": 253,
+          "endColumn": 20
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'goalText' is assigned a value but never used.",
+          "line": 448,
+          "column": 9,
+          "endLine": 448,
+          "endColumn": 17
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/user/ExercisePage.jsx",
+      "errorCount": 9,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'useNavigate' is defined but never used.",
+          "line": 2,
+          "column": 16,
+          "endLine": 2,
+          "endColumn": 27
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'user' is assigned a value but never used.",
+          "line": 19,
+          "column": 11,
+          "endLine": 19,
+          "endColumn": 15
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  27 |     const tabParam = searchParams.get('tab')\n  28 |     if (tabParam === 'history' || tabParam === 'catalog') {\n> 29 |       setActiveTab(tabParam)\n     |       ^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  30 |     }\n  31 |   }, [searchParams])\n  32 |",
+          "line": 29,
+          "column": 7,
+          "endLine": 29,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  101 |       .catch(() => {})\n  102 |\n> 103 |     fetchExercises()\n      |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  104 |     return () => {\n  105 |       alive = false\n  106 |     }",
+          "line": 103,
+          "column": 5,
+          "endLine": 103,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'_' is defined but never used.",
+          "line": 119,
+          "column": 14,
+          "endLine": 119,
+          "endColumn": 15
+        },
+        {
+          "ruleId": "no-empty",
+          "severity": "error",
+          "message": "Empty block statement.",
+          "line": 119,
+          "column": 17,
+          "endLine": 119,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  121 |\n  122 |   useEffect(() => {\n> 123 |     fetchTodayStats()\n      |     ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  124 |   }, [fetchTodayStats])\n  125 |\n  126 |   const fetchLogs = useCallback(async () => {",
+          "line": 123,
+          "column": 5,
+          "endLine": 123,
+          "endColumn": 20
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'_' is defined but never used.",
+          "line": 163,
+          "column": 14,
+          "endLine": 163,
+          "endColumn": 15
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  169 |\n  170 |   useEffect(() => {\n> 171 |     fetchLogs()\n      |     ^^^^^^^^^ Avoid calling setState() directly within an effect\n  172 |   }, [fetchLogs])\n  173 |\n  174 |   function handleCustomStartChange(val) {",
+          "line": 171,
+          "column": 5,
+          "endLine": 171,
+          "endColumn": 14
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/user/FoodScanPage.jsx",
+      "errorCount": 4,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'handleLogout' is assigned a value but never used.",
+          "line": 891,
+          "column": 17,
+          "endLine": 891,
+          "endColumn": 29
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'profileOpen' is assigned a value but never used.",
+          "line": 893,
+          "column": 10,
+          "endLine": 893,
+          "endColumn": 21
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'setProfileOpen' is assigned a value but never used.",
+          "line": 893,
+          "column": 23,
+          "endLine": 893,
+          "endColumn": 37
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'firstName' is assigned a value but never used.",
+          "line": 955,
+          "column": 9,
+          "endLine": 955,
+          "endColumn": 18
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/user/HealthProfilePage.jsx",
+      "errorCount": 3,
+      "warningCount": 1,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        },
+        {
+          "ruleId": "react-hooks/exhaustive-deps",
+          "severity": "warning",
+          "message": "React Hook useEffect has a missing dependency: 'dispatch'. Either include it or remove the dependency array.",
+          "line": 187,
+          "column": 6,
+          "endLine": 187,
+          "endColumn": 8
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  188 |\n  189 |   useEffect(() => {\n> 190 |     if (form.avatarUrl) setImgError(false)\n      |                         ^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  191 |   }, [form.avatarUrl])\n  192 |\n  193 |   // ---------------------------------------------------------------------------",
+          "line": 190,
+          "column": 25,
+          "endLine": 190,
+          "endColumn": 36
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  399 |     if (userExplicitlyChoseOther) return\n  400 |\n> 401 |     setAcknowledgedRisk(null)\n      |     ^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  402 |     setForm((current) => ({\n  403 |       ...current,\n  404 |       healthGoal: recommended,",
+          "line": 401,
+          "column": 5,
+          "endLine": 401,
+          "endColumn": 24
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/user/MealDiaryPage.jsx",
+      "errorCount": 5,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'handleLogout' is assigned a value but never used.",
+          "line": 92,
+          "column": 17,
+          "endLine": 92,
+          "endColumn": 29
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'navigate' is assigned a value but never used.",
+          "line": 93,
+          "column": 9,
+          "endLine": 93,
+          "endColumn": 17
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'profileOpen' is assigned a value but never used.",
+          "line": 94,
+          "column": 10,
+          "endLine": 94,
+          "endColumn": 21
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'setProfileOpen' is assigned a value but never used.",
+          "line": 94,
+          "column": 23,
+          "endLine": 94,
+          "endColumn": 37
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'firstName' is assigned a value but never used.",
+          "line": 95,
+          "column": 9,
+          "endLine": 95,
+          "endColumn": 18
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/pages/user/WeightTrackerPage.jsx",
+      "errorCount": 3,
+      "warningCount": 2,
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'React' is defined but never used.",
+          "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 13
+        },
+        {
+          "ruleId": "no-unused-vars",
+          "severity": "error",
+          "message": "'navigate' is assigned a value but never used.",
+          "line": 27,
+          "column": 9,
+          "endLine": 27,
+          "endColumn": 17
+        },
+        {
+          "ruleId": "react-hooks/exhaustive-deps",
+          "severity": "warning",
+          "message": "React Hook useEffect has a missing dependency: 'closeDialog'. Either include it or remove the dependency array.",
+          "line": 101,
+          "column": 6,
+          "endLine": 101,
+          "endColumn": 92
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": "error",
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n  235 |   useEffect(() => {\n  236 |     if (!loading && location.state?.openLog) {\n> 237 |       openDialog(getLocalDateValue(), '')\n      |       ^^^^^^^^^^ Avoid calling setState() directly within an effect\n  238 |       try {\n  239 |         window.history.replaceState({}, document.title)\n  240 |       } catch {",
+          "line": 237,
+          "column": 7,
+          "endLine": 237,
+          "endColumn": 17
+        },
+        {
+          "ruleId": "react-hooks/exhaustive-deps",
+          "severity": "warning",
+          "message": "React Hook useEffect has a missing dependency: 'openDialog'. Either include it or remove the dependency array.",
+          "line": 244,
+          "column": 6,
+          "endLine": 244,
+          "endColumn": 31
+        }
+      ]
+    },
+    {
+      "filePath": "frontend/src/store/index.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/store/slices/authSlice.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/utils/calorieValidator.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/src/utils/dateFormat.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/test/authSlice.test.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/test/utils.test.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "filePath": "frontend/vite.config.js",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    }
+  ],
+  "note": "Static analysis only. No source code or test files were modified. Absolute paths and source snippets were excluded."
+}
