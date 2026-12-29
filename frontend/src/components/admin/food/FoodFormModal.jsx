@@ -34,7 +34,7 @@ export default function FoodFormModal({
   const [confirmCalorieDiscrepancy, setConfirmCalorieDiscrepancy] = useState(false)
   const fileRef = useRef(null)
 
-  // Danh sách nhóm tổng hợp: mặc định + các nhóm đã có trong database
+  
   const groupOptions = useMemo(() => {
     const set = new Set([...DEFAULT_FOOD_GROUPS, ...allExistingGroups.filter(Boolean)])
     return Array.from(set)
@@ -119,7 +119,7 @@ export default function FoodFormModal({
     setErrors((p) => ({ ...p, servingSize: undefined }))
   }
 
-  // Upload file thật lên server backend
+ 
   async function handleFileUpload(file) {
     if (!file) return
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
@@ -158,7 +158,7 @@ export default function FoodFormModal({
   const servingNutrients = calcServingNutrients(form)
   const pct = nutrientPercent(form)
 
-  // Tính toán nhiệt lượng theo Atwater 4P + 4C + 9F (đồng nhất ngưỡng chuẩn với BE: > 30% và > 30 kcal)
+
   const calcMacroKcal = useMemo(() => {
     const { theoKcal, totalGrams, discrepancyPercent, isDiscrepancySignificant } =
       evaluateCalorieMacroDiscrepancy({

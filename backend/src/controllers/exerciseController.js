@@ -7,11 +7,7 @@ const DEFAULT_EXERCISES = require('../constants/defaultExercises');
 
 let defaultExercisesEnsured = false;
 
-/**
- * Tự động đồng bộ các bài tập mặc định khi khởi động
- * - Chỉ nạp bổ sung bài tập còn thiếu theo slug (không ghi đè các chỉnh sửa của Admin)
- * - Dùng cờ bộ nhớ đệm (cache flag) để tránh query lặp lại 32 lần trên mỗi request của user
- */
+
 async function ensureDefaultExercises() {
   if (defaultExercisesEnsured) return;
 
@@ -38,9 +34,7 @@ async function ensureDefaultExercises() {
   }
 }
 
-/**
- * Lấy cân nặng hợp lệ của người dùng từ hồ sơ sức khỏe
- */
+
 async function getUserCurrentWeight(userId) {
   const [profile, latestWeightLog] = await Promise.all([
     UserProfile.findOne({ user: userId }).lean(),
@@ -56,20 +50,14 @@ async function getUserCurrentWeight(userId) {
   return null;
 }
 
-/**
- * Công thức ước tính Calories:
- * Calories = (MET * 3.5 * Cân nặng (kg) * Thời gian (phút)) / 200
- */
+
 function calculateEstimatedCalories(met, weightKg, durationMinutes) {
   if (!met || !weightKg || !durationMinutes) return 0;
   const result = (met * 3.5 * weightKg * durationMinutes) / 200;
   return Math.round(result);
 }
 
-/**
- * Lấy ngày và giờ hiện tại theo múi giờ Việt Nam (Asia/Ho_Chi_Minh)
- * Tránh lỗi chênh lệch múi giờ trên Server (UTC vs GMT+7)
- */
+
 function getVietnamNow() {
   const now = new Date();
   const todayStr = now.toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
@@ -82,18 +70,13 @@ function getVietnamNow() {
   return { todayStr, nowTimeStr };
 }
 
-/**
- * Lấy chuỗi ngày tối thiểu cho phép ghi nhận nhật ký (mặc định 90 ngày trước)
- */
+
 function getVietnamMinDateStr(daysAgo = 90) {
   const d = new Date();
   d.setDate(d.getDate() - daysAgo);
   return d.toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
 }
 
-/**
- * Tính tổng calories tiêu hao trong ngày bằng MongoDB Aggregation
- */
 async function getDailyTotalCalories(userId, dateStr) {
   const result = await ExerciseLog.aggregate([
     {
@@ -112,14 +95,7 @@ async function getDailyTotalCalories(userId, dateStr) {
   return result[0]?.total || 0;
 }
 
-// =============================================================================
-// CONTROLLERS
-// =============================================================================
 
-/**
- * GET /api/exercises
- * Lấy danh mục bài tập đang hoạt động (kèm tìm kiếm & lọc nhóm)
- */
 async function getExercises(req, res) {
   try {
     await ensureDefaultExercises();
@@ -166,24 +142,21 @@ async function getExercises(req, res) {
   }
 }
 
-/**
- * POST /api/exercises/calculate
- * Ước tính lượng calories tiêu hao trước khi lưu
- */
+
 async function calculateCalories(req, res) {
   try {
     const { exerciseId, durationMinutes, customWeightKg } = req.body;
 
     const duration = Number(durationMinutes);
-    // Luồng ngoại lệ 5a
+    
     if (!duration || duration <= 0) {
       return res.status(400).json({ message: 'Thời lượng tập luyện phải lớn hơn 0' });
     }
 
-    // Lấy cân nặng từ hồ sơ nếu không truyền customWeightKg
+    
     let weight = customWeightKg ? Number(customWeightKg) : await getUserCurrentWeight(req.user.id);
 
-    // Luồng ngoại lệ 5b
+    
     if (!weight || weight <= 0) {
       return res.status(400).json({
         message: 'Vui lòng cập nhật cân nặng trong hồ sơ sức khỏe',
@@ -191,7 +164,7 @@ async function calculateCalories(req, res) {
       });
     }
 
-    // Luồng ngoại lệ 7c
+    
     const exercise = await Exercise.findOne({ _id: exerciseId, isActive: true }).lean();
     if (!exercise || typeof exercise.met !== 'number' || exercise.met <= 0) {
       return res.status(400).json({ message: 'Bài tập chưa có dữ liệu tính calories' });
@@ -217,10 +190,7 @@ async function calculateCalories(req, res) {
   }
 }
 
-/**
- * GET /api/exercises/logs
- * UC22: Xem lịch sử bài tập của người dùng kèm bộ lọc thời gian
- */
+
 async function getExerciseLogs(req, res) {
   try {
     const { date, startDate, endDate, category } = req.query;
@@ -262,12 +232,12 @@ async function getExerciseLogs(req, res) {
       };
     });
 
-    // Tính tổng kết
+   
     const totalCalories = enrichedLogs.reduce((sum, item) => sum + (item.caloriesBurned || 0), 0);
     const totalMinutes = enrichedLogs.reduce((sum, item) => sum + (item.durationMinutes || 0), 0);
     const totalWorkouts = enrichedLogs.length;
 
-    // Lấy thêm thông tin cân nặng hiện tại để frontend tiện hiển thị trạng thái
+    
     const currentWeight = await getUserCurrentWeight(req.user.id);
 
     return res.status(200).json({
@@ -285,10 +255,7 @@ async function getExerciseLogs(req, res) {
   }
 }
 
-/**
- * POST /api/exercises/logs
- * UC21: Ghi nhận bài tập vào lịch sử
- */
+
 async function createExerciseLog(req, res) {
   try {
     const {
@@ -301,7 +268,7 @@ async function createExerciseLog(req, res) {
     } = req.body;
 
     const duration = Number(durationMinutes);
-    // Luồng ngoại lệ 5a: Thời lượng <= 0 hoặc vượt quá 24h
+   
     if (!duration || duration <= 0) {
       return res.status(400).json({ message: 'Thời lượng tập luyện phải lớn hơn 0' });
     }
@@ -329,7 +296,7 @@ async function createExerciseLog(req, res) {
       return res.status(400).json({ message: 'Giờ bắt đầu tập không thể ở thời điểm tương lai' });
     }
 
-    // Luồng ngoại lệ 5b: Người dùng chưa có thông tin cân nặng trong hồ sơ
+    
     const weight = customWeightKg ? Number(customWeightKg) : await getUserCurrentWeight(req.user.id);
     if (!weight || weight < 20 || weight > 300) {
       return res.status(400).json({
@@ -340,13 +307,13 @@ async function createExerciseLog(req, res) {
       });
     }
 
-    // Luồng ngoại lệ 7c: Bài tập không có giá trị MET hợp lệ
+    
     const exercise = await Exercise.findOne({ _id: exerciseId, isActive: true }).lean();
     if (!exercise || typeof exercise.met !== 'number' || exercise.met <= 0) {
       return res.status(400).json({ message: 'Bài tập chưa có dữ liệu tính calories' });
     }
 
-    // Tính lượng calories tiêu hao ước tính theo công thức
+    
     const caloriesBurned = calculateEstimatedCalories(exercise.met, weight, duration);
 
     const newLog = await ExerciseLog.create({
@@ -363,7 +330,7 @@ async function createExerciseLog(req, res) {
       notes: notes ? String(notes).trim() : '',
     });
 
-    // Lấy lại tổng calories tiêu hao trong ngày bằng MongoDB Aggregation
+
     const dailyTotalCalories = await getDailyTotalCalories(req.user.id, logDate);
 
     return res.status(201).json({
@@ -372,16 +339,13 @@ async function createExerciseLog(req, res) {
       dailyTotalCalories,
     });
   } catch (err) {
-    // Luồng ngoại lệ 11d: Hệ thống xảy ra lỗi khi lưu dữ liệu
+  
     console.error('[createExerciseLog] Lỗi:', err.message);
     return res.status(500).json({ message: 'Không thể lưu thông tin bài tập, vui lòng thử lại' });
   }
 }
 
-/**
- * PATCH /api/exercises/logs/:id
- * UC22 Luồng 5a: Sửa bản ghi bài tập & tính lại calories
- */
+
 async function updateExerciseLog(req, res) {
   try {
     const { id } = req.params;
@@ -396,12 +360,12 @@ async function updateExerciseLog(req, res) {
     } = req.body;
 
     const log = await ExerciseLog.findOne({ _id: id, userId: req.user.id });
-    // Luồng ngoại lệ 8e: Bản ghi không còn tồn tại
+   
     if (!log) {
       return res.status(404).json({ message: 'Bản ghi không còn tồn tại' });
     }
 
-    // Luồng ngoại lệ 7b: Thông tin chỉnh sửa không hợp lệ
+    
     let nextDuration = log.durationMinutes;
     if (durationMinutes !== undefined) {
       const parsedDuration = Number(durationMinutes);
@@ -414,7 +378,7 @@ async function updateExerciseLog(req, res) {
       nextDuration = parsedDuration;
     }
 
-    // Cập nhật cân nặng nếu người dùng gửi lên
+    
     const inputWeight = customWeightKg !== undefined ? customWeightKg : weightKg;
     let nextWeight = log.weightKg;
     if (inputWeight !== undefined && inputWeight !== null && inputWeight !== '') {
@@ -448,7 +412,7 @@ async function updateExerciseLog(req, res) {
     let nextCategory = log.category;
 
     if (exerciseId && String(exerciseId) !== String(log.exerciseId)) {
-      // Luồng ngoại lệ 9c: Không tìm thấy bài tập hoặc giá trị MET tương ứng khi cập nhật
+     
       const exercise = await Exercise.findOne({ _id: exerciseId, isActive: true }).lean();
       if (!exercise || typeof exercise.met !== 'number' || exercise.met <= 0) {
         return res.status(400).json({ message: 'Không tìm thấy dữ liệu bài tập để tính calories' });
@@ -462,7 +426,7 @@ async function updateExerciseLog(req, res) {
       log.met = nextMet;
     }
 
-    // Tự động tính toán lại calories tiêu hao tương ứng
+   
     log.durationMinutes = nextDuration;
     log.weightKg = nextWeight;
     log.caloriesBurned = calculateEstimatedCalories(nextMet, nextWeight, nextDuration);
@@ -476,7 +440,7 @@ async function updateExerciseLog(req, res) {
 
     await log.save();
 
-    // Tính lại tổng calories sau khi sửa bằng Aggregation
+   
     const dailyTotalCalories = await getDailyTotalCalories(req.user.id, nextDate);
 
     return res.status(200).json({
@@ -485,22 +449,19 @@ async function updateExerciseLog(req, res) {
       dailyTotalCalories,
     });
   } catch (err) {
-    // Luồng ngoại lệ 8f: Hệ thống xảy ra lỗi khi cập nhật
+   
     console.error('[updateExerciseLog] Lỗi:', err.message);
     return res.status(500).json({ message: 'Không thể cập nhật dữ liệu, vui lòng thử lại' });
   }
 }
 
-/**
- * DELETE /api/exercises/logs/:id
- * UC22 Luồng 5b: Xóa bản ghi bài tập & cập nhật lại tổng calories
- */
+
 async function deleteExerciseLog(req, res) {
   try {
     const { id } = req.params;
 
     const log = await ExerciseLog.findOne({ _id: id, userId: req.user.id });
-    // Luồng ngoại lệ 8e: Bản ghi không còn tồn tại
+    
     if (!log) {
       return res.status(404).json({ message: 'Bản ghi không còn tồn tại' });
     }
@@ -508,7 +469,6 @@ async function deleteExerciseLog(req, res) {
     const logDate = log.date;
     await ExerciseLog.deleteOne({ _id: id });
 
-    // Tính lại tổng calories sau khi xóa bằng MongoDB Aggregation
     const updatedDailyCalories = await getDailyTotalCalories(req.user.id, logDate);
 
     return res.status(200).json({
@@ -516,16 +476,13 @@ async function deleteExerciseLog(req, res) {
       updatedDailyCalories,
     });
   } catch (err) {
-    // Luồng ngoại lệ 8f: Hệ thống xảy ra lỗi khi xóa dữ liệu
+   
     console.error('[deleteExerciseLog] Lỗi:', err.message);
     return res.status(500).json({ message: 'Không thể cập nhật dữ liệu, vui lòng thử lại' });
   }
 }
 
-/**
- * POST /api/exercises/custom
- * Tạo bài tập cá nhân tùy chỉnh
- */
+
 async function createCustomExercise(req, res) {
   try {
     const {
@@ -548,7 +505,7 @@ async function createCustomExercise(req, res) {
       return res.status(400).json({ message: 'Tên bài tập từ 2 đến 100 ký tự' });
     }
 
-    // Kiểm tra xem người dùng đã tạo bài tập trùng tên này chưa
+    
     const existing = await Exercise.findOne({
       userId: req.user.id,
       isActive: true,
@@ -568,7 +525,7 @@ async function createCustomExercise(req, res) {
     const targetCat = categoryMap[category] ? category : 'cardio';
     const catInfo = categoryMap[targetCat];
 
-    // Xác định MET mặc định theo cường độ
+    
     const defaultMetByIntensity = {
       'Nhẹ': 3.5,
       'Trung bình': 6.0,
@@ -582,7 +539,7 @@ async function createCustomExercise(req, res) {
 
     const duration = Number(defaultDurationMinutes) > 0 ? Number(defaultDurationMinutes) : 30;
 
-    // Tạo slug an toàn
+   
     const baseSlug = cleanName
       .toLowerCase()
       .normalize('NFD')
@@ -620,10 +577,6 @@ async function createCustomExercise(req, res) {
   }
 }
 
-/**
- * DELETE /api/exercises/custom/:id
- * Xóa bài tập cá nhân tùy chỉnh
- */
 async function deleteCustomExercise(req, res) {
   try {
     const { id } = req.params;

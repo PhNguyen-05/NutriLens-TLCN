@@ -1,14 +1,3 @@
-/**
- * foodScanController.js
- * UC13 - Nhận diện món ăn qua ảnh (EfficientNet-B3 via FastAPI).
- *
- * Endpoints:
- *   POST /api/food/scan          - Quét ảnh → trả kết quả AI + dinh dưỡng
- *   POST /api/food/meal-logs     - Lưu món vào nhật ký bữa ăn
- *   GET  /api/food/meal-logs     - Lấy nhật ký theo ngày
- *   DELETE /api/food/meal-logs/:id - Xoá 1 dòng trong nhật ký
- */
-
 const { predictFood } = require('../utils/aiService');
 const Food    = require('../models/Food');
 const MealLog = require('../models/MealLog');
@@ -108,12 +97,7 @@ async function searchFoods(req, res, next) {
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   POST /api/food/requests
-   Body: JSON { name, imageUrl?, caloriesPer100g?, proteinPer100g?,
-                carbPer100g?, fatPer100g?, note? }
-   Tạo yêu cầu bổ sung món ăn, trạng thái mặc định: Chờ duyệt.
-────────────────────────────────────────────────────────────── */
+
 async function createFoodRequest(req, res, next) {
   try {
     const requestType = trimToNull(req.body.requestType) || 'addition';
@@ -316,10 +300,7 @@ async function deleteFoodRequest(req, res, next) {
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   GET /api/food/requests?limit=3
-   Lấy các yêu cầu bổ sung món ăn gần đây của user đang đăng nhập.
-────────────────────────────────────────────────────────────── */
+
 async function getFoodRequests(req, res, next) {
   try {
     const rawLimit = Number(req.query.limit || 3);
@@ -342,11 +323,7 @@ async function getFoodRequests(req, res, next) {
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   POST /api/food/scan
-   Body: multipart/form-data  { file: <image> }
-   Trả về: { recognized, predictions, nutrition | null, message }
-────────────────────────────────────────────────────────────── */
+
 async function scanFood(req, res, next) {
   try {
     if (!req.file) {
@@ -452,12 +429,7 @@ async function scanFood(req, res, next) {
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   POST /api/food/meal-logs
-   Body: multipart/form-data { foodSlug, foodName, confidence?, imageUrl?, image?,
-                              servings?, date, mealType? }
-   Lưu 1 bữa ăn vào nhật ký.
-────────────────────────────────────────────────────────────── */
+
 async function addMealLog(req, res, next) {
   try {
     const userId = req.user.id;
@@ -543,10 +515,7 @@ async function addMealLog(req, res, next) {
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   GET /api/food/meal-logs?date=YYYY-MM-DD
-   Lấy tất cả bữa ăn trong ngày của user đang đăng nhập.
-────────────────────────────────────────────────────────────── */
+
 async function getMealLogs(req, res, next) {
   try {
     const userId = req.user.id;
@@ -558,7 +527,7 @@ async function getMealLogs(req, res, next) {
 
     const logs = await MealLog.find({ userId, date }).sort({ createdAt: 1 }).lean();
 
-    // Keep historical logs visible while exposing the food's current catalog status.
+    
     const foodSlugs = [...new Set(logs.map((log) => log.foodSlug).filter(Boolean))];
     const foods = foodSlugs.length
       ? await Food.find({ slug: { $in: foodSlugs } }).select('slug status').lean()
@@ -657,10 +626,7 @@ async function updateMealLog(req, res, next) {
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   DELETE /api/food/meal-logs/:id
-   Xoá 1 dòng nhật ký (chỉ được xoá của chính mình).
-────────────────────────────────────────────────────────────── */
+
 async function deleteMealLog(req, res, next) {
   try {
     const userId = req.user.id;

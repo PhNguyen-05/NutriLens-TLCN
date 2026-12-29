@@ -1,9 +1,4 @@
-/**
- * seedExercises.js
- * Seed danh mục bài tập thể chất phong phú với giá trị MET chuẩn hóa.
- * Dựa trên The 2011 & 2024 Compendium of Physical Activities (Ainsworth et al. / ACSM).
- * Chạy: node scripts/seedExercises.js
- */
+
 require('dotenv').config();
 const mongoose = require('mongoose');
 const Exercise = require('../src/models/Exercise');
@@ -16,7 +11,7 @@ async function seed() {
     await mongoose.connect(uri);
     console.log('[seedExercises] Kết nối MongoDB thành công');
 
-    // Xóa các slug cũ bị trùng/đổi tên trước đây
+  
     const legacySlugs = ['chay-bo-jogging', 'bong-da', 'bong-ro'];
     await Exercise.deleteMany({ slug: { $in: legacySlugs } });
 

@@ -2,10 +2,7 @@ const mongoose = require('mongoose');
 const Notification = require('../models/Notification');
 const { createWelcomeNotifications } = require('../services/notificationService');
 
-/**
- * Lấy danh sách thông báo của người dùng hiện tại theo phân trang chuẩn thương mại
- * GET /api/notifications?page=1&limit=20
- */
+
 async function getNotifications(req, res) {
   try {
     const userId = req.user.id;
@@ -52,10 +49,7 @@ async function getNotifications(req, res) {
   }
 }
 
-/**
- * Lấy số lượng thông báo chưa đọc (endpoint siêu nhẹ cho header polling)
- * GET /api/notifications/unread-count
- */
+
 async function getUnreadCount(req, res) {
   try {
     const userId = req.user.id;
@@ -74,10 +68,7 @@ async function getUnreadCount(req, res) {
   }
 }
 
-/**
- * Đánh dấu 1 thông báo là đã đọc
- * PATCH /api/notifications/:id/read
- */
+
 async function markAsRead(req, res) {
   try {
     const userId = req.user.id;
@@ -120,10 +111,7 @@ async function markAsRead(req, res) {
   }
 }
 
-/**
- * Đánh dấu tất cả thông báo của người dùng là đã đọc
- * PATCH /api/notifications/read-all
- */
+
 async function markAllAsRead(req, res) {
   try {
     const userId = req.user.id;
@@ -144,10 +132,7 @@ async function markAllAsRead(req, res) {
   }
 }
 
-/**
- * Xóa một thông báo của người dùng
- * DELETE /api/notifications/:id
- */
+
 async function deleteNotification(req, res) {
   try {
     const userId = req.user.id;
@@ -185,10 +170,7 @@ async function deleteNotification(req, res) {
   }
 }
 
-/**
- * Xóa toàn bộ thông báo của người dùng
- * DELETE /api/notifications/clear-all
- */
+
 async function deleteAllNotifications(req, res) {
   try {
     const userId = req.user.id;

@@ -24,7 +24,7 @@ export default function ExerciseNavMenu({ onRequireLogin }) {
   const [isOpen, setIsOpen] = useState(false)
   const menuRef = useRef(null)
 
-  // Đóng menu khi click ra ngoài
+  
   useEffect(() => {
     function handleClickOutside(event) {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -35,7 +35,7 @@ export default function ExerciseNavMenu({ onRequireLogin }) {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  // Đóng menu ngay lập tức khi click bất kỳ mục nào
+  
   const handleItemClick = () => {
     setIsOpen(false)
     if (document.activeElement && typeof document.activeElement.blur === 'function') {

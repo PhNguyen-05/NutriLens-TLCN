@@ -5,15 +5,9 @@ const {
 } = require('../../src/utils/nutritionGoalUtils');
 
 describe('nutritionGoalUtils.js - Tính toán mục tiêu dinh dưỡng và Macro', () => {
-  // =========================================================================
-  // 1. Hàm buildNutritionGoal(goal, calorieTarget, macroPercentages, customized)
-  // =========================================================================
   describe('buildNutritionGoal', () => {
     test('TC-NG-001 [Dương] - tính đúng số gram Protein, Carbs, Fat từ calorieTarget và tỷ lệ phần trăm', () => {
-      // Arrange: 2000 kcal, tỷ lệ 30% P / 40% C / 30% F
-      // proteinG = round(2000 * 30 / 400) = 150g
-      // carbsG   = round(2000 * 40 / 400) = 200g
-      // fatG     = round(2000 * 30 / 900) = round(66.67) = 67g
+      // Arrange
       const macros = { protein: 30, carbs: 40, fat: 30 };
 
       // Act
@@ -62,12 +56,10 @@ describe('nutritionGoalUtils.js - Tính toán mục tiêu dinh dưỡng và Macr
     });
   });
 
-  // =========================================================================
-  // 2. Hàm calculateNutritionProposal(metrics, goal, gender)
-  // =========================================================================
+  
   describe('calculateNutritionProposal', () => {
     test('TC-NG-008 [Dương] - đề xuất mục tiêu giảm cân cho Nam dùng tỷ lệ MACRO_RATIOS.lose_weight', () => {
-      // Arrange: TDEE = 2500 -> deficit = min(500, 500) = 500 -> target = 2000 kcal
+      // Arrange
       const metrics = { bmr: 1600, tdee: 2500 };
 
       // Act
@@ -86,7 +78,7 @@ describe('nutritionGoalUtils.js - Tính toán mục tiêu dinh dưỡng và Macr
     });
 
     test('TC-NG-009 [Dương] - đề xuất mục tiêu tăng cân cộng 350 kcal và dùng tỷ lệ 25/55/20', () => {
-      // Arrange: TDEE = 2000 -> target = 2350 kcal
+      // Arrange
       const metrics = { bmr: 1500, tdee: 2000 };
 
       // Act
@@ -107,7 +99,7 @@ describe('nutritionGoalUtils.js - Tính toán mục tiêu dinh dưỡng và Macr
       // Arrange
       const metrics = { bmr: 1500, tdee: 2000 };
 
-      // Act & Assert: MACRO_RATIOS['unknown_goal'] là undefined nên đọc .protein sẽ ném TypeError
+      // Act & Assert
       expect(() => calculateNutritionProposal(metrics, 'unknown_goal', 'male')).toThrow(TypeError);
     });
   });

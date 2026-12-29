@@ -1,11 +1,3 @@
-/**
- * migrateFoodGroups.js
- * Chuẩn hóa toàn bộ nhóm món ăn trong cơ sở dữ liệu về 10 nhóm chuẩn (+ Khác).
- * Khởi tạo dữ liệu bảng FoodGroup.
- *
- * Chạy: node scripts/migrateFoodGroups.js
- */
-
 require('dotenv').config();
 const mongoose = require('mongoose');
 const Food = require('../src/models/Food');
@@ -31,22 +23,22 @@ function mapToStandardGroup(name, slug = '', currentGroup = '') {
   const s = (slug || '').toLowerCase();
   const g = (currentGroup || '').trim();
 
-  // Bánh mì
+  
   if (s.includes('banh-mi') || n.includes('bánh mì') || n.includes('sandwich')) {
     return 'Bánh mì & Sandwich';
   }
 
-  // Bánh canh
+  
   if (s.includes('banh-canh') || n.includes('bánh canh')) {
     return 'Bún, Mì & Phở';
   }
 
-  // Bánh chưng
+  
   if (s.includes('banh-chung') || n.includes('bánh chưng')) {
     return 'Cơm & Xôi';
   }
 
-  // Ăn vặt
+  
   if (
     s.includes('banh-trang') ||
     s.includes('bap-nuong') ||
@@ -61,7 +53,7 @@ function mapToStandardGroup(name, slug = '', currentGroup = '') {
     return 'Ăn vặt & Đường phố';
   }
 
-  // Tráng miệng
+  
   if (
     s.includes('tau-hu') ||
     s.includes('sua-chua') ||
@@ -73,7 +65,7 @@ function mapToStandardGroup(name, slug = '', currentGroup = '') {
     return 'Tráng miệng & Chè';
   }
 
-  // Đồ uống
+  
   if (
     n.includes('cà phê') ||
     n.includes('trà') ||
@@ -84,7 +76,7 @@ function mapToStandardGroup(name, slug = '', currentGroup = '') {
     return 'Đồ uống & Giải khát';
   }
 
-  // Cơm & Xôi
+  
   if (
     s.includes('com-') ||
     s.includes('xoi') ||
@@ -96,7 +88,7 @@ function mapToStandardGroup(name, slug = '', currentGroup = '') {
     return 'Cơm & Xôi';
   }
 
-  // Bún, Mì & Phở
+
   if (
     s.includes('bun-') ||
     s.includes('pho') ||
@@ -114,7 +106,7 @@ function mapToStandardGroup(name, slug = '', currentGroup = '') {
     return 'Bún, Mì & Phở';
   }
 
-  // Canh, Cháo & Súp
+
   if (
     s.includes('canh-') ||
     s.includes('chao-') ||
@@ -128,7 +120,7 @@ function mapToStandardGroup(name, slug = '', currentGroup = '') {
     return 'Canh, Cháo & Súp';
   }
 
-  // Rau, Gỏi & Salad
+ 
   if (
     s.includes('goi-') ||
     s.includes('nem-') ||
@@ -142,7 +134,7 @@ function mapToStandardGroup(name, slug = '', currentGroup = '') {
     return 'Rau, Gỏi & Salad';
   }
 
-  // Bánh truyền thống & Dimsum
+ 
   if (
     s.includes('banh-') ||
     s.includes('ha-cao') ||
@@ -156,7 +148,7 @@ function mapToStandardGroup(name, slug = '', currentGroup = '') {
     return 'Bánh truyền thống & Dimsum';
   }
 
-  // Món thịt, cá & Hải sản
+
   if (
     s.includes('bo-') ||
     s.includes('ca-') ||
@@ -183,7 +175,7 @@ async function run() {
     await mongoose.connect(process.env.MONGO_URI);
     console.log('✅ Kết nối MongoDB thành công');
 
-    // 1. Tạo/cập nhật danh mục FoodGroup
+  
     console.log('📌 1. Khởi tạo danh mục 10 nhóm chuẩn (+ Khác) trong FoodGroup collection...');
     for (const g of STANDARD_GROUPS) {
       await FoodGroup.findOneAndUpdate(
@@ -194,7 +186,7 @@ async function run() {
     }
     console.log(`   Đã đảm bảo ${STANDARD_GROUPS.length} nhóm chuẩn có mặt trong DB.`);
 
-    // 2. Cập nhật bảng Food
+    
     console.log('📌 2. Chuẩn hóa nhóm cho các món trong bảng Food...');
     const allFoods = await Food.find({});
     let foodUpdated = 0;
@@ -208,7 +200,7 @@ async function run() {
     }
     console.log(`   Đã cập nhật ${foodUpdated} món ăn sang nhóm chuẩn.`);
 
-    // 3. Cập nhật bảng FoodRequest
+    
     console.log('📌 3. Chuẩn hóa nhóm cho bảng FoodRequest...');
     const allReqs = await FoodRequest.find({});
     let reqUpdated = 0;
@@ -224,7 +216,7 @@ async function run() {
     }
     console.log(`   Đã cập nhật ${reqUpdated} yêu cầu món ăn.`);
 
-    // 4. Tổng kết số lượng món theo từng nhóm
+   
     const summary = await Food.aggregate([
       { $group: { _id: '$foodGroup', count: { $sum: 1 } } },
       { $sort: { count: -1 } }

@@ -31,7 +31,7 @@ describe('Integration Test: otpService.js + OtpToken (MongoDB)', () => {
   });
 
 
-  // 1. Hàm issueOrUpdateOtp({ email, purpose, isResend })
+
   describe('issueOrUpdateOtp', () => {
     test('TC-INT-OTP-015 [Biên] - cấp mới khi cửa sổ resend vừa hết hạn đặt lại bộ đếm về 0', async () => {
       const email = 'window-edge@nutrilens.test';
@@ -202,7 +202,7 @@ describe('Integration Test: otpService.js + OtpToken (MongoDB)', () => {
   });
 
 
-  // 2. Hàm verifyOtpCode({ email, purpose, otp })
+  
   describe('verifyOtpCode', () => {
     test('TC-INT-OTP-016 [Âm] - sai OTP ở lần thử thứ 5 vẫn lưu attempts = 5 để lần sau bị khóa', async () => {
       const email = 'attempt-five-wrong@nutrilens.test';
@@ -327,7 +327,7 @@ describe('Integration Test: otpService.js + OtpToken (MongoDB)', () => {
   });
 
 
-  // 3. Hàm issueOtp(email, purpose)
+ 
 
   describe('issueOtp', () => {
     test('TC-INT-OTP-017 [Dương] - cấp OTP qua hàm tương thích và lưu token trong MongoDB', async () => {

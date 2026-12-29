@@ -21,11 +21,6 @@ import {
 const STEPS = ['Thông tin cá nhân', 'Xác thực email']
 const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/
 
-/**
- * Trang đăng ký (UC01) — Điều phối luồng 2 bước:
- *  Bước 0: RegisterPersonalInfoStep
- *  Bước 1: RegisterOtpStep
- */
 export default function RegisterPage() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
@@ -51,7 +46,7 @@ export default function RegisterPage() {
     if (googleError) setGoogleError('')
   }
 
-  /** Validate form trước khi gửi API */
+  
   function validate() {
     if (!form.fullName.trim()) return 'Vui lòng nhập họ và tên.'
     if (form.fullName.trim().length > 70) return 'Họ và tên không được vượt quá 70 ký tự.'
@@ -80,7 +75,7 @@ export default function RegisterPage() {
     return null
   }
 
-  /** Bước 0 → Đăng ký, server gửi OTP */
+  
   async function handleRegisterSubmit(e) {
     e.preventDefault()
     setFormError('')
@@ -107,7 +102,7 @@ export default function RegisterPage() {
     }
   }
 
-  /** Bước 1 → Xác thực OTP */
+  
   async function handleVerifyOtp(e) {
     e.preventDefault()
     dispatch(clearError())
@@ -124,7 +119,7 @@ export default function RegisterPage() {
     }
   }
 
-  /** Gửi lại OTP */
+  
   async function handleResendOtp() {
     dispatch(clearError())
     setSuccessMsg('')

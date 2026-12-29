@@ -19,7 +19,7 @@ const {
 
 const router = express.Router();
 
-// Cấu hình Multer cho việc đính kèm hình ảnh minh họa bài viết
+
 const postImageUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
@@ -35,7 +35,7 @@ const postImageUpload = multer({
   },
 });
 
-// Middleware xử lý lỗi từ Multer (Ngoại lệ 4b/5b)
+
 function handleUploadError(err, req, res, next) {
   if (err instanceof multer.MulterError) {
     if (err.code === 'LIMIT_FILE_SIZE') {
@@ -49,17 +49,16 @@ function handleUploadError(err, req, res, next) {
   return next();
 }
 
-// Routes
-// 1. Lấy danh sách bài viết cộng đồng (xem bảng tin)
+
 router.get('/posts', optionalAuth, getPosts);
 
-// 1.0 Lấy thống kê bảng xếp hạng Sidebar (Top Contributors & Trending Recipe) có cache
+
 router.get('/sidebar-stats', optionalAuth, getSidebarStats);
 
-// 1.1 Gợi ý thành viên và thẻ tag khi gõ @
+// Gợi ý thành viên và thẻ tag khi gõ @
 router.get('/mention-suggestions', optionalAuth, getMentionSuggestions);
 
-// 2. UC26: Đăng bài viết cộng đồng
+
 router.post(
   '/posts',
   requireAuth,
@@ -68,15 +67,15 @@ router.post(
   createPost
 );
 
-// 3. Tương tác Thích / Bỏ thích
+
 router.post('/posts/:id/like', requireAuth, toggleLike);
 
-// 4. UC27: Bình luận bài viết
+
 router.post('/posts/:id/comments', requireAuth, addComment);
 router.put('/posts/:postId/comments/:commentId', requireAuth, updateComment);
 router.delete('/posts/:postId/comments/:commentId', requireAuth, deleteComment);
 
-// 5. Chỉnh sửa và Xóa bài viết
+
 router.put(
   '/posts/:id',
   requireAuth,
@@ -86,7 +85,6 @@ router.put(
 );
 router.delete('/posts/:id', requireAuth, deletePost);
 
-// 6. UC30: Báo cáo vi phạm bài đăng (hỗ trợ đính kèm bằng chứng ảnh)
 router.post(
   '/posts/:id/report',
   requireAuth,

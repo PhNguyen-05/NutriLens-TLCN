@@ -35,7 +35,7 @@ describe('adminLock.js - Tự động mở khóa tài khoản khi hết hạn kh
   });
 
   test('TC-AL-002 [Biên] - adminLockUntil bằng đúng thời điểm hiện tại vẫn được mở khóa', async () => {
-    // Arrange: Điều kiện giữ khóa là adminLockUntil > new Date(), nên bằng nhau sẽ mở khóa
+    // Arrange
     const user = {
       status: 'locked',
       lockReason: 'Spam',

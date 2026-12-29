@@ -8,8 +8,7 @@ const user = {
 }
 
 async function loginSession(page, currentUser = user) {
-  // Mock mọi API nền để lỗi kết nối ngoài phạm vi không làm thay đổi phiên Redux.
-  // Các route nghiệp vụ đăng ký sau sẽ được Playwright ưu tiên xử lý.
+ 
   await page.route('**/api/**', (route) => {
     if (new URL(route.request().url()).pathname.startsWith('/src/api/')) return route.continue()
     return route.fulfill({

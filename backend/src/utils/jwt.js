@@ -7,10 +7,6 @@ const ACCESS_EXPIRES = process.env.JWT_ACCESS_EXPIRES || '15m';
 const REFRESH_EXPIRES = process.env.JWT_REFRESH_EXPIRES || '7d';
 const RESET_EXPIRES = process.env.JWT_RESET_EXPIRES || '10m';
 
-/**
- * payload nên chứa tối thiểu: { id, role }
- * KHÔNG nhét password hay dữ liệu nhạy cảm vào payload vì JWT chỉ mã hóa base64, không mã hóa nội dung.
- */
 function signAccessToken(payload) {
   return jwt.sign(payload, ACCESS_SECRET, { expiresIn: ACCESS_EXPIRES });
 }

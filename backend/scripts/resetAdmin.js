@@ -1,15 +1,3 @@
-/**
- * Script reset mật khẩu admin qua CLI (dùng khi admin không vào được email).
- *
- * Cách dùng:
- *   node ./scripts/resetAdmin.js <email> <mật-khẩu-mới>
- *
- * Ví dụ:
- *   node ./scripts/resetAdmin.js admin@nutrilens.com NewPass@789
- *
- * Yêu cầu: MONGO_URI đúng trong file .env
- */
-
 'use strict';
 
 require('dotenv').config();
@@ -23,7 +11,6 @@ const SALT_ROUNDS = 10;
 const MONGO_URI = process.env.MONGO_URI;
 const [, , emailArg, newPasswordArg] = process.argv;
 
-// ── Validate đầu vào ──────────────────────────────────────────────
 if (!MONGO_URI) {
   console.error('[resetAdmin] ❌ Thiếu MONGO_URI trong file .env');
   process.exit(1);
@@ -43,7 +30,7 @@ if (!PASSWORD_REGEX.test(newPasswordArg)) {
   process.exit(1);
 }
 
-// ── Schema inline ─────────────────────────────────────────────────
+
 const userSchema = new mongoose.Schema(
   {
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
@@ -58,7 +45,7 @@ const userSchema = new mongoose.Schema(
 );
 
 async function resetAdmin() {
-  // Fix DNS SRV lookup cho mongodb+srv:// (giống db.js)
+
   if (MONGO_URI.startsWith('mongodb+srv://')) {
     dns.setServers(['8.8.8.8', '1.1.1.1']);
   }
@@ -86,7 +73,7 @@ async function resetAdmin() {
     process.exit(1);
   }
 
-  // Reset mật khẩu + mở khóa nếu đang bị khóa tạm + xóa toàn bộ phiên cũ
+ 
   user.password = await bcrypt.hash(newPasswordArg, SALT_ROUNDS);
   user.loginAttempts = 0;
   user.lockUntil = null;

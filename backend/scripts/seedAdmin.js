@@ -1,16 +1,3 @@
-/**
- * Script tạo tài khoản admin mặc định.
- *
- * Cách dùng:
- *   npm run seed:admin
- *
- * Script sẽ:
- *  - Kết nối MongoDB theo MONGO_URI trong .env
- *  - Nếu email chưa tồn tại → tạo mới admin
- *  - Nếu đã tồn tại → bỏ qua (không ghi đè)
- *  - Tự động đóng kết nối sau khi xong
- */
-
 'use strict';
 
 require('dotenv').config();
@@ -18,9 +5,7 @@ const dns = require('dns');
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
-// ──────────────────────────────────────────────
-// Cấu hình từ .env (bắt buộc)
-// ──────────────────────────────────────────────
+
 const MONGO_URI = process.env.MONGO_URI;
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
@@ -34,10 +19,7 @@ if (!MONGO_URI || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
   process.exit(1);
 }
 
-// ──────────────────────────────────────────────
-// Schema inline (không import từ models để script
-// chạy độc lập, không kéo theo toàn bộ app)
-// ──────────────────────────────────────────────
+
 const userSchema = new mongoose.Schema(
   {
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
@@ -65,7 +47,7 @@ const userSchema = new mongoose.Schema(
 );
 
 async function seed() {
-  // Fix DNS SRV lookup cho mongodb+srv:// (giống db.js)
+  
   if (MONGO_URI.startsWith('mongodb+srv://')) {
     dns.setServers(['8.8.8.8', '1.1.1.1']);
   }
@@ -73,7 +55,7 @@ async function seed() {
   await mongoose.connect(MONGO_URI);
   console.log('[seedAdmin] Đã kết nối MongoDB');
 
-  // Dùng model tạm — tránh xung đột nếu model "User" đã được đăng ký ở nơi khác
+
   const User =
     mongoose.models.User || mongoose.model('User', userSchema);
 
@@ -91,7 +73,7 @@ async function seed() {
       fullName: ADMIN_FULLNAME,
       authProvider: 'local',
       role: 'admin',
-      status: 'active', // active ngay, không cần OTP
+      status: 'active', 
     });
 
     console.log(`[seedAdmin] ✅ Đã tạo tài khoản admin: ${normalizedEmail}`);

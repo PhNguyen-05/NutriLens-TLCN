@@ -6,10 +6,7 @@ const ACTIVITY_MULTIPLIERS = {
   very_active: 1.9,
 };
 
-/**
- * Calo tối thiểu an toàn theo giới tính.
- * Nguồn: hướng dẫn lâm sàng phổ biến (Harvard Health, WHO).
- */
+
 const CALORIE_FLOOR = { male: 1500, female: 1200 };
 
 function getBmiCategory(bmi) {
@@ -47,17 +44,13 @@ function calculateHealthMetrics({ heightCm, weightKg, dateOfBirth, gender, activ
     return { bmi, bmiCategory: getBmiCategory(bmi), bmr: null, tdee: null };
   }
 
-  // Công thức Mifflin-St Jeor: nam +5, nữ -161.
+ 
   const bmr = Math.round(10 * weight + 6.25 * height - 5 * age + (gender === 'male' ? 5 : -161));
   const multiplier = ACTIVITY_MULTIPLIERS[activityLevel];
   return { bmi, bmiCategory: getBmiCategory(bmi), bmr, tdee: multiplier ? Math.round(bmr * multiplier) : null };
 }
 
 /**
- * Tính calo mục tiêu an toàn.
- * - lose_weight: thâm hụt tối đa 20% TDEE (không quá 500 kcal), không thấp hơn BMR và FLOOR.
- * - gain_weight: cộng 350 kcal.
- * - maintain_weight: bằng TDEE.
  *
  * @param {{ bmr: number, tdee: number }} metrics
  * @param {'lose_weight'|'maintain_weight'|'gain_weight'} goal
@@ -80,7 +73,7 @@ function calcSafeCalorieTarget(metrics, goal, gender) {
   if (goal === 'gain_weight') {
     return Math.round(tdee + 350);
   }
-  return Math.round(tdee); // maintain_weight
+  return Math.round(tdee); 
 }
 
 function getGoalRisk(bmi, targetWeightKg, currentWeightKg, heightCm, specialConditions = []) {

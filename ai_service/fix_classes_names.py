@@ -1,11 +1,3 @@
-"""
-Điền tên món có dấu vào classes.json (chỉ sửa mục có name còn trùng slug,
-không ghi đè tên bạn đã sửa tay).
-
-Cần fill_names.py nằm cùng thư mục. Chạy:
-  python fix_classes_names.py              (mặc định sửa classes.json)
-  python fix_classes_names.py duong\\dan\\classes.json
-"""
 import json
 import sys
 from pathlib import Path

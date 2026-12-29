@@ -150,10 +150,7 @@ async function getExerciseAnalytics(req, res) {
   }
 }
 
-/**
- * GET /api/admin/exercises
- * Lấy danh sách bài tập cho Admin quản lý (kèm tìm kiếm, lọc, sắp xếp, phân trang và thống kê)
- */
+
 async function listExercises(req, res) {
   try {
     const {
@@ -162,21 +159,20 @@ async function listExercises(req, res) {
       intensity = 'all',
       status = 'all',
       sort = 'newest',
-      type = 'system', // 'system' | 'custom' | 'all'
+      type = 'system', 
       page,
       limit,
     } = req.query;
 
     const query = {};
 
-    // Phân loại nguồn bài tập: hệ thống (mặc định) hoặc do người dùng tạo
     if (type === 'system') {
       query.isCustom = { $ne: true };
     } else if (type === 'custom') {
       query.isCustom = true;
     }
 
-    // Lọc theo trạng thái ẩn/hiển thị
+    
     if (status === 'active') {
       query.isActive = true;
     } else if (status === 'hidden') {
@@ -185,17 +181,17 @@ async function listExercises(req, res) {
       return res.status(400).json({ message: 'Trạng thái lọc không hợp lệ' });
     }
 
-    // Lọc theo thể loại
+    
     if (category && category !== 'all') {
       query.category = category;
     }
 
-    // Lọc theo cường độ
+    
     if (intensity && intensity !== 'all') {
       query.intensity = intensity;
     }
 
-    // Tìm kiếm từ khóa theo tên, mô tả hoặc tên nhóm
+    
     const trimmedSearch = search.trim();
     if (trimmedSearch) {
       const reg = new RegExp(escapeRegex(trimmedSearch), 'i');
@@ -205,7 +201,7 @@ async function listExercises(req, res) {
       });
     }
 
-    // Thiết lập sắp xếp (kèm tie-breaker _id để đảm bảo thứ tự phân trang ổn định tuyệt đối, không trùng lặp bản ghi giữa các trang)
+    
     let sortOptions = { createdAt: -1, _id: -1 };
     let useCollation = false;
     if (sort === 'oldest') {
@@ -238,7 +234,7 @@ async function listExercises(req, res) {
       ExerciseLog.countDocuments({}),
     ]);
 
-    // Lấy số lượt ghi nhận cho từng bài tập trong danh sách trang hiện tại
+   
     const exerciseIds = exercises.map((e) => e._id);
     const usageCounts = await ExerciseLog.aggregate([
       { $match: { exerciseId: { $in: exerciseIds } } },
@@ -252,7 +248,7 @@ async function listExercises(req, res) {
       logCount: usageMap.get(String(ex._id)) || 0,
     }));
 
-    // Thống kê theo danh mục (chỉ tính bài tập hệ thống)
+    
     const categoryStats = await Exercise.aggregate([
       { $match: { isCustom: { $ne: true } } },
       { $group: { _id: '$category', count: { $sum: 1 } } },
@@ -284,10 +280,7 @@ async function listExercises(req, res) {
   }
 }
 
-/**
- * GET /api/admin/exercises/:id
- * Xem chi tiết bài tập kèm thông tin sử dụng
- */
+
 async function getExerciseDetail(req, res) {
   try {
     const { id } = req.params;
@@ -325,10 +318,7 @@ async function getExerciseDetail(req, res) {
   }
 }
 
-/**
- * POST /api/admin/exercises
- * Thêm mới bài tập vào danh mục hệ thống (UC25)
- */
+
 async function createExercise(req, res) {
   try {
     const adminId = req.user.id;
@@ -345,13 +335,13 @@ async function createExercise(req, res) {
       isActive = true,
     } = req.body;
 
-    // 4a. Kiểm tra tên bài tập
+    
     const trimmedName = String(name || '').trim();
     if (!trimmedName) {
       return res.status(400).json({ message: 'Tên bài tập không được để trống' });
     }
 
-    // 4b. Kiểm tra giá trị MET
+    
     const metNum = Number(met);
     if (met === undefined || met === null || met === '' || !Number.isFinite(metNum) || metNum <= 0) {
       return res.status(400).json({ message: 'Giá trị MET không hợp lệ' });
@@ -360,7 +350,7 @@ async function createExercise(req, res) {
       return res.status(400).json({ message: 'Giá trị MET không được vượt quá 30.0' });
     }
 
-    // 4c. Kiểm tra trùng lặp tên bài tập hệ thống
+    
     const existing = await Exercise.findOne({
       name: { $regex: `^${escapeRegex(trimmedName)}$`, $options: 'i' },
       isCustom: { $ne: true },
@@ -386,12 +376,12 @@ async function createExercise(req, res) {
     }
     const validDuration = Math.round(durationNum);
 
-    // Xử lý icon: nếu để trống hoặc "default" -> tự động lấy icon mặc định của thể loại
+    
     const validIcon = icon && String(icon).trim() && String(icon).trim() !== 'default'
       ? String(icon).trim()
       : (DEFAULT_CATEGORY_ICONS[validCategory] || 'bi-activity');
 
-    // Sinh slug duy nhất
+   
     let baseSlug = slugify(trimmedName) || 'bai-tap';
     let candidateSlug = baseSlug;
     let counter = 1;
@@ -416,7 +406,7 @@ async function createExercise(req, res) {
       isActive: Boolean(isActive),
     });
 
-    // Ghi nhận lịch sử thao tác của Admin
+    
     await AdminActionLog.create({
       adminId,
       actionType: 'create_exercise',
@@ -436,10 +426,7 @@ async function createExercise(req, res) {
   }
 }
 
-/**
- * PUT /api/admin/exercises/:id
- * Chỉnh sửa thông tin bài tập trong danh mục (UC25)
- */
+
 async function updateExercise(req, res) {
   try {
     const adminId = req.user.id;
@@ -466,19 +453,19 @@ async function updateExercise(req, res) {
       isActive,
     } = req.body;
 
-    // 4a. Kiểm tra tên bài tập
+    
     const trimmedName = String(name || '').trim();
     if (!trimmedName) {
       return res.status(400).json({ message: 'Tên bài tập không được để trống' });
     }
 
-    // 4b. Kiểm tra giá trị MET
+    
     const metNum = Number(met);
     if (met === undefined || met === null || met === '' || !Number.isFinite(metNum) || metNum <= 0 || metNum > 30) {
       return res.status(400).json({ message: 'Giá trị MET không hợp lệ' });
     }
 
-    // 4c. Kiểm tra trùng lặp tên bài tập nếu tên bị thay đổi
+    
     const isNameChanged = exercise.name.trim().toLowerCase() !== trimmedName.toLowerCase();
     if (isNameChanged) {
       const existing = await Exercise.findOne({
@@ -498,7 +485,7 @@ async function updateExercise(req, res) {
 
     const validIntensity = ['Nhẹ', 'Trung bình', 'Cao'].includes(intensity) ? intensity : exercise.intensity;
 
-    // Ràng buộc thời lượng gợi ý (defaultDurationMinutes): Bắt buộc > 0 và <= 720
+    
     let validDuration = exercise.defaultDurationMinutes;
     if (defaultDurationMinutes !== undefined) {
       const durationNum = Number(defaultDurationMinutes);
@@ -511,7 +498,7 @@ async function updateExercise(req, res) {
       validDuration = Math.round(durationNum);
     }
 
-    // Xử lý icon: nếu để trống hoặc "default" -> tự động lấy icon mặc định của thể loại
+    
     let validIcon = exercise.icon;
     if (icon !== undefined) {
       const cleanIcon = String(icon || '').trim();
@@ -544,7 +531,7 @@ async function updateExercise(req, res) {
 
     await exercise.save();
 
-    // Ghi nhận lịch sử thao tác của Admin
+    
     await AdminActionLog.create({
       adminId,
       actionType: 'update_exercise',
@@ -564,10 +551,7 @@ async function updateExercise(req, res) {
   }
 }
 
-/**
- * PATCH /api/admin/exercises/:id/status
- * Ẩn hoặc hiển thị bài tập trong danh mục người dùng (UC25 - Luồng thay thế 3a & 3b)
- */
+
 async function updateExerciseStatus(req, res) {
   try {
     const adminId = req.user.id;
@@ -581,7 +565,7 @@ async function updateExerciseStatus(req, res) {
       return res.status(404).json({ message: 'Bài tập không tồn tại' });
     }
 
-    // Nhận diện trạng thái mới qua boolean isActive hoặc string status ('active' / 'hidden')
+    
     let nextActiveState;
     if (typeof req.body.isActive === 'boolean') {
       nextActiveState = req.body.isActive;
@@ -628,10 +612,7 @@ async function updateExerciseStatus(req, res) {
   }
 }
 
-/**
- * DELETE /api/admin/exercises/:id
- * Xóa vĩnh viễn bài tập (chỉ cho phép khi chưa có người dùng nào ghi nhận nhật ký)
- */
+
 async function deleteExercise(req, res) {
   try {
     const adminId = req.user.id;
@@ -645,7 +626,7 @@ async function deleteExercise(req, res) {
       return res.status(404).json({ message: 'Bài tập không tồn tại' });
     }
 
-    // Kiểm tra xem bài tập đã có nhật ký của người dùng chưa
+    
     const logCount = await ExerciseLog.countDocuments({ exerciseId: exercise._id });
     if (logCount > 0) {
       return res.status(400).json({

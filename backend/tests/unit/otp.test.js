@@ -2,9 +2,7 @@ const crypto = require('crypto');
 const { generateOtp, getOtpExpiry, OTP_EXPIRY_MINUTES } = require('../../src/utils/otp');
 
 describe('otp.js - Sinh mã OTP và thời gian hết hạn', () => {
-  // =========================================================================
-  // 1. Hàm generateOtp()
-  // =========================================================================
+
   describe('generateOtp', () => {
     test('TC-OTP-001 [Dương] - sinh ra chuỗi gồm đúng 6 chữ số ngẫu nhiên', () => {
       // Arrange & Act
@@ -16,7 +14,7 @@ describe('otp.js - Sinh mã OTP và thời gian hết hạn', () => {
     });
 
     test('TC-OTP-002 [Biên] - khi crypto.randomInt trả về 0 thì vẫn đệm đủ 6 số 0 ("000000")', () => {
-      // Arrange: Giả lập crypto.randomInt trả về giá trị nhỏ nhất là 0
+      // Arrange
       const randomSpy = jest.spyOn(crypto, 'randomInt').mockReturnValue(0);
 
       // Act
@@ -49,9 +47,7 @@ describe('otp.js - Sinh mã OTP và thời gian hết hạn', () => {
     });
   });
 
-  // =========================================================================
-  // 2. Hàm getOtpExpiry()
-  // =========================================================================
+ 
   describe('getOtpExpiry', () => {
     beforeEach(() => {
       jest.useFakeTimers();

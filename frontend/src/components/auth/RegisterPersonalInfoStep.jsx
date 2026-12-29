@@ -10,9 +10,7 @@ const GENDER_OPTIONS = [
   { value: 'other', label: '🧑 Khác' },
 ]
 
-/**
- * Bước 0 của trang Đăng ký: Nhập thông tin cá nhân và tài khoản.
- */
+
 export default function RegisterPersonalInfoStep({
   form,
   onChange,

@@ -47,7 +47,7 @@ export default function HealthProfilePage() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
-  // Weight log & Baseline lock state
+  
   const [weightLogs, setWeightLogs] = useState([])
   const [baselineStatus, setBaselineStatus] = useState(null)
   const [milestoneModalOpen, setMilestoneModalOpen] = useState(false)
@@ -55,26 +55,25 @@ export default function HealthProfilePage() {
   const [applyingMilestone, setApplyingMilestone] = useState(false)
   const [milestoneError, setMilestoneError] = useState('')
 
-  // Goal conflict warning
+ 
   const [goalWarning, setGoalWarning] = useState(null)
   const [acknowledgedRisk, setAcknowledgedRisk] = useState(null)
 
-  // Custom calorie/macro mode
+  
   const [customized, setCustomized] = useState(false)
   const [customForm, setCustomForm] = useState({ calorieTarget: '', protein: '', carbs: '', fat: '' })
 
-  // Chế độ xem bảng phân loại BMI: 'table' hoặc 'image'
+  
   const [bmiTableView, setBmiTableView] = useState('table')
 
-  // Ngày sinh hiển thị theo chuẩn dd-mm-yyyy
   const [dobDisplay, setDobDisplay] = useState('')
 
-  // Cleanup navigate timeout on unmount
+  
   useEffect(() => {
     return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current) }
   }, [])
 
-  // Esc + focus trap — milestone modal
+  
   useEffect(() => {
     if (!milestoneModalOpen) return
     function onKeyDown(e) {
@@ -86,7 +85,7 @@ export default function HealthProfilePage() {
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [milestoneModalOpen, applyingMilestone])
 
-  // Esc + focus trap — goal warning modal
+  
   useEffect(() => {
     if (!goalWarning) return
     function onKeyDown(e) {
@@ -107,9 +106,7 @@ export default function HealthProfilePage() {
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [goalWarning])
 
-  // ---------------------------------------------------------------------------
-  // Load profile
-  // ---------------------------------------------------------------------------
+
   useEffect(() => {
     let isActive = true
     async function loadProfile() {
@@ -164,7 +161,7 @@ export default function HealthProfilePage() {
           })
         }
 
-        // Sort logs ascending by date
+       
         const sortedLogs = (logsData.weightLogs || []).slice().sort(
           (a, b) => a.recordedDate.localeCompare(b.recordedDate)
         )
@@ -190,9 +187,7 @@ export default function HealthProfilePage() {
     if (form.avatarUrl) setImgError(false)
   }, [form.avatarUrl])
 
-  // ---------------------------------------------------------------------------
-  // Computed values
-  // ---------------------------------------------------------------------------
+
   const age = useMemo(() => {
     if (!form.dateOfBirth) return 0
     const [y, m, d] = form.dateOfBirth.split('-').map(Number)
@@ -419,9 +414,7 @@ export default function HealthProfilePage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bmiInfo?.label])
 
-  // ---------------------------------------------------------------------------
-  // Event handlers
-  // ---------------------------------------------------------------------------
+  
   function updateField(event) {
     const { name, value } = event.target
     setForm((current) => ({ ...current, [name]: value }))
@@ -782,9 +775,7 @@ export default function HealthProfilePage() {
     )
   }
 
-  // ---------------------------------------------------------------------------
-  // Main Render
-  // ---------------------------------------------------------------------------
+ 
   return (
     <div className="dashboard-shell hp-shell">
       <UserHeader />

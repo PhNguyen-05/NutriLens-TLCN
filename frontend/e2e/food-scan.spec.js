@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-// 1x1 valid PNG bytes
+
 const TINY_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=',
   'base64'

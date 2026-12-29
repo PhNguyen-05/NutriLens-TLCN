@@ -1,10 +1,5 @@
 import { useState } from 'react'
 
-/**
- * Modal xác nhận tiêu chuẩn đối tượng sử dụng (Y tế)
- * Dành riêng cho luồng đăng ký Google hoặc các luồng cần xác thực điều kiện sức khỏe.
- * Nếu người dùng từ chối / hủy, hoàn toàn KHÔNG tạo tài khoản trong DB.
- */
 export default function HealthDisclaimerModal({
   isOpen,
   userInfo,

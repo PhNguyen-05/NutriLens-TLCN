@@ -1,10 +1,3 @@
-/**
- * Tiện ích kiểm tra tương quan giữa Calo và 3 chất đa lượng (Protein, Carbs, Fat)
- * đồng nhất ngưỡng chuẩn với backend/src/utils/calorieValidator.js:
- * - Ngưỡng sai lệch: > 30% và chênh lệch tuyệt đối > 30 kcal
- * - Trường hợp cực đoan: Calo > 30 nhưng 3 macro = 0, hoặc ngược lại
- */
-
 export const CALORIE_DISCREPANCY_THRESHOLD = 0.30
 export const CALORIE_DISCREPANCY_MIN_DIFF_KCAL = 30
 

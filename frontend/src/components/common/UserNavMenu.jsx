@@ -10,11 +10,7 @@ function resolveAvatarUrl(url) {
   return `${API_ORIGIN}${url.startsWith('/') ? '' : '/'}${url}`
 }
 
-/**
- * Menu tài khoản (Avatar Dropdown) dùng chung trên toàn bộ header của ứng dụng.
- * Tự động đồng bộ các mục: Hồ sơ cá nhân, Đăng xuất.
- * Tự động đóng khi người dùng click ra ngoài.
- */
+
 export default function UserNavMenu() {
   const { user, handleLogout } = useAuth()
   const navigate = useNavigate()

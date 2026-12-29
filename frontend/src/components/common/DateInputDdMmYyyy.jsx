@@ -6,10 +6,7 @@ import {
   parseDdMmYyyyToIso,
 } from '../../utils/dateFormat'
 
-/**
- * Ô nhập ngày hiển thị chuẩn dd/mm/yyyy kèm nút lịch native.
- * Giá trị đầu vào/đầu ra luôn ở dạng ISO YYYY-MM-DD để đồng bộ với API & state.
- */
+
 export default function DateInputDdMmYyyy({
   id,
   name,

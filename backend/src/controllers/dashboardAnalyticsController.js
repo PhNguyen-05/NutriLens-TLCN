@@ -7,12 +7,7 @@ const ExerciseLog = require('../models/ExerciseLog');
 const { computeBaselineLockStatus, getTodayDateString } = require('../utils/weightBaselineUtils');
 const { buildUserResponse } = require('../utils/userUtils');
 
-/**
- * GET /api/profile/dashboard-stats
- * Lấy toàn bộ số liệu thống kê dinh dưỡng & tập luyện của người dùng tại trang Dashboard
- * Query: ?date=YYYY-MM-DD
- * Tối ưu bằng MongoDB Aggregation Pipeline ($match, $group) cho chu kỳ 7 ngày và distinct query cho Streak
- */
+
 async function getDashboardStats(req, res) {
   try {
     const userId = req.user.id;
@@ -22,7 +17,6 @@ async function getDashboardStats(req, res) {
       ? req.query.date
       : todayVietnam;
 
-    // 1. Lấy thông tin User, Hồ sơ UserProfile và WeightLog gần nhất
     const [user, profile, latestWeightLog] = await Promise.all([
       User.findById(userId).select('fullName email avatarUrl gender dateOfBirth').lean(),
       UserProfile.findOne({ user: userObjectId }).lean(),
@@ -34,7 +28,6 @@ async function getDashboardStats(req, res) {
 
     const baselineStatus = computeBaselineLockStatus(profile, latestWeightLog);
 
-    // 2. Mục tiêu calo & macro
     const calorieTarget = profile?.nutritionGoal?.calorieTarget || profile?.healthMetrics?.tdee || 2000;
     const proteinTarget = profile?.nutritionGoal?.proteinG || Math.round((calorieTarget * 0.25) / 4) || 125;
     const carbsTarget = profile?.nutritionGoal?.carbsG || Math.round((calorieTarget * 0.50) / 4) || 250;
@@ -42,7 +35,7 @@ async function getDashboardStats(req, res) {
     const currentWeight = latestWeightLog?.weightKg || profile?.currentWeightKg || 60;
     const waterTargetMl = Math.max(2000, Math.round(currentWeight * 35));
 
-    // 3. Lấy MealLogs và ExerciseLogs của ngày đã chọn
+   
     const [mealLogs, latestMealDocs, exerciseLogs] = await Promise.all([
       MealLog.find({ userId: userObjectId, date: selectedDate }).sort({ createdAt: -1 }).lean(),
       MealLog.find({ userId: userObjectId }).sort({ createdAt: -1, date: -1 }).limit(5).lean(),
@@ -116,7 +109,7 @@ async function getDashboardStats(req, res) {
       };
     });
 
-    // 4. Thống kê 7 ngày tính đến selectedDate bằng MongoDB Aggregation Pipeline (sử dụng UTC calendar arithmetic để tránh lệch múi giờ)
+  
     const [selY, selM, selD] = selectedDate.split('-').map(Number);
     const dateList = [];
     for (let i = 6; i >= 0; i--) {
@@ -178,7 +171,7 @@ async function getDashboardStats(req, res) {
       };
     });
 
-    // 5. Tính chuỗi ngày liên tiếp ghi nhận (Streak) trong 30 ngày gần đây bằng distinct query
+    
     const thirtyDaysAgoDate = new Date(Date.UTC(selY, selM - 1, selD - 30));
     const y30 = thirtyDaysAgoDate.getUTCFullYear();
     const m30 = String(thirtyDaysAgoDate.getUTCMonth() + 1).padStart(2, '0');
@@ -214,7 +207,7 @@ async function getDashboardStats(req, res) {
     const netCalories = eatenCalories - burnedCalories;
     const remainingCalories = calorieTarget - eatenCalories + burnedCalories;
 
-    // Tính thâm hụt trung bình 7 ngày
+   
     const daysWithData = weeklyDays.filter((d) => d.caloriesIn > 0 || d.caloriesOut > 0);
     const avgDeficit = daysWithData.length
       ? Math.round(daysWithData.reduce((sum, d) => sum + (d.net - calorieTarget), 0) / daysWithData.length)
@@ -263,11 +256,7 @@ async function getDashboardStats(req, res) {
   }
 }
 
-/**
- * Lấy toàn bộ số liệu chỉ số & xu hướng thống kê cá nhân hóa của người dùng (UC Analytics & Trends)
- * Hỗ trợ các chu kỳ: 7d, 14d, 30d, 90d
- * Tối ưu hóa toàn diện bằng MongoDB Aggregation Pipeline ($match, $facet, $group, $sort, $limit)
- */
+
 async function getUserAnalytics(req, res) {
   try {
     const userId = req.user.id;
@@ -284,7 +273,7 @@ async function getUserAnalytics(req, res) {
       ? req.query.endDate
       : todayVietnam;
 
-    // Tính danh sách ngày từ (endStr - numDays + 1) đến endStr (dùng UTC calendar arithmetic tránh lệch múi giờ)
+
     const [ey, em, ed] = endStr.split('-').map(Number);
     const dateList = [];
     for (let i = numDays - 1; i >= 0; i--) {
@@ -296,7 +285,7 @@ async function getUserAnalytics(req, res) {
     }
     const startStr = dateList[0];
 
-    // Chạy song song: User, UserProfile, WeightLog và các Aggregation Pipeline của MealLog & ExerciseLog
+    
     const [user, profile, allWeightLogs, [mealFacetResult], [exerciseFacetResult]] = await Promise.all([
       User.findById(userId).select('fullName email avatarUrl gender dateOfBirth').lean(),
       UserProfile.findOne({ user: userObjectId }).lean(),
@@ -393,7 +382,7 @@ async function getUserAnalytics(req, res) {
       ]),
     ]);
 
-    // Mục tiêu calo & macro
+    
     const calorieTarget = profile?.nutritionGoal?.calorieTarget || profile?.healthMetrics?.tdee || 2000;
     const bmr = profile?.healthMetrics?.bmr || 1500;
     const tdee = profile?.healthMetrics?.tdee || 2000;
@@ -403,7 +392,6 @@ async function getUserAnalytics(req, res) {
     const targetWeightKg = profile?.targetWeightKg || null;
     const initialWeightKg = profile?.currentWeightKg || (allWeightLogs[0]?.weightKg ?? 60);
 
-    // Map weight logs theo 'YYYY-MM-DD'
     const weightMap = new Map();
     allWeightLogs.forEach((log) => {
       if (log.recordedDate) {
@@ -412,7 +400,7 @@ async function getUserAnalytics(req, res) {
       }
     });
 
-    // Xử lý dữ liệu meal từ Aggregation Pipeline
+    
     const dailyMealMap = new Map();
     const mealCategoryCount = { breakfast: 0, lunch: 0, dinner: 0, snack: 0 };
     const mealCategoryCalories = { breakfast: 0, lunch: 0, dinner: 0, snack: 0 };
@@ -463,7 +451,7 @@ async function getUserAnalytics(req, res) {
       imageUrl: f.imageUrl || null,
     }));
 
-    // Xử lý dữ liệu exercise từ Aggregation Pipeline
+    
     const dailyExerciseMap = new Map();
     (exerciseFacetResult?.daily || []).forEach((item) => {
       dailyExerciseMap.set(item._id, {
@@ -571,7 +559,7 @@ async function getUserAnalytics(req, res) {
       };
     });
 
-    // Tính streak hiện tại bằng distinct query (tận dụng index, chỉ lấy trong 365 ngày gần nhất)
+    
     const oneYearAgo = new Date();
     oneYearAgo.setDate(oneYearAgo.getDate() - 365);
     const oneYearAgoStr = oneYearAgo.toISOString().slice(0, 10);

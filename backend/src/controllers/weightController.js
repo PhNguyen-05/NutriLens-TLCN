@@ -14,10 +14,7 @@ const {
 } = require('../utils/weightBaselineUtils');
 const { buildNutritionGoal, calculateNutritionProposal } = require('../utils/nutritionGoalUtils');
 
-/**
- * GET /api/profile/weight-logs
- * Lấy toàn bộ lịch sử cân nặng của người dùng và trạng thái bảo lưu mốc 14 ngày
- */
+
 async function getWeightLogs(req, res) {
   try {
     const [logs, profile] = await Promise.all([
@@ -36,10 +33,7 @@ async function getWeightLogs(req, res) {
   }
 }
 
-/**
- * POST /api/profile/weight-logs
- * Ghi nhận số cân nặng hàng ngày. Tối đa 5 lần/ngày, hỗ trợ ghi đè (overwrite).
- */
+
 async function saveWeightLog(req, res) {
   try {
     const weightKg = Number(req.body.weightKg);
@@ -99,7 +93,7 @@ async function saveWeightLog(req, res) {
       return res.status(400).json({ code: 'UNREALISTIC_WEIGHT_CHANGE', message: jumpErrorNext });
     }
 
-    // Nếu chưa có nhật ký nào trước/sau, kiểm tra so với mốc ban đầu trong hồ sơ
+   
     if (!prevLog && !nextLog && profile.currentWeightKg != null) {
       const baselineDate = toUtcDateOnly(profile.currentWeightRecordedDate)
         || toUtcDateOnly(profile.createdAt)
@@ -197,10 +191,7 @@ async function saveWeightLog(req, res) {
   }
 }
 
-/**
- * DELETE /api/profile/weight-logs/:id
- * Xóa một bản ghi cân nặng theo ID
- */
+
 async function deleteWeightLog(req, res) {
   try {
     const log = await WeightLog.findOneAndDelete({ _id: req.params.id, user: req.user.id });
@@ -225,10 +216,7 @@ async function deleteWeightLog(req, res) {
   }
 }
 
-/**
- * POST /api/profile/apply-milestone-weight
- * Áp dụng mốc cân nặng mới sau chu kỳ 14 ngày
- */
+
 async function applyMilestoneWeight(req, res) {
   try {
     const profile = await UserProfile.findOne({ user: req.user.id });
@@ -295,7 +283,7 @@ async function applyMilestoneWeight(req, res) {
       { new: true, runValidators: true }
     ).lean();
 
-    // Đồng bộ hoặc tạo bản ghi WeightLog cho ngày hôm nay
+  
     const existingLogToday = await WeightLog.findOne({ user: req.user.id, recordedDate: today });
     if (!existingLogToday) {
       await WeightLog.create({

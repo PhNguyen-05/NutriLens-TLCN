@@ -1,15 +1,12 @@
 const mongoose = require('mongoose');
 
-/**
- * Food - Thông tin dinh dưỡng của từng món ăn.
- * Khớp với classes.json của AI service (slug là khoá chính nghiệp vụ).
- */
+
 const foodSchema = new mongoose.Schema(
   {
     slug: { type: String, required: true, unique: true, trim: true, lowercase: true },
     name: { type: String, required: true, trim: true },
 
-    // Mã định danh hệ thống (auto-generate, không cho phép admin nhập thủ công)
+    // Mã định danh hệ thống (auto-generate)
     foodCode: { type: String, unique: true, sparse: true, trim: true },
 
     // Nhóm thực phẩm (phân loại)
@@ -29,7 +26,7 @@ const foodSchema = new mongoose.Schema(
     imageData: { type: Buffer, default: null, select: false },
     imageContentType: { type: String, default: null, select: false },
 
-    // Trạng thái: active = Đang sử dụng, hidden = Đã ẩn
+
     status: { type: String, enum: ['active', 'hidden'], default: 'active', index: true },
   },
   {

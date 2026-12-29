@@ -11,18 +11,18 @@ export default function FoodGroupManagementModal({
   const [errorMsg, setErrorMsg] = useState('')
   const [actionSuccessMsg, setActionSuccessMsg] = useState('')
 
-  // Create new group
+ 
   const [newGroupName, setNewGroupName] = useState('')
   const [newGroupDesc, setNewGroupDesc] = useState('')
   const [creating, setCreating] = useState(false)
 
-  // Rename group
+
   const [editingGroupId, setEditingGroupId] = useState(null)
   const [editName, setEditName] = useState('')
   const [editDesc, setEditDesc] = useState('')
   const [renaming, setRenaming] = useState(false)
 
-  // Delete / Merge group
+  
   const [deletingGroup, setDeletingGroup] = useState(null)
   const [targetGroup, setTargetGroup] = useState('Khác')
   const [deleting, setDeleting] = useState(false)

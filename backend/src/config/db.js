@@ -3,10 +3,7 @@ const mongoose = require('mongoose');
 const dns = require('dns');
 const BlogEngagementEvent = require('../models/BlogEngagementEvent');
 
-/**
- * Kết nối tới MongoDB.
- * Gọi hàm này trước khi app.listen() trong server.js
- */
+
 async function connectDB() {
   const uri = process.env.MONGO_URI;
 
@@ -14,8 +11,7 @@ async function connectDB() {
     throw new Error('Thiếu biến môi trường MONGO_URI trong file .env');
   }
 
-  // Bảo vệ môi trường staging:
-  // Chỉ cho phép database, user và cluster đã được phê duyệt.
+  
   if (process.env.DEPLOY_ENV === 'staging') {
     let parsedUri;
     let databaseName;
@@ -44,7 +40,7 @@ async function connectDB() {
       );
     }
 
-    // Kiểm tra hostname của Cluster0.
+    
     if (
       parsedUri.hostname.toLowerCase() !==
       'cluster0.5fnxwhk.mongodb.net'
@@ -54,7 +50,7 @@ async function connectDB() {
       );
     }
 
-    // Chỉ cho phép database staging.
+    
     if (databaseName !== 'nutrilens_staging') {
       throw new Error(
         '[MongoDB] Từ chối khởi động staging: ' +
@@ -62,7 +58,7 @@ async function connectDB() {
       );
     }
 
-    // Chỉ cho phép tài khoản staging.
+    
     if (username !== 'nutrilens-staging-app') {
       throw new Error(
         '[MongoDB] Từ chối khởi động staging: ' +
@@ -70,7 +66,7 @@ async function connectDB() {
       );
     }
 
-    // Kiểm tra authentication database.
+   
     if (authSource !== 'admin') {
       throw new Error(
         '[MongoDB] Từ chối khởi động staging: authSource phải là admin.'
@@ -78,7 +74,7 @@ async function connectDB() {
     }
   }
 
-  // Cấu hình DNS cho MongoDB Atlas SRV.
+  
   if (uri.startsWith('mongodb+srv://')) {
     const dnsServers = (
       process.env.MONGO_DNS_SERVERS || '8.8.8.8,1.1.1.1'
@@ -92,7 +88,7 @@ async function connectDB() {
     }
   }
 
-  // Theo dõi trạng thái kết nối MongoDB.
+  
   mongoose.connection.on('connected', () => {
     console.log('[MongoDB] Đã kết nối thành công');
   });
@@ -105,13 +101,13 @@ async function connectDB() {
     console.warn('[MongoDB] Mất kết nối');
   });
 
-  // Kết nối tới MongoDB.
+
   await mongoose.connect(uri);
 
-  // Tạo index cho BlogEngagementEvent.
+
   await BlogEngagementEvent.createIndexes();
 
-  // Dọn dẹp index cũ không còn sử dụng trong collection weightlogs.
+  
   try {
     const weightlogsCollection =
       mongoose.connection.db.collection('weightlogs');
@@ -133,8 +129,7 @@ async function connectDB() {
       );
     }
   } catch (indexErr) {
-    // Giữ nguyên hành vi hiện tại nếu index không tồn tại
-    // hoặc không thể thực hiện thao tác kiểm tra.
+    
   }
 }
 

@@ -1,9 +1,6 @@
 /**
- * Thanh chỉ thị tiến trình đa bước (dùng cho RegisterPage & ForgotPasswordPage).
- * Thiết kế hiện đại với label text hiển thị bên dưới.
- *
- * @param {string[]} steps   - Nhãn các bước ['Thông tin', 'Xác thực OTP', ...]
- * @param {number}   current - Index bước đang active (0-based)
+ * @param {string[]} steps   
+ * @param {number}   current 
  *
  * @example
  * <StepIndicator steps={['Thông tin', 'Xác thực OTP']} current={1} />

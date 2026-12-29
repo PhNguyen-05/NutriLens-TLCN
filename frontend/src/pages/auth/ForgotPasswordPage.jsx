@@ -19,12 +19,7 @@ import { OTP_RESEND_COUNTDOWN_SEC } from '../../constants/authConstants'
 
 const STEPS = ['Nhập email', 'Xác thực OTP', 'Mật khẩu mới']
 
-/**
- * Trang khôi phục mật khẩu (UC03) — 3 bước:
- *  Bước 0: Nhập email
- *  Bước 1: Xác thực OTP gửi về email
- *  Bước 2: Đặt mật khẩu mới
- */
+
 export default function ForgotPasswordPage() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
@@ -47,7 +42,7 @@ export default function ForgotPasswordPage() {
     dispatch(clearError())
   }
 
-  // ── Bước 0: Gửi OTP ───────────────────────────────────────────────────────
+
 
   async function handleSendOtp(e) {
     e.preventDefault()
@@ -62,7 +57,7 @@ export default function ForgotPasswordPage() {
     }
   }
 
-  // ── Bước 1: Xác thực OTP ─────────────────────────────────────────────────
+
 
   async function handleVerifyOtp(e) {
     e.preventDefault()
@@ -93,7 +88,7 @@ export default function ForgotPasswordPage() {
     }
   }
 
-  // ── Bước 2: Đặt mật khẩu mới ─────────────────────────────────────────────
+ 
 
   async function handleResetPassword(e) {
     e.preventDefault()
@@ -126,7 +121,7 @@ export default function ForgotPasswordPage() {
     }
   }
 
-  // ── Render ────────────────────────────────────────────────────────────────
+  
 
   return (
     <AuthLayout>

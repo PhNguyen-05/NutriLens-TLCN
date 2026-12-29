@@ -20,7 +20,7 @@ async function getCommunityDashboardStats(req, res) {
       return res.status(400).json({ message: 'Ngày thống kê Community không hợp lệ' });
     }
 
-    // Dashboard gửi ngày theo múi giờ Việt Nam; MongoDB lưu createdAt theo UTC.
+   
     const start = new Date(`${date}T00:00:00.000+07:00`);
     const endExclusive = new Date(start.getTime() + 24 * 60 * 60 * 1000);
     const pendingPostIds = await PostReport.distinct('postId', { status: 'pending' });

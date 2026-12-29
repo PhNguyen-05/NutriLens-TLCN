@@ -22,14 +22,7 @@ function isAdminUser(user) {
   return String(user?.role || '').toLowerCase() === 'admin'
 }
 
-// ---------------------------------------------------------------------------
-// Route Guards
-// ---------------------------------------------------------------------------
 
-/**
- * Route chỉ dành cho user ĐÃ đăng nhập.
- * Đưa khách chưa xác thực về trang tổng quan guest.
- */
 function PrivateRoute({ children }) {
   const { user, accessToken } = useSelector((state) => state.auth)
   if (!user || !accessToken) return <Navigate to="/" replace />
@@ -47,10 +40,7 @@ function ArticleDetailRoute() {
   return <ArticleDetailPage />
 }
 
-/**
- * Route chỉ dành cho user CHƯA đăng nhập (login, register, forgot-password).
- * Redirect về /dashboard nếu đã xác thực, tránh truy cập lại form login khi đang có session.
- */
+
 function PublicRoute({ children }) {
   const { user, accessToken } = useSelector((state) => state.auth)
   return user && accessToken ? <Navigate to={isAdminUser(user) ? '/admin' : '/dashboard'} replace /> : children
@@ -68,9 +58,7 @@ function CommunityRoute() {
   return isAdminUser(user) ? <Navigate to="/admin" replace /> : <CommunityPage />
 }
 
-// ---------------------------------------------------------------------------
-// App Routes
-// ---------------------------------------------------------------------------
+
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -80,8 +68,7 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  // Tự động logout sau 30 phút không hoạt động.
-  // Thay đổi giá trị nếu muốn chỉnh thời gian, ví dụ: 15 * 60 * 1000 = 15 phút.
+ 
   useIdleTimer(30 * 60 * 1000)
 
   return (

@@ -8,11 +8,8 @@ const FEATURES = [
 ]
 
 /**
- * Layout 2 cột dùng chung cho tất cả trang auth.
- * - Cột trái: Brand panel màu xanh đậm với logo, tagline, tính năng nổi bật
- * - Cột phải: Slot `children` chứa form
  *
- * @param {ReactNode} children - Nội dung form auth
+ * @param {ReactNode} children 
  */
 export default function AuthLayout({ children }) {
   return (

@@ -11,9 +11,7 @@ const {
 } = require('../../src/utils/weightBaselineUtils');
 
 describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ', () => {
-  // =========================================================================
-  // 1. Hàm isNumberInRange(value, min, max)
-  // =========================================================================
+
   describe('isNumberInRange', () => {
     test.each([
       ['TC-WB-001 [Dương]', 65.5, 20, 300, true],
@@ -36,9 +34,7 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
   });
 
-  // =========================================================================
-  // 2. Hàm parseRecordedDate(value)
-  // =========================================================================
+  
   describe('parseRecordedDate', () => {
     test('TC-WB-010 [Dương] - chuyển chuỗi YYYY-MM-DD hợp lệ thành Date UTC 00:00:00', () => {
       // Arrange
@@ -89,16 +85,14 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
   });
 
-  // =========================================================================
-  // 3. Hàm getTodayDateString & getTodayDate
-  // =========================================================================
+  
   describe('getTodayDateString & getTodayDate', () => {
     beforeEach(() => {
       jest.useFakeTimers();
     });
 
     test('TC-WB-018 [Dương] - lấy đúng chuỗi ngày YYYY-MM-DD tại múi giờ mặc định Asia/Ho_Chi_Minh', () => {
-      // Arrange: 10:00 UTC = 17:00 cùng ngày tại Việt Nam
+      // Arrange
       jest.setSystemTime(new Date('2026-06-15T10:00:00.000Z'));
 
       // Act & Assert
@@ -107,7 +101,7 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
 
     test('TC-WB-019 [Biên] - ranh giới chuyển ngày theo múi giờ Việt Nam (18:00 UTC = 01:00 hôm sau tại VN)', () => {
-      // Arrange: UTC vẫn là 15/06 nhưng tại Asia/Ho_Chi_Minh (UTC+7) đã sang 16/06
+      // Arrange
       jest.setSystemTime(new Date('2026-06-15T18:00:00.000Z'));
 
       // Act
@@ -125,9 +119,7 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
   });
 
-  // =========================================================================
-  // 4. Hàm toUtcDateOnly & addUtcDays
-  // =========================================================================
+  
   describe('toUtcDateOnly & addUtcDays', () => {
     test('TC-WB-021 [Dương] - toUtcDateOnly cắt bỏ phần giờ phút giây và giữ nguyên ngày UTC', () => {
       // Arrange & Act
@@ -139,24 +131,24 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
 
     test('TC-WB-022 [Dương] - addUtcDays cộng ngày qua ranh giới tháng chính xác', () => {
       // Arrange
-      const startDate = new Date(Date.UTC(2026, 0, 30)); // 30/01/2026
+      const startDate = new Date(Date.UTC(2026, 0, 30)); 
 
       // Act
       const nextDate = addUtcDays(startDate, 3);
 
       // Assert
-      expect(nextDate).toEqual(new Date(Date.UTC(2026, 1, 2))); // 02/02/2026
+      expect(nextDate).toEqual(new Date(Date.UTC(2026, 1, 2))); 
     });
 
     test('TC-WB-023 [Biên] - addUtcDays hỗ trợ trừ ngày (số âm) lùi về tháng trước', () => {
       // Arrange
-      const startDate = new Date(Date.UTC(2026, 2, 1)); // 01/03/2026
+      const startDate = new Date(Date.UTC(2026, 2, 1)); 
 
       // Act
       const prevDate = addUtcDays(startDate, -1);
 
       // Assert
-      expect(prevDate).toEqual(new Date(Date.UTC(2026, 1, 28))); // 28/02/2026
+      expect(prevDate).toEqual(new Date(Date.UTC(2026, 1, 28))); 
     });
 
     test.each([
@@ -168,9 +160,7 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
   });
 
-  // =========================================================================
-  // 5. Hàm serializeWeightLog(log)
-  // =========================================================================
+  
   describe('serializeWeightLog', () => {
     test('TC-WB-026 [Dương] - serialize đầy đủ bản ghi cân nặng có sẵn editHistory', () => {
       // Arrange
@@ -232,18 +222,16 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
   });
 
-  // =========================================================================
-  // 6. Hàm computeBaselineLockStatus(profile, latestWeightLog)
-  // =========================================================================
+
   describe('computeBaselineLockStatus', () => {
     beforeEach(() => {
       jest.useFakeTimers();
-      // Cố định thời điểm hiện tại: 2026-06-15 12:00 UTC (tức 19:00 ngày 15/06 giờ VN)
+      
       jest.setSystemTime(new Date('2026-06-15T12:00:00.000Z'));
     });
 
     test('TC-WB-029 [Dương] - trong 24h ân hạn (grace period) người dùng được phép sửa mốc cân nặng', () => {
-      // Arrange: vừa cập nhật cách đây 12 giờ
+      // Arrange
       const profile = {
         currentWeightKg: 65,
         currentWeightRecordedDate: '2026-06-15',
@@ -261,7 +249,7 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
 
     test('TC-WB-030 [Biên] - đúng mốc 24 giờ kể từ lúc cập nhật vẫn nằm trong grace period', () => {
-      // Arrange: cách đây đúng 24 giờ (14/06 12:00 UTC -> 15/06 12:00 UTC)
+      // Arrange
       const profile = {
         currentWeightKg: 65,
         currentWeightRecordedDate: '2026-06-14',
@@ -278,7 +266,7 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
 
     test('TC-WB-031 [Biên] - qua 24 giờ và chưa đủ 14 ngày thì mốc cân nặng bị khóa', () => {
-      // Arrange: đã qua 25 giờ kể từ lúc cập nhật, mới qua 1 ngày
+      // Arrange
       const profile = {
         currentWeightKg: 65,
         currentWeightRecordedDate: '2026-06-14',
@@ -298,7 +286,7 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
 
     test('TC-WB-032 [Biên] - đủ đúng 14 ngày thì mở khóa để đánh giá cột mốc (canReviewMilestone = true)', () => {
-      // Arrange: mốc đặt từ 2026-06-01 đến 2026-06-15 là đúng 14 ngày
+      // Arrange
       const profile = {
         currentWeightKg: 65,
         currentWeightRecordedDate: '2026-06-01',
@@ -327,9 +315,6 @@ describe('weightBaselineUtils.js - Tiện ích mốc cân nặng và múi giờ'
     });
   });
 
-  // =========================================================================
-  // 7. Hàm checkUnrealisticWeightJump(newWeight, targetDate, neighborLog)
-  // =========================================================================
   describe('checkUnrealisticWeightJump', () => {
     const targetDate = new Date('2026-06-15T00:00:00.000Z');
 

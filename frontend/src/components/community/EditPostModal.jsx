@@ -24,7 +24,7 @@ export default function EditPostModal({
   const [editSubmitting, setEditSubmitting] = useState(false)
   const [feedbackError, setFeedbackError] = useState('')
 
-  // Nutrition state
+  
   const [editShowNutritionInputs, setEditShowNutritionInputs] = useState(false)
   const [editNutrition, setEditNutrition] = useState({
     calories: '',
@@ -33,7 +33,7 @@ export default function EditPostModal({
     fat: '',
   })
 
-  // Mention autocomplete state
+  
   const [mentionData, setMentionData] = useState({ users: [], tags: [] })
   const [editShowMentionMenu, setEditShowMentionMenu] = useState(false)
   const [editMentionQuery, setEditMentionQuery] = useState('')
@@ -49,7 +49,7 @@ export default function EditPostModal({
     ? user.fullName.trim().split(/\s+/).slice(-1)[0]
     : 'bạn'
 
-  // Initialize state from post
+  
   useEffect(() => {
     if (post) {
       setEditContent(post.content || '')
@@ -79,7 +79,7 @@ export default function EditPostModal({
     }
   }, [post])
 
-  // Load mention suggestions
+  
   useEffect(() => {
     if (!post) return
     let isActive = true
@@ -104,7 +104,7 @@ export default function EditPostModal({
     }
   }, [post])
 
-  // Click outside to close mention dropdown
+  
   useEffect(() => {
     function handleClickOutsideEdit(e) {
       if (

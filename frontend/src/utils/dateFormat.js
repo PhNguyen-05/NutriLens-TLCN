@@ -1,7 +1,3 @@
-/**
- * Các hàm tiện ích chuẩn hóa và phân tích ngày theo định dạng dd/mm/yyyy.
- */
-
 export function isValidIsoDate(iso) {
   if (!iso || typeof iso !== 'string') return false
   const match = iso.slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/)

@@ -2,10 +2,7 @@ const mongoose = require('mongoose');
 
 const { Schema } = mongoose;
 
-/**
- * Notification - Thông báo gửi tới người dùng
- * Dùng cho kết quả duyệt yêu cầu món ăn, cập nhật tài khoản, lời nhắc hệ thống.
- */
+
 const notificationSchema = new Schema(
   {
     userId: {

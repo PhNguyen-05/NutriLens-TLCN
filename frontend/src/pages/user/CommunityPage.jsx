@@ -5,7 +5,7 @@ import UserFooter from '../../components/common/UserFooter'
 import { useAuth } from '../../hooks/useAuth'
 import axiosInstance from '../../api/axiosInstance'
 
-// Sub-components
+
 import PostCard from '../../components/community/PostCard'
 import CommunitySidebar from '../../components/community/CommunitySidebar'
 import CreatePostModal from '../../components/community/CreatePostModal'
@@ -13,7 +13,7 @@ import EditPostModal from '../../components/community/EditPostModal'
 import ReportPostModal from '../../components/community/ReportPostModal'
 import DeleteConfirmModal from '../../components/community/DeleteConfirmModal'
 
-// Utilities & constants
+
 import {
   COMMUNITY_TAGS,
   TAG_COLOR_MAP,
@@ -24,14 +24,12 @@ export default function CommunityPage() {
   const { user } = useAuth()
   const navigate = useNavigate()
 
-  // State danh sách bài viết & filter
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [selectedTag, setSelectedTag] = useState('Tất cả')
   const [searchQuery, setSearchQuery] = useState('')
   const [activeSearch, setActiveSearch] = useState('')
 
-  // State chế độ bảng tin: 'all' | 'mine' | 'author'
   const [searchParams, setSearchParams] = useSearchParams()
   const authorIdParam = searchParams.get('authorId')
   const filterParam = searchParams.get('filter')
@@ -42,7 +40,7 @@ export default function CommunityPage() {
   const [topContributors, setTopContributors] = useState([])
   const [trendingRecipe, setTrendingRecipe] = useState(null)
 
-  // State modals
+  
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
   const [createModalInitialTag, setCreateModalInitialTag] = useState('Chia sẻ chung')
   const [editingPost, setEditingPost] = useState(null)
@@ -51,16 +49,16 @@ export default function CommunityPage() {
   const [deleteConfirmComment, setDeleteConfirmComment] = useState(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
 
-  // Lightbox
+  
   const [lightboxImage, setLightboxImage] = useState(null)
 
-  // Expanded comments by post id
+
   const [expandedComments, setExpandedComments] = useState({})
 
-  // User stats
+ 
   const [myStats, setMyStats] = useState({ postsCount: 0, totalLikes: 0 })
 
-  // Feedback notifications
+  
   const [feedbackSuccess, setFeedbackSuccess] = useState('')
   const [feedbackError, setFeedbackError] = useState('')
 
@@ -69,7 +67,7 @@ export default function CommunityPage() {
     ? user.fullName.trim().split(/\s+/).slice(-1)[0]
     : 'bạn'
 
-  // Tự tắt thông báo sau 4 giây
+ 
   useEffect(() => {
     if (feedbackSuccess) {
       const timer = setTimeout(() => setFeedbackSuccess(''), 4000)
@@ -84,7 +82,7 @@ export default function CommunityPage() {
     }
   }, [feedbackError])
 
-  // Đồng bộ chế độ hiển thị từ URL query parameter (?filter=mine hoặc ?authorId=...)
+  
   useEffect(() => {
     const authorId = searchParams.get('authorId')
     const filter = searchParams.get('filter')
@@ -105,7 +103,7 @@ export default function CommunityPage() {
     }
   }, [searchParams, user?.id])
 
-  // Lấy danh sách bài viết từ server
+ 
   useEffect(() => {
     let isActive = true
     setLoading(true)
@@ -159,7 +157,7 @@ export default function CommunityPage() {
     }
   }, [selectedTag, activeSearch, feedMode, authorIdParam, sortBy])
 
-  // Tải riêng thống kê sidebar (/sidebar-stats) một lần khi mở trang
+  
   useEffect(() => {
     let isActive = true
     axiosInstance
@@ -182,7 +180,7 @@ export default function CommunityPage() {
     }
   }, [])
 
-  // Chuyển đổi giữa Bảng tin chung và Bài viết của tôi
+  
   function handleSwitchFeedMode(mode) {
     setFeedMode(mode)
     setViewedAuthor(null)
@@ -193,7 +191,7 @@ export default function CommunityPage() {
     }
   }
 
-  // Xem bài viết của một tác giả cụ thể
+ 
   function handleViewAuthorPosts(targetAuthor) {
     if (!targetAuthor) return
     const authorId = targetAuthor._id || targetAuthor.id
@@ -213,7 +211,7 @@ export default function CommunityPage() {
     setSearchParams({ authorId }, { replace: true })
   }
 
-  // Thực thi tìm kiếm
+
   function handleExecuteSearch() {
     const trimmed = searchQuery.trim()
     if (trimmed.length > 100) {
@@ -238,14 +236,14 @@ export default function CommunityPage() {
     }
   }
 
-  // Like / Unlike bài viết
+
   async function handleToggleLike(postId) {
     if (!user) {
       navigate('/login')
       return
     }
 
-    // Optimistic UI update
+    
     setPosts((prev) =>
       prev.map((p) => {
         if (p._id !== postId) return p
@@ -297,7 +295,7 @@ export default function CommunityPage() {
     }))
   }
 
-  // Thêm bình luận
+ 
   async function handleAddComment(postId, content) {
     if (!user) {
       navigate('/login')
@@ -326,7 +324,7 @@ export default function CommunityPage() {
     }
   }
 
-  // Sửa bình luận
+  
   async function handleEditComment(postId, commentId, content) {
     try {
       const { data } = await axiosInstance.put(
@@ -351,7 +349,7 @@ export default function CommunityPage() {
     }
   }
 
-  // Xóa bình luận
+ 
   async function handleConfirmDeleteComment() {
     if (!deleteConfirmComment) return
     const { postId, commentId } = deleteConfirmComment
@@ -381,7 +379,7 @@ export default function CommunityPage() {
     }
   }
 
-  // Xóa bài viết
+  
   async function handleConfirmDeletePost() {
     if (!deleteConfirmPost) return
     setDeleteLoading(true)

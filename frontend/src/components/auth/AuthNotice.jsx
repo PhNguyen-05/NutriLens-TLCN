@@ -1,10 +1,8 @@
 /**
- * Hiển thị thông báo thành công hoặc lỗi với thiết kế hiện đại.
- * Tự ẩn khi `message` rỗng/null.
- *
- * @param {'success'|'error'} type    - Loại thông báo
- * @param {string}            message - Nội dung thông báo
- * @param {Function}          onDismiss - Callback khi user đóng (tuỳ chọn)
+
+ * @param {'success'|'error'} type    
+ * @param {string}            message 
+ * @param {Function}          onDismiss 
  *
  * @example
  * <AuthNotice type="error" message={error} onDismiss={() => dispatch(clearError())} />

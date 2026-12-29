@@ -1,17 +1,3 @@
-/**
- * adminFoodRoutes.js
- * Quản lý danh mục món ăn — chỉ dành cho Admin (2.3.19).
- *
- * Base: /api/admin/foods
- *   GET    /             - Danh sách món ăn (tìm kiếm, lọc, phân trang)
- *   POST   /upload-image - Tải ảnh món ăn lên Cloudinary (fallback: base64)
- *   POST   /             - Thêm mới món ăn
- *   GET    /:id          - Xem chi tiết món ăn (kèm số lượt dùng trong MealLog)
- *   PUT    /:id          - Cập nhật thông tin món ăn
- *   PATCH  /:id/status   - Ẩn / Hiển thị lại món ăn
- *   DELETE /:id          - Xóa vĩnh viễn (từ chối nếu đang được tham chiếu)
- */
-
 const express = require('express');
 const multer = require('multer');
 const requireAuth = require('../middleware/auth');
@@ -51,10 +37,10 @@ const foodImageUpload = multer({
   },
 });
 
-// Tất cả route đều yêu cầu xác thực và quyền admin
+
 router.use(requireAuth, authorize('admin'));
 
-// Upload ảnh món ăn: Ưu tiên lưu Cloudinary để tối ưu dung lượng DB, fallback sang base64 nếu chưa cấu hình
+
 router.post('/upload-image', (req, res) => {
   foodImageUpload.single('image')(req, res, async (err) => {
     if (err) {
@@ -85,7 +71,6 @@ router.get('/analytics', getFoodAnalytics);
 router.get('/',          listFoods);
 router.post('/',         createFood);
 
-// Quản lý nhóm món ăn (Food Groups)
 router.get('/groups',        listFoodGroups);
 router.post('/groups',       createFoodGroup);
 router.put('/groups/:id',    renameFoodGroup);

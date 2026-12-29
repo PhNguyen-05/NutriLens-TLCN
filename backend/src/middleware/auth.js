@@ -2,10 +2,7 @@ const { verifyAccessToken } = require('../utils/jwt');
 const User = require('../models/User');
 const restoreExpiredAdminLock = require('../utils/adminLock');
 
-/**
- * Kiểm tra header: Authorization: Bearer <accessToken>
- * Nếu hợp lệ, gắn req.user = { id, role } rồi cho đi tiếp.
- */
+
 async function requireAuth(req, res, next) {
   const authHeader = req.headers.authorization || '';
   const [scheme, token] = authHeader.split(' ');
@@ -15,7 +12,7 @@ async function requireAuth(req, res, next) {
   }
 
   try {
-    const payload = verifyAccessToken(token); // { id, role, iat, exp }
+    const payload = verifyAccessToken(token); 
 
     const user = await User.findById(payload.id).select('fullName role status adminLockUntil lockReason adminLockDurationDays adminLockNote loginAttempts lockUntil');
 

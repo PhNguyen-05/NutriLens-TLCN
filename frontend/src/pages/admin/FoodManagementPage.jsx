@@ -46,7 +46,6 @@ export default function FoodManagementPage() {
     toastRef.current = setTimeout(() => setToast(null), 3500)
   }
 
-  // Tải danh sách nhóm món ăn từ server
   const loadGroups = useCallback(async () => {
     try {
       const { data } = await axiosInstance.get('/admin/foods/groups')
@@ -100,7 +99,7 @@ export default function FoodManagementPage() {
     refresh()
   }
 
-  // Thu thập danh sách các nhóm hiện có (ưu tiên từ API, fallback DB foods)
+  
   const existingGroups = useMemo(() => {
     if (groupsList.length > 0) {
       return groupsList.map((g) => g.name)
@@ -112,7 +111,7 @@ export default function FoodManagementPage() {
     return Array.from(set)
   }, [groupsList, foods])
 
-  // ── Hide ──
+  // Hide
   async function executeHide(food) {
     setHideSaving(true)
     try {
@@ -140,7 +139,7 @@ export default function FoodManagementPage() {
     }
   }
 
-  // ── Delete ──
+  // Delete 
   async function confirmDelete() {
     if (!deleteTarget) return
     setDeleteSaving(true)

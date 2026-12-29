@@ -9,12 +9,7 @@ import GoogleAuthButton from '../../components/auth/GoogleAuthButton'
 import { loginThunk, clearError } from '../../store/slices/authSlice'
 import { INITIAL_LOGIN_FORM } from '../../constants/authConstants'
 
-/**
- * Trang đăng nhập (UC02).
- * Hỗ trợ:
- *  - Đăng nhập bằng Email/Mật khẩu
- *  - Đăng nhập bằng Google qua component dùng chung GoogleAuthButton
- */
+
 export default function LoginPage() {
   const dispatch = useDispatch()
   const navigate = useNavigate()

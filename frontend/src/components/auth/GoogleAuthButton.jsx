@@ -5,16 +5,12 @@ import HealthDisclaimerModal from './HealthDisclaimerModal'
 import { clearError, googleLoginThunk } from '../../store/slices/authSlice'
 
 /**
- * Component nút xác thực bằng Google dùng chung cho LoginPage và RegisterPage.
- * Đóng gói toàn bộ vòng đời khởi tạo Google Identity Services (GSI),
- * hiển thị modal xác nhận điều kiện y tế cho tài khoản mới và điều hướng.
- *
  * @param {Object} props
- * @param {'continue_with'|'signup_with'} [props.buttonText='continue_with'] - Chữ trên nút Google
- * @param {number} [props.buttonWidth=400] - Chiều rộng nút (px)
- * @param {boolean} [props.medicalConfirmed=false] - Trạng thái đã tích checkbox y tế từ form đăng ký
- * @param {(error: string) => void} [props.onError] - Callback khi có lỗi
- * @param {(user: Object) => void} [props.onSuccess] - Callback khi đăng nhập thành công
+ * @param {'continue_with'|'signup_with'} [props.buttonText='continue_with'] 
+ * @param {number} [props.buttonWidth=400] 
+ * @param {boolean} [props.medicalConfirmed=false] 
+ * @param {(error: string) => void} [props.onError] 
+ * @param {(user: Object) => void} [props.onSuccess] 
  */
 export default function GoogleAuthButton({
   buttonText = 'continue_with',
@@ -28,7 +24,6 @@ export default function GoogleAuthButton({
 
   const [googleLoading, setGoogleLoading] = useState(false)
 
-  // State Modal Xác nhận Y tế cho tài khoản mới qua Google
   const [showGoogleModal, setShowGoogleModal] = useState(false)
   const [pendingGoogleIdToken, setPendingGoogleIdToken] = useState('')
   const [googleUserInfo, setGoogleUserInfo] = useState({ fullName: '', email: '' })
@@ -41,13 +36,12 @@ export default function GoogleAuthButton({
   }
 
   function handleNotifyError(msg) {
-    // Google errors are shown through the parent callback, so don't also leave
-    // the same rejection in the shared auth error state.
+ 
     dispatch(clearError())
     onError?.(msg)
   }
 
-  // Xác nhận điều kiện y tế trong Modal
+
   async function handleConfirmGoogleDisclaimer() {
     setConfirmingGoogle(true)
     onError?.('')
@@ -82,7 +76,7 @@ export default function GoogleAuthButton({
     handleNotifyError(rejectNotice)
   }
 
-  // Khởi tạo Google Identity Services
+
   useEffect(() => {
     const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
     if (!clientId) {
@@ -175,6 +169,7 @@ export default function GoogleAuthButton({
 
       {/* Modal Tiêu chuẩn Y tế cho tài khoản đăng ký mới qua Google */}
       <HealthDisclaimerModal
+        key={showGoogleModal ? pendingGoogleIdToken : 'closed'}
         isOpen={showGoogleModal}
         userInfo={googleUserInfo}
         loading={confirmingGoogle}

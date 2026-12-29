@@ -10,13 +10,7 @@ const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOGIN_LOCK_MINUTES = 15;
 
-// ===================== ĐỔI MẬT KHẨU (UC05) =====================
 
-/**
- * POST /api/auth/change-password
- * Yêu cầu: đã đăng nhập (requireAuth)
- * Body: { currentPassword, newPassword, confirmNewPassword, refreshToken? }
- */
 async function changePassword(req, res) {
   try {
     const userId = req.user.id;
@@ -37,7 +31,7 @@ async function changePassword(req, res) {
         .json({ message: 'Tài khoản đăng nhập bằng Google không thể đổi mật khẩu tại đây' });
     }
 
-    // Đồng bộ chính sách khóa tạm: 5 lần sai -> khóa 15 phút
+    
     if (user.lockUntil && user.lockUntil > new Date()) {
       const minutesLeft = Math.ceil((user.lockUntil - new Date()) / 60000);
       return res.status(423).json({
@@ -75,7 +69,7 @@ async function changePassword(req, res) {
     user.loginAttempts = 0;
     user.lockUntil = null;
 
-    // Vô hiệu hóa các phiên khác, chỉ giữ lại phiên hiện tại nếu có refreshToken gửi kèm
+   
     if (refreshToken) {
       const currentHash = crypto.createHash('sha256').update(refreshToken).digest('hex');
       user.refreshTokens = user.refreshTokens.filter((t) => t.tokenHash === currentHash);
@@ -85,7 +79,6 @@ async function changePassword(req, res) {
 
     await user.save();
 
-    // Gửi email cảnh báo bảo mật và thông báo trong ứng dụng
     sendSecurityAlertEmail(
       user.email,
       'Mật khẩu tài khoản của bạn vừa được thay đổi. Nếu không phải bạn, hãy liên hệ quản trị viên ngay.'
@@ -106,13 +99,7 @@ async function changePassword(req, res) {
   }
 }
 
-// ===================== QUÊN MẬT KHẨU (UC03) =====================
 
-/**
- * POST /api/auth/forgot-password
- * Body: { email }
- * Tuân thủ OWASP Authentication Cheat Sheet: Trả về thông điệp trung tính chống Account Enumeration.
- */
 async function forgotPassword(req, res) {
   try {
     const { email } = req.body;
@@ -125,7 +112,7 @@ async function forgotPassword(req, res) {
 
     const NEUTRAL_MESSAGE = 'Nếu email tồn tại trong hệ thống, mã xác thực OTP đã được gửi đến hộp thư của bạn.';
 
-    // Nếu email không tồn tại hoặc tài khoản đăng nhập qua Google, không để lộ thông tin mà vẫn trả 200 trung tính
+    
     if (!user || user.authProvider !== 'local') {
       return res.status(200).json({
         message: NEUTRAL_MESSAGE,
@@ -153,12 +140,7 @@ async function forgotPassword(req, res) {
   }
 }
 
-// ===================== ĐẶT LẠI MẬT KHẨU (UC03) =====================
 
-/**
- * POST /api/auth/reset-password
- * Body: { email, resetToken, newPassword, confirmNewPassword }
- */
 async function resetPassword(req, res) {
   try {
     const { email, resetToken, newPassword, confirmNewPassword } = req.body;

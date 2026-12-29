@@ -1,9 +1,3 @@
-/**
- * defaultExercises.js
- * Danh mục bài tập thể chất chuẩn hóa mặc định trong hệ thống NutriLens.
- * Phục vụ UC21 (Ghi nhận bài tập) & UC22 (Lịch sử bài tập).
- * Giá trị MET (Metabolic Equivalent of Task) dựa trên The 2011 & 2024 Compendium of Physical Activities (Ainsworth et al. / ACSM).
- */
 
 const DEFAULT_EXERCISES = [
   {

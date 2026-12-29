@@ -8,9 +8,7 @@ const { createNotification } = require('../services/notificationService');
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp', 'image/jfif'];
 
-/**
- * Trích xuất và chuẩn hóa thông số dinh dưỡng (Calo, Protein, Carbs, Fat)
- */
+
 function parseNutritionData(body) {
   if (!body) return null;
   let calories = null;
@@ -27,7 +25,7 @@ function parseNutritionData(body) {
         carbs = parsed.carbs;
         fat = parsed.fat;
       } catch (e) {
-        // bỏ qua lỗi parse json
+     
       }
     } else if (typeof body.nutrition === 'object') {
       calories = body.nutrition.calories;
@@ -37,7 +35,7 @@ function parseNutritionData(body) {
     }
   }
 
-  // Hỗ trợ cả các trường trực tiếp trong form-data
+  
   if (calories === null && body.calories !== undefined) calories = body.calories;
   if (protein === null && body.protein !== undefined) protein = body.protein;
   if (carbs === null && body.carbs !== undefined) carbs = body.carbs;
@@ -60,15 +58,12 @@ function parseNutritionData(body) {
   return null;
 }
 
-/**
- * UC26: Đăng bài viết cộng đồng
- * POST /api/community/posts
- */
+
 async function createPost(req, res) {
   try {
     let { content, tag, imageUrl } = req.body || {};
 
-    // 1. Kiểm tra tính hợp lệ của nội dung bài viết (Ngoại lệ 3a/4a)
+    
     content = String(content || '').trim();
     if (!content) {
       return res.status(400).json({
@@ -76,13 +71,13 @@ async function createPost(req, res) {
       });
     }
 
-    // 2. Xử lý Tag/Chủ đề (Luồng thay thế 5c/6c)
+    
     tag = String(tag || '').trim();
     if (!tag || !COMMUNITY_TAGS.includes(tag)) {
       tag = 'Chia sẻ chung';
     }
 
-    // 3. Xử lý tệp hình ảnh đính kèm (nếu có - Luồng 4b/5b & Ngoại lệ 4b/5b)
+    
     let finalImageUrl = null;
 
     if (req.file) {
@@ -92,21 +87,20 @@ async function createPost(req, res) {
       const ext = path.extname(file.originalname || '').toLowerCase();
       const isAllowedExt = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.jfif', '.bmp'].includes(ext);
 
-      // Kiểm tra định dạng ảnh
+      
       if (!isAllowedMime && !isAllowedExt) {
         return res.status(400).json({
           message: 'Hình ảnh không hợp lệ. Vui lòng chọn ảnh định dạng JPG, PNG, WEBP hoặc GIF.',
         });
       }
 
-      // Kiểm tra dung lượng ảnh
+    
       if (file.size > MAX_IMAGE_SIZE_BYTES) {
         return res.status(400).json({
           message: 'Hình ảnh không hợp lệ. Dung lượng tối đa cho phép là 5MB.',
         });
       }
 
-      // Lưu trữ ảnh: Ưu tiên Cloudinary nếu đã cấu hình, nếu không fallback sang base64 data URI
       if (isCloudinaryConfigured()) {
         try {
           finalImageUrl = await uploadFileToCloudinary(file, 'nutrilens/community');
@@ -119,7 +113,7 @@ async function createPost(req, res) {
       }
     } else if (imageUrl && typeof imageUrl === 'string') {
       const trimmedUrl = imageUrl.trim();
-      // Nếu là base64 data url
+   
       if (trimmedUrl.startsWith('data:image/')) {
         const matches = trimmedUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
         if (!matches || !ALLOWED_MIME_TYPES.includes(matches[1])) {
@@ -127,7 +121,7 @@ async function createPost(req, res) {
             message: 'Hình ảnh không hợp lệ',
           });
         }
-        // Kiểm tra xấp xỉ dung lượng base64
+        
         const approxSize = (matches[2].length * 3) / 4;
         if (approxSize > MAX_IMAGE_SIZE_BYTES) {
           return res.status(400).json({
@@ -140,7 +134,7 @@ async function createPost(req, res) {
       }
     }
 
-    // 4. Lưu bài viết cùng thông tin người đăng và thời gian đăng (Bước 8 & 9)
+  
     const nutrition = parseNutritionData(req.body);
 
     const newPost = new CommunityPost({
@@ -158,19 +152,18 @@ async function createPost(req, res) {
 
     await newPost.save();
 
-    // Populate thông tin tác giả để trả về giao diện ngay lập tức
     const populatedPost = await CommunityPost.findById(newPost._id)
       .populate('authorId', 'fullName email avatarUrl role')
       .lean();
 
-    // 5. Hệ thống thông báo “Đăng bài thành công” (Bước 10)
+
     return res.status(201).json({
       message: 'Đăng bài thành công',
       post: populatedPost,
     });
   } catch (error) {
     console.error('[createPost] Lỗi lưu bài viết:', error);
-    // Ngoại lệ 8c / 9c
+    
     return res.status(500).json({
       message: 'Không thể đăng bài, vui lòng thử lại',
       error: error.message,
@@ -182,16 +175,14 @@ let cachedSidebarStats = null;
 let lastSidebarStatsFetch = 0;
 const SIDEBAR_STATS_CACHE_TTL = 10 * 60 * 1000; // 10 phút
 
-/**
- * Tính toán Top 3 Contributor và Trending Recipe có áp dụng Cache in-memory
- */
+
 async function calculateSidebarStats(forceRefresh = false) {
   const now = Date.now();
   if (!forceRefresh && cachedSidebarStats && now - lastSidebarStatsFetch < SIDEBAR_STATS_CACHE_TTL) {
     return cachedSidebarStats;
   }
 
-  // 1. Top 3 thành viên tích cực nhất (Top Contributors)
+
   let topContributors = [];
   try {
     const topContributorsAgg = await CommunityPost.aggregate([
@@ -239,7 +230,7 @@ async function calculateSidebarStats(forceRefresh = false) {
     console.warn('[calculateSidebarStats] Lỗi tính topContributors:', aggErr.message);
   }
 
-  // 2. Món ăn / Bài viết được yêu thích nhất tuần (Trending Recipe of the Week)
+
   let trendingRecipe = null;
   try {
     const oneWeekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
@@ -279,10 +270,7 @@ async function calculateSidebarStats(forceRefresh = false) {
   return cachedSidebarStats;
 }
 
-/**
- * GET /api/community/sidebar-stats
- * Endpoint riêng biệt cho thanh sidebar, tận dụng bộ nhớ đệm 10 phút
- */
+
 async function getSidebarStats(req, res) {
   try {
     const stats = await calculateSidebarStats();
@@ -293,10 +281,7 @@ async function getSidebarStats(req, res) {
   }
 }
 
-/**
- * Lấy danh sách bài viết cộng đồng
- * GET /api/community/posts
- */
+
 async function getPosts(req, res) {
   try {
     const {
@@ -346,7 +331,7 @@ async function getPosts(req, res) {
         };
       }
     } else if ((onlyMine === 'true' || filterParam === 'mine') && req.user?.id) {
-      // Lọc bài viết cá nhân của người dùng đăng nhập (UC36: bao gồm cả bài đang bị ẩn)
+      // Lọc bài viết cá nhân của người dùng đăng nhập 
       filter.authorId = req.user.id;
       filter.status = { $in: ['published', 'hidden'] };
     }
@@ -355,10 +340,10 @@ async function getPosts(req, res) {
       filter.tag = tag;
     }
 
-    // UC29: Xử lý tìm kiếm theo từ khóa
+    
     if (search && typeof search === 'string') {
       const trimmedSearch = search.trim();
-      // Ngoại lệ 3a / 4a: Thông tin tìm kiếm không hợp lệ nếu vượt quá độ dài cho phép
+ 
       if (trimmedSearch.length > 100) {
         return res.status(400).json({ message: 'Thông tin tìm kiếm không hợp lệ' });
       }
@@ -393,7 +378,7 @@ async function getPosts(req, res) {
         .lean(),
     ]);
 
-    // Thêm trường isLikedByUser và isReportedByUser nếu người dùng đã đăng nhập
+   
     const currentUserId = req.user?.id ? String(req.user.id) : null;
     let userReportedPostIds = new Set();
     if (currentUserId && posts.length > 0) {
@@ -428,7 +413,6 @@ async function getPosts(req, res) {
       };
     });
 
-    // Thống kê bài viết cá nhân của người dùng hiện tại (nếu đã đăng nhập)
     let myStats = { postsCount: 0, totalLikes: 0 };
     if (currentUserId) {
       const userPosts = await CommunityPost.find({
@@ -446,7 +430,7 @@ async function getPosts(req, res) {
       myStats = { postsCount, totalLikes };
     }
 
-    // Tối ưu hóa CPU & DB: Lấy Top Contributors & Trending Recipe từ cache 10 phút, tránh aggregate quét toàn bộ DB mỗi khi phân trang / filter
+
     const sidebarStats = await calculateSidebarStats();
     const topContributors = sidebarStats.topContributors || [];
     const trendingRecipe = sidebarStats.trendingRecipe || null;
@@ -466,18 +450,14 @@ async function getPosts(req, res) {
     });
   } catch (error) {
     console.error('[getPosts] Lỗi lấy danh sách bài viết:', error);
-    // UC29 Ngoại lệ 4c / 5c: Lỗi hệ thống khi truy vấn dữ liệu
+    
     return res.status(500).json({
       message: 'Không thể tải kết quả, vui lòng thử lại',
     });
   }
 }
 
-/**
- * UC28: Thích/Bỏ thích bài đăng
- * POST /api/community/posts/:id/like
- * Sử dụng toán tử nguyên tử ($addToSet/$inc, $pull/$inc) để chống Race Condition khi bấm nhanh liên tiếp
- */
+
 async function toggleLike(req, res) {
   try {
     const { id } = req.params;
@@ -486,7 +466,7 @@ async function toggleLike(req, res) {
     const existingPost = await CommunityPost.findOne({ _id: id, status: 'published' })
       .select('_id authorId likes likeCount')
       .lean();
-    // UC28 Ngoại lệ 2a / 3a: Bài đăng không còn tồn tại
+    
     if (!existingPost) {
       return res.status(404).json({ message: 'Bài đăng không còn tồn tại' });
     }
@@ -496,7 +476,7 @@ async function toggleLike(req, res) {
     let isLiked = false;
 
     if (hasLiked) {
-      // UC28 Luồng thay thế 1a - 4a: Bỏ thích bài đăng (Toán tử nguyên tử atomic pull & inc)
+      
       post = await CommunityPost.findOneAndUpdate(
         { _id: id, status: 'published', likes: userId },
         {
@@ -507,7 +487,7 @@ async function toggleLike(req, res) {
       ).lean();
       isLiked = false;
     } else {
-      // UC28 Luồng chính 3 - 5: Ghi nhận lượt thích (Toán tử nguyên tử atomic addToSet & inc)
+     
       post = await CommunityPost.findOneAndUpdate(
         { _id: id, status: 'published', likes: { $ne: userId } },
         {
@@ -519,7 +499,7 @@ async function toggleLike(req, res) {
       isLiked = true;
     }
 
-    // Dự phòng trường hợp request cạnh tranh cao (concurrency)
+    
     if (!post) {
       post = await CommunityPost.findById(id).lean();
       isLiked = (post?.likes || []).some((uid) => String(uid) === String(userId));
@@ -545,22 +525,18 @@ async function toggleLike(req, res) {
     });
   } catch (error) {
     console.error('[toggleLike] Lỗi:', error);
-    // UC28 Ngoại lệ 3b / 4b: Không thể cập nhật trạng thái thích do lỗi hệ thống
+    
     return res.status(500).json({ message: 'Không thể cập nhật trạng thái thích, vui lòng thử lại' });
   }
 }
 
-/**
- * UC27: Thêm bình luận vào bài viết (Luồng chính 1 - 8)
- * POST /api/community/posts/:id/comments
- * Sử dụng toán tử nguyên tử $push & $inc để chống Race Condition khi nhiều bình luận gửi cùng lúc
- */
+
 async function addComment(req, res) {
   try {
     const { id } = req.params;
     const { content } = req.body || {};
 
-    // Ngoại lệ 3a / 4a: Nội dung bình luận để trống
+    
     const trimmedContent = String(content || '').trim();
     if (!trimmedContent) {
       return res.status(400).json({ message: 'Nội dung bình luận không được để trống' });
@@ -573,7 +549,7 @@ async function addComment(req, res) {
       createdAt: new Date(),
     };
 
-    // Atomic push comment và tăng commentCount
+    
     const updatedPost = await CommunityPost.findOneAndUpdate(
       { _id: id, status: 'published' },
       {
@@ -585,7 +561,7 @@ async function addComment(req, res) {
       .populate('comments.authorId', 'fullName email avatarUrl role')
       .lean();
 
-    // Ngoại lệ 3b / 4b: Bài đăng đã bị xóa hoặc không cho phép bình luận
+    
     if (!updatedPost) {
       return res.status(404).json({ message: 'Bài đăng không còn tồn tại hoặc không cho phép bình luận' });
     }
@@ -602,7 +578,7 @@ async function addComment(req, res) {
       }).catch(() => {});
     }
 
-    // Bước 7 & 8: Trả về danh sách bình luận đã cập nhật
+   
     return res.status(201).json({
       message: 'Bình luận thành công',
       comments: updatedPost.comments || [],
@@ -610,28 +586,25 @@ async function addComment(req, res) {
     });
   } catch (error) {
     console.error('[addComment] Lỗi:', error);
-    // Ngoại lệ 6c / 7c: Lỗi hệ thống
+    
     return res.status(500).json({ message: 'Không thể gửi bình luận, vui lòng thử lại' });
   }
 }
 
-/**
- * UC27: Chỉnh sửa bình luận (Luồng thay thế 3a - 8a)
- * PUT /api/community/posts/:postId/comments/:commentId
- */
+
 async function updateComment(req, res) {
   try {
     const { postId, commentId } = req.params;
     const { content } = req.body || {};
 
-    // Ngoại lệ 3a / 4a: Nội dung để trống khi cập nhật
+    
     const trimmedContent = String(content || '').trim();
     if (!trimmedContent) {
       return res.status(400).json({ message: 'Nội dung bình luận không được để trống' });
     }
 
     const post = await CommunityPost.findById(postId);
-    // Ngoại lệ 3b / 4b: Bài đăng không tồn tại hoặc đã ẩn
+    
     if (!post || post.status !== 'published') {
       return res.status(404).json({ message: 'Bài đăng không còn tồn tại hoặc không cho phép bình luận' });
     }
@@ -641,7 +614,7 @@ async function updateComment(req, res) {
       return res.status(404).json({ message: 'Bình luận không tồn tại hoặc đã bị xóa' });
     }
 
-    // Chỉ chính chủ tác giả bình luận mới được chỉnh sửa
+ 
     if (String(comment.authorId) !== String(req.user.id)) {
       return res.status(403).json({ message: 'Bạn chỉ có quyền chỉnh sửa bình luận của chính mình' });
     }
@@ -656,7 +629,7 @@ async function updateComment(req, res) {
       .populate('comments.authorId', 'fullName email avatarUrl role')
       .lean();
 
-    // Luồng thay thế 7a: "Cập nhật bình luận thành công"
+   
     return res.status(200).json({
       message: 'Cập nhật bình luận thành công',
       comments: updatedPost.comments,
@@ -668,10 +641,7 @@ async function updateComment(req, res) {
   }
 }
 
-/**
- * UC27: Xóa bình luận (Luồng thay thế 3b - 8b)
- * DELETE /api/community/posts/:postId/comments/:commentId
- */
+
 async function deleteComment(req, res) {
   try {
     const { postId, commentId } = req.params;
@@ -693,7 +663,7 @@ async function deleteComment(req, res) {
       return res.status(403).json({ message: 'Bạn không có quyền xóa bình luận này' });
     }
 
-    // Atomic pull comment và giảm commentCount
+    
     const updatedPost = await CommunityPost.findByIdAndUpdate(
       postId,
       {
@@ -705,7 +675,7 @@ async function deleteComment(req, res) {
       .populate('comments.authorId', 'fullName email avatarUrl role')
       .lean();
 
-    // Luồng thay thế 7b: "Xóa bình luận thành công"
+   
     return res.status(200).json({
       message: 'Xóa bình luận thành công',
       comments: updatedPost?.comments || [],
@@ -717,10 +687,7 @@ async function deleteComment(req, res) {
   }
 }
 
-/**
- * Chỉnh sửa bài viết
- * PUT /api/community/posts/:id
- */
+
 async function updatePost(req, res) {
   try {
     const { id } = req.params;
@@ -738,13 +705,13 @@ async function updatePost(req, res) {
       return res.status(403).json({ message: 'Bạn không có quyền chỉnh sửa bài viết này' });
     }
 
-    // 1. Kiểm tra nội dung bài viết
+    
     content = String(content || '').trim();
     if (!content) {
       return res.status(400).json({ message: 'Nội dung bài viết không được để trống' });
     }
 
-    // 2. Kiểm tra tag / chủ đề
+  
     tag = String(tag || '').trim();
     if (!tag || !COMMUNITY_TAGS.includes(tag)) {
       tag = post.tag || 'Chia sẻ chung';
@@ -753,7 +720,7 @@ async function updatePost(req, res) {
     post.content = content;
     post.tag = tag;
 
-    // 3. Xử lý ảnh minh họa
+    
     if (removeImage === 'true' || removeImage === true) {
       post.imageUrl = null;
     } else if (req.file) {
@@ -783,7 +750,7 @@ async function updatePost(req, res) {
       }
     }
 
-    // 4. Xử lý thông số dinh dưỡng (nếu người dùng có chỉnh sửa)
+   
     if (req.body.nutrition !== undefined || req.body.calories !== undefined) {
       post.nutrition = parseNutritionData(req.body);
     }
@@ -817,10 +784,7 @@ async function updatePost(req, res) {
   }
 }
 
-/**
- * Xóa bài viết
- * DELETE /api/community/posts/:id
- */
+
 async function deletePost(req, res) {
   try {
     const { id } = req.params;
@@ -837,7 +801,7 @@ async function deletePost(req, res) {
       return res.status(403).json({ message: 'Bạn không có quyền xóa bài viết này' });
     }
 
-    // Xóa mềm bài viết
+   
     post.status = 'deleted';
     await post.save();
 
@@ -848,16 +812,13 @@ async function deletePost(req, res) {
   }
 }
 
-/**
- * Lấy danh sách gợi ý thành viên & thẻ tag khi người dùng gõ @ trong bài viết
- * GET /api/community/mention-suggestions?q=...
- */
+
 async function getMentionSuggestions(req, res) {
   try {
     const { q = '' } = req.query;
     const queryStr = String(q || '').trim();
 
-    // 1. Tìm kiếm User (active)
+  
     let userFilter = { status: { $ne: 'locked' } };
     if (queryStr) {
       const safeRegex = queryStr.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
@@ -873,7 +834,7 @@ async function getMentionSuggestions(req, res) {
       .limit(15)
       .lean();
 
-    // 2. Tìm kiếm chủ đề / Tag cộng đồng phù hợp
+   
     const matchedTags = COMMUNITY_TAGS.filter((tag) => {
       if (tag === 'Tất cả') return false;
       if (!queryStr) return true;
@@ -896,34 +857,31 @@ async function getMentionSuggestions(req, res) {
   }
 }
 
-/**
- * UC30: Báo cáo vi phạm bài đăng
- * POST /api/community/posts/:id/report
- */
+
 async function reportPost(req, res) {
   try {
     const { PostReport, REPORT_REASONS } = require('../models/PostReport');
     const { id } = req.params;
     const { reason, note, evidenceImageUrl } = req.body || {};
 
-    // Validate lý do báo cáo
+    
     if (!reason || !REPORT_REASONS.includes(reason)) {
       return res.status(400).json({ message: 'Vui lòng chọn lý do báo cáo' });
     }
 
     const post = await CommunityPost.findById(id);
-    // Ngoại lệ 6c: Bài đăng không còn tồn tại
+  
     if (!post || post.status === 'deleted') {
       return res.status(404).json({ message: 'Bài đăng không còn tồn tại' });
     }
 
-    // Ngoại lệ 5a: Kiểm tra đã báo cáo trước đó
+    
     const existing = await PostReport.findOne({ postId: id, reporterId: req.user.id });
     if (existing) {
       return res.status(409).json({ message: 'Bạn đã báo cáo bài đăng này' });
     }
 
-    // Xử lý bằng chứng bằng hình ảnh (nếu có đính kèm)
+  
     let finalEvidenceImageUrl = null;
 
     if (req.file) {

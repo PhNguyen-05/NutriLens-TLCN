@@ -53,9 +53,7 @@ export function resolveMediaUrl(value, options = {}) {
   return url.startsWith('/') ? `${apiOrigin}${url}` : `${apiOrigin}/${url}`
 }
 
-/**
- * Định dạng thời gian tương đối thân thiện (VD: "Vừa xong", "15 phút trước")
- */
+
 export function formatRelativeTime(dateInput) {
   if (!dateInput) return 'Vừa xong'
   const date = new Date(dateInput)
@@ -80,9 +78,7 @@ export function formatRelativeTime(dateInput) {
   }).format(date)
 }
 
-/**
- * Hàm chuẩn hóa tiếng Việt bỏ dấu để tìm kiếm gợi ý mượt mà
- */
+
 export function normalizeVietnamese(str) {
   return String(str || '')
     .normalize('NFD')

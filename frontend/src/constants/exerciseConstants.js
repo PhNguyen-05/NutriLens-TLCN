@@ -1,8 +1,3 @@
-/**
- * exerciseConstants.js
- * Các hằng số, danh mục và hàm tiện ích chuẩn hóa cho Phân hệ Luyện tập (Exercise System)
- */
-
 import { isoToDdMmYyyy } from '../utils/dateFormat'
 
 export const EXERCISE_FALLBACK_IMAGES = {
@@ -20,14 +15,7 @@ export function getExerciseThumbnail(ex) {
   return EXERCISE_FALLBACK_IMAGES[ex?.category] || EXERCISE_FALLBACK_IMAGES.cardio
 }
 
-/**
- * Trích xuất YouTube Video ID từ nhiều định dạng URL khác nhau:
- * - https://www.youtube.com/watch?v={id}
- * - https://youtu.be/{id}
- * - https://www.youtube.com/embed/{id}
- * - https://www.youtube.com/shorts/{id}
- * - https://www.youtube.com/live/{id}
- */
+
 export function extractYouTubeId(url) {
   if (!url) return null
   const match = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/|live\/))([\w-]{11})/)
@@ -49,10 +37,7 @@ export const INTENSITY_CHIP = {
   'Cao':        { cls: 'ex-chip--high',   icon: 'bi-circle-fill' },
 }
 
-/**
- * Lấy chuỗi YYYY-MM-DD theo múi giờ Việt Nam (Asia/Ho_Chi_Minh)
- * Tránh lỗi lệch ngày khi máy client ở múi giờ khác
- */
+
 export function getTodayStr(d = new Date()) {
   try {
     return d.toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' })
@@ -64,9 +49,7 @@ export function getTodayStr(d = new Date()) {
   }
 }
 
-/**
- * Lấy chuỗi HH:mm theo múi giờ Việt Nam (Asia/Ho_Chi_Minh)
- */
+
 export function getTimeStr(d = new Date()) {
   try {
     return new Intl.DateTimeFormat('vi-VN', {
@@ -119,16 +102,13 @@ export function formatDateShort(dateStr) {
   }
 }
 
-/**
- * Công thức tính Calories tiêu hao:
- * Calories = (MET * 3.5 * Cân nặng (kg) * Thời gian (phút)) / 200
- */
+
 export function calcCalories(met, weightKg, minutes) {
   if (!met || !weightKg || !minutes || Number(minutes) <= 0) return 0
   return Math.round((Number(met) * 3.5 * Number(weightKg) * Number(minutes)) / 200)
 }
 
-// ─── ADMIN CONSTANTS ─────────────────────────────────────────────────────────
+
 
 export const ADMIN_CATEGORIES = [
   { id: 'cardio', label: 'Cardio & Vận động', icon: 'bi-lightning-charge' },

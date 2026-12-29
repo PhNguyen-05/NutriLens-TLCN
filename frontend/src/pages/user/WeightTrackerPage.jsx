@@ -36,7 +36,7 @@ export default function WeightTrackerPage() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
-  // Dialog state
+  
   const [dialogOpen, setDialogOpen] = useState(false)
   const [weightForm, setWeightForm] = useState({ weightKg: '', recordedDate: getLocalDateValue() })
   const [weightError, setWeightError] = useState({ field: '', message: '' })
@@ -44,24 +44,24 @@ export default function WeightTrackerPage() {
   const [confirmOverwrite, setConfirmOverwrite] = useState(false)
   const [weightDiffWarning, setWeightDiffWarning] = useState(false)
 
-  // Delete confirm state
+  
   const [deleteConfirmLog, setDeleteConfirmLog] = useState(null)
   const [deleting, setDeleting] = useState(false)
 
-  // Edit history modal state
+ 
   const [historyModalLog, setHistoryModalLog] = useState(null)
 
-  // Baseline lock & Milestone modal state
+  
   const [baselineStatus, setBaselineStatus] = useState(null)
   const [milestoneModalOpen, setMilestoneModalOpen] = useState(false)
   const [milestoneForm, setMilestoneForm] = useState({ weightKg: '' })
   const [applyingMilestone, setApplyingMilestone] = useState(false)
   const [milestoneError, setMilestoneError] = useState('')
 
-  // Tooltip hover in chart
+ 
   const [activePoint, setActivePoint] = useState(null)
 
-  // Load profile and logs
+ 
   useEffect(() => {
     let isActive = true
     async function loadData() {
@@ -85,7 +85,6 @@ export default function WeightTrackerPage() {
     return () => { isActive = false }
   }, [])
 
-  // Esc / focus trap for modal
   useEffect(() => {
     if (!dialogOpen && !deleteConfirmLog && !historyModalLog && !milestoneModalOpen) return
     function onKeyDown(e) {
@@ -100,7 +99,7 @@ export default function WeightTrackerPage() {
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [dialogOpen, deleteConfirmLog, historyModalLog, milestoneModalOpen, applyingMilestone])
 
-  // Filter logs by timeframe
+
   const filteredLogs = useMemo(() => {
     if (!weightLogs.length) return []
     if (timeframe === 'all') return weightLogs
@@ -112,7 +111,7 @@ export default function WeightTrackerPage() {
     return result.length ? result : weightLogs.slice(-5)
   }, [weightLogs, timeframe])
 
-  // Stats summary calculations
+  
   const stats = useMemo(() => {
     if (!weightLogs.length) {
       if (!profile?.currentWeightKg) return null
@@ -187,7 +186,7 @@ export default function WeightTrackerPage() {
     }
   }, [weightLogs, profile])
 
-  // Sorted logs descending for table display
+  
   const tableLogs = useMemo(() => {
     return [...weightLogs].reverse().map((log, index, arr) => {
       const nextLog = arr[index + 1]
@@ -205,7 +204,7 @@ export default function WeightTrackerPage() {
     })
   }, [weightLogs, profile?.heightCm])
 
-  // Dialog actions
+  
   function openDialog(defaultDate = getLocalDateValue(), defaultWeight = '') {
     if (!profile?.heightCm) {
       setError('Bạn cần thiết lập hồ sơ sức khỏe (chiều cao, cân nặng cơ sở) trước khi có thể ghi nhận nhật ký cân nặng.')
@@ -231,7 +230,7 @@ export default function WeightTrackerPage() {
     setWeightDiffWarning(false)
   }
 
-  // Tự động mở hộp thoại ghi cân nếu được điều hướng từ Dashboard hoặc Hồ sơ
+ 
   useEffect(() => {
     if (!loading && location.state?.openLog) {
       openDialog(getLocalDateValue(), '')
@@ -260,7 +259,7 @@ export default function WeightTrackerPage() {
 
     const targetDateStr = weightForm.recordedDate
 
-    // Kiểm tra giới hạn số lần sửa nếu đã ghi nhận ngày này
+  
     const existingForDate = weightLogs.find((l) => l.recordedDate === targetDateStr)
     if (existingForDate && (existingForDate.updateCount || 0) >= 5) {
       setWeightError({
@@ -270,7 +269,7 @@ export default function WeightTrackerPage() {
       return
     }
 
-    // Chặn cứng & cảnh báo mềm dựa trên bản ghi lân cận gần nhất
+   
     const otherLogs = weightLogs.filter((l) => l.recordedDate !== targetDateStr)
     let nearestLog = null
     let minDayDiff = Infinity
@@ -425,7 +424,7 @@ export default function WeightTrackerPage() {
     }
   }
 
-  // Render SVG Chart Points
+  
   const chartData = useMemo(() => {
     if (!filteredLogs.length) return null
     const weights = filteredLogs.map((l) => Number(l.weightKg))

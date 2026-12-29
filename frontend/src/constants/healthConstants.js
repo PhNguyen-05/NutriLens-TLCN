@@ -4,10 +4,10 @@ import {
   parseDdMmYyyyToIso,
 } from '../utils/dateFormat'
 
-/** Regex số điện thoại Việt Nam: bắt đầu 0, đủ 10 chữ số */
+
 export const PHONE_RE = /^0\d{9}$/
 
-/** Calo tối thiểu an toàn theo giới tính */
+
 export const CALORIE_FLOOR = { male: 1500, female: 1200 }
 
 export const ACTIVITY_OPTIONS = [
@@ -118,9 +118,7 @@ export const BMI_REFERENCE_ROWS = [
   },
 ]
 
-/**
- * Phân loại BMI theo chuẩn WHO Châu Á (IDI & WPRO).
- */
+
 export function getBmiCategory(bmi) {
   const b = Number(bmi)
   if (!b || b <= 0) return null
@@ -155,7 +153,7 @@ export function getBmiCategory(bmi) {
       rowKey: 'overweight',
     }
   }
-  // Béo phì (>= 25)
+  
   const pct = 75 + ((Math.min(35, b) - 25) / (35 - 25)) * 25
   return {
     label: 'Béo phì',
@@ -166,9 +164,7 @@ export function getBmiCategory(bmi) {
   }
 }
 
-/**
- * Gợi ý mục tiêu từ hệ thống dựa trên BMI.
- */
+
 export function getSystemAdvice(bmiInfo) {
   if (!bmiInfo) return null
   switch (bmiInfo.label) {
@@ -205,13 +201,11 @@ export function getSystemAdvice(bmiInfo) {
   }
 }
 
-/**
- * Đánh giá mức độ rủi ro và tính phù hợp khoa học khi mục tiêu được chọn khác với khuyến nghị BMI.
- */
+
 export function getGoalRisk(goal, bmiLabel, age = null, specialConditions = []) {
   if (!goal) return null
 
-  // Phụ nữ mang thai + giảm cân
+
   const isPregnant = Array.isArray(specialConditions) && specialConditions.includes('pregnant')
   if (isPregnant && goal === 'lose_weight') {
     return {
@@ -222,7 +216,7 @@ export function getGoalRisk(goal, bmiLabel, age = null, specialConditions = []) 
     }
   }
 
-  // Dưới 18 tuổi + giảm cân
+
   const isMinor = age > 0 && age < 18
   if (isMinor && goal === 'lose_weight') {
     return {
@@ -233,7 +227,7 @@ export function getGoalRisk(goal, bmiLabel, age = null, specialConditions = []) 
     }
   }
 
-  // Thiếu cân + giảm cân (mâu thuẫn trực tiếp)
+
   if (bmiLabel === 'Thiếu cân' && goal === 'lose_weight') {
     return {
       level: 'danger',
@@ -243,7 +237,7 @@ export function getGoalRisk(goal, bmiLabel, age = null, specialConditions = []) 
     }
   }
 
-  // Béo phì + tăng cân (mâu thuẫn trực tiếp)
+ 
   if (bmiLabel === 'Béo phì' && goal === 'gain_weight') {
     return {
       level: 'danger',
@@ -253,7 +247,7 @@ export function getGoalRisk(goal, bmiLabel, age = null, specialConditions = []) 
     }
   }
 
-  // Thừa cân + tăng cân (mâu thuẫn trực tiếp)
+ 
   if (bmiLabel === 'Thừa cân' && goal === 'gain_weight') {
     return {
       level: 'danger',
@@ -278,12 +272,12 @@ export function formatLogDate(date) {
   return isoToDdMmYyyy(dateStr) || dateStr
 }
 
-/** Chuyển ISO YYYY-MM-DD sang định dạng hiển thị dd-mm-yyyy */
+
 export function isoToDisplayDate(iso) {
   return isoToDdMmYyyy(iso)
 }
 
-/** Chuyển định dạng người dùng nhập dd-mm-yy hoặc dd-mm-yyyy sang ISO YYYY-MM-DD */
+
 export function parseDobToIso(input) {
   return parseDdMmYyyyToIso(input, {
     allowTwoDigitYear: true,

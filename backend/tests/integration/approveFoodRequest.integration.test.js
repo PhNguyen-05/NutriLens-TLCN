@@ -19,7 +19,7 @@ const {
 
 describe('Integration Test: approveFoodRequest (Transaction + Đa Collection)', () => {
   beforeAll(async () => {
-    // Bắt buộc bật useReplicaSet: true để MongoDB trong RAM hỗ trợ Transaction
+   
     await connectTestDatabase({ useReplicaSet: true });
   });
 
@@ -133,7 +133,7 @@ describe('Integration Test: approveFoodRequest (Transaction + Đa Collection)', 
       fat: 18,
     });
 
-    // Giả lập lỗi DB xảy ra ở bước cuối cùng bên trong Transaction
+    
     jest.spyOn(AdminActionLog, 'create').mockRejectedValueOnce(new Error('Simulated DB Failure'));
     jest.spyOn(console, 'error').mockImplementation(() => {});
 
@@ -258,8 +258,6 @@ describe('Integration Test: approveFoodRequest (Transaction + Đa Collection)', 
 
   test('TC-INT-AFR-008 [Âm] - không tạo món nếu tên món rỗng', async () => {
     const user = await createTestUser(); const admin = await createTestAdmin();
-    // Model yêu cầu foodName; để dữ liệu gốc hợp lệ và kiểm tra controller
-    // khi Admin gửi tên món chỉ gồm khoảng trắng.
     const request = await createTestFoodRequest(user._id, { foodName: 'Tên món ban đầu' });
     const context = createMockHttpContext({ params: { id: request.id }, user: { id: admin.id, role: 'admin' },
       body: { foodName: ' ', calories: 100, protein: 10, carbs: 10, fat: 2 } });

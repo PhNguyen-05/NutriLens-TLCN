@@ -18,7 +18,7 @@ const postReportSchema = new mongoose.Schema({
   status: { type: String, enum: ['pending', 'reviewed', 'dismissed'], default: 'pending' },
 }, { timestamps: true });
 
-// Một người chỉ được báo cáo một bài 1 lần
+
 postReportSchema.index({ postId: 1, reporterId: 1 }, { unique: true });
 
 module.exports = { PostReport: mongoose.model('PostReport', postReportSchema), REPORT_REASONS };

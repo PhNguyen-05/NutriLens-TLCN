@@ -25,7 +25,7 @@ function getIntensityCls(intensity) {
   return 'exm-chip--mid'
 }
 
-// ─── Confirm Modal ────────────────────────────────────────────────────────────
+
 function ConfirmModal({
   title,
   icon,
@@ -83,7 +83,7 @@ function ConfirmModal({
   )
 }
 
-// ─── Main Component: ExerciseManagementPage (UC25) ───────────────────────────
+
 export default function ExerciseManagementPage() {
   const [exercises, setExercises] = useState([])
   const [summary, setSummary] = useState({
@@ -103,7 +103,7 @@ export default function ExerciseManagementPage() {
   const [listError, setListError] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
 
-  // Filters & Search
+  
   const [search, setSearch] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [intensityFilter, setIntensityFilter] = useState('all')
@@ -111,8 +111,8 @@ export default function ExerciseManagementPage() {
   const [sortBy, setSortBy] = useState('newest')
   const [page, setPage] = useState(1)
 
-  // Modals state
-  const [modalMode, setModalMode] = useState(null) // 'add' | 'edit' | null
+ 
+  const [modalMode, setModalMode] = useState(null) 
   const [editTarget, setEditTarget] = useState(null)
   const [detailTarget, setDetailTarget] = useState(null)
   const [hideTarget, setHideTarget] = useState(null)
@@ -121,7 +121,7 @@ export default function ExerciseManagementPage() {
   const [deleteSaving, setDeleteSaving] = useState(false)
   const [deleteResult, setDeleteResult] = useState(null)
 
-  // Toast
+  
   const [toast, setToast] = useState(null)
   const toastTimeoutRef = useRef(null)
 
@@ -135,7 +135,7 @@ export default function ExerciseManagementPage() {
     setRefreshKey((k) => k + 1)
   }
 
-  // ── Hide ──
+  
   async function executeHide(exercise) {
     if (!exercise) return
     setHideSaving(true)
@@ -160,7 +160,7 @@ export default function ExerciseManagementPage() {
     }
   }
 
-  // ── Show ──
+  
   async function executeShow(exercise) {
     if (!exercise) return
     try {
@@ -213,7 +213,7 @@ export default function ExerciseManagementPage() {
     }
   }
 
-  // Fetch exercises list from server
+ 
   useEffect(() => {
     const controller = new AbortController()
     const timer = setTimeout(async () => {

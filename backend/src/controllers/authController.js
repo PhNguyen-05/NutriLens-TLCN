@@ -12,6 +12,7 @@ const {
   signResetPasswordToken,
 } = require('../utils/jwt');
 const { issueOrUpdateOtp, verifyOtpCode, issueOtp } = require('../services/otpService');
+const { getAge } = require('../utils/healthMetrics');
 const {
   changePassword,
   forgotPassword,
@@ -28,9 +29,7 @@ const MAX_REFRESH_SESSIONS = 5; // giữ tối đa 5 phiên/thiết bị gần n
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID;
 const googleClient = new OAuth2Client(GOOGLE_CLIENT_ID);
 
-// ===================== ĐĂNG KÝ (UC01) =====================
 
-// POST /api/auth/register
 async function register(req, res) {
   try {
     const { fullName, email, password, confirmPassword, dateOfBirth, gender, healthDisclaimerAccepted } = req.body;
@@ -44,9 +43,30 @@ async function register(req, res) {
       return res.status(400).json({ message: 'Họ và tên không được vượt quá 70 ký tự' });
     }
 
-    if (healthDisclaimerAccepted === false) {
+    if (healthDisclaimerAccepted !== true) {
       return res.status(400).json({
         message: 'Bạn phải xác nhận đủ điều kiện sức khỏe (không mang thai, không cho con bú, không có bệnh nền) để đăng ký dịch vụ.',
+      });
+    }
+
+    const dateOfBirthMatch = typeof dateOfBirth === 'string'
+      ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateOfBirth)
+      : null;
+    const parsedDateOfBirth = dateOfBirthMatch
+      ? new Date(Date.UTC(
+        Number(dateOfBirthMatch[1]),
+        Number(dateOfBirthMatch[2]) - 1,
+        Number(dateOfBirthMatch[3])
+      ))
+      : null;
+    const isValidDateOfBirth = parsedDateOfBirth
+      && parsedDateOfBirth.getUTCFullYear() === Number(dateOfBirthMatch[1])
+      && parsedDateOfBirth.getUTCMonth() === Number(dateOfBirthMatch[2]) - 1
+      && parsedDateOfBirth.getUTCDate() === Number(dateOfBirthMatch[3]);
+    const age = isValidDateOfBirth ? getAge(parsedDateOfBirth) : null;
+    if (age == null || age < 18 || age > 120) {
+      return res.status(400).json({
+        message: 'NutriLens hiện chỉ dành cho người từ 18 đến 120 tuổi. Vui lòng kiểm tra ngày sinh.',
       });
     }
 
@@ -80,7 +100,7 @@ async function register(req, res) {
       email: normalizedEmail,
       password: passwordHash,
       fullName: fullName.trim(),
-      dateOfBirth: dateOfBirth || null,
+      dateOfBirth: parsedDateOfBirth,
       gender: gender || null,
       authProvider: 'local',
       status: 'pending',
@@ -107,7 +127,7 @@ async function register(req, res) {
   }
 }
 
-// POST /api/auth/verify-otp
+
 async function verifyOtp(req, res) {
   try {
     const { email, otp, purpose } = req.body;
@@ -130,7 +150,7 @@ async function verifyOtp(req, res) {
       }
     }
 
-    // UC03: Cấp resetToken tạm (10 phút) để FE dùng ở bước đặt mật khẩu mới
+  
     if (purpose === 'reset') {
       const resetToken = signResetPasswordToken({ email: normalizedEmail });
       return res.status(200).json({ message: 'Xác thực OTP thành công', resetToken });
@@ -143,7 +163,7 @@ async function verifyOtp(req, res) {
   }
 }
 
-// POST /api/auth/resend-otp
+
 async function resendOtp(req, res) {
   try {
     const { email, purpose } = req.body;
@@ -169,12 +189,11 @@ async function resendOtp(req, res) {
   }
 }
 
-// ===================== ĐĂNG NHẬP (UC02) =====================
+
 
 async function issueTokens(user) {
   const accessToken = signAccessToken({ id: user._id.toString(), role: user.role });
-  // Ensure token rotation always creates a distinct credential, including
-  // multiple refreshes issued within the same JWT timestamp second.
+
   const refreshToken = signRefreshToken({ id: user._id.toString(), jti: crypto.randomUUID() });
 
   const tokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex');
@@ -203,7 +222,7 @@ function buildUserResponse(user) {
   };
 }
 
-// POST /api/auth/login
+
 async function login(req, res) {
   try {
     const { email, password } = req.body;
@@ -272,7 +291,7 @@ async function login(req, res) {
   }
 }
 
-// POST /api/auth/google
+
 async function googleLogin(req, res) {
   try {
     const { idToken, healthDisclaimerAccepted } = req.body;
@@ -296,8 +315,7 @@ async function googleLogin(req, res) {
     let user = await User.findOne({ email: normalizedEmail });
 
     if (!user) {
-      // Người dùng mới tạo tài khoản lần đầu qua Google:
-      // Bắt buộc phải xác nhận tiêu chuẩn đối tượng sử dụng (Y tế) trước khi lưu vào DB.
+      
       if (!healthDisclaimerAccepted) {
         return res.status(200).json({
           requiresHealthDisclaimer: true,
@@ -348,7 +366,7 @@ async function googleLogin(req, res) {
   }
 }
 
-// POST /api/auth/refresh-token
+
 async function refreshAccessToken(req, res) {
   try {
     const { refreshToken } = req.body;
@@ -391,7 +409,7 @@ async function refreshAccessToken(req, res) {
       return res.status(401).json({ message: 'Refresh token không hợp lệ hoặc đã hết hạn' });
     }
 
-    // Refresh Token Rotation: Xóa token cũ và cấp phát cặp token mới
+   
     user.refreshTokens = user.refreshTokens.filter((t) => t.tokenHash !== tokenHash);
     const { accessToken, refreshToken: newRefreshToken } = await issueTokens(user);
     await user.save();
@@ -403,9 +421,7 @@ async function refreshAccessToken(req, res) {
   }
 }
 
-// ===================== ĐĂNG XUẤT (UC04) =====================
 
-// POST /api/auth/logout (cần requireAuth ở route)
 async function logout(req, res) {
   const userId = req.user && req.user.id;
   const { refreshToken } = req.body;
@@ -431,7 +447,7 @@ module.exports = {
   googleLogin,
   refreshAccessToken,
   logout,
-  // Re-export để tương thích backward
+
   changePassword,
   forgotPassword,
   resetPassword,

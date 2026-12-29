@@ -1,8 +1,5 @@
 import { useState } from 'react'
 
-// ---------------------------------------------------------------------------
-// Tính độ mạnh mật khẩu
-// ---------------------------------------------------------------------------
 function calcStrength(password) {
   if (!password) return null
   let score = 0
@@ -18,32 +15,14 @@ function calcStrength(password) {
   return              { label: 'Mạnh',       color: '#22c55e', width: '100%' }
 }
 
-// ---------------------------------------------------------------------------
-// Component
-// ---------------------------------------------------------------------------
+
 /**
- * Input mật khẩu với:
- *   - Nút show/hide (toggle visibility)
- *   - Thanh đánh giá độ mạnh (tuỳ chọn, bật qua `showStrength`)
- *
- * Nhận toàn bộ HTML input attributes qua `...inputProps`
- * (name, autoComplete, placeholder, required, onChange, v.v.)
- *
- * @param {string}  label        - Nhãn hiển thị
- * @param {string}  id           - htmlFor + input id
- * @param {string}  value        - Giá trị (controlled)
- * @param {boolean} showStrength - Hiển thị strength bar
+ * @param {string}  label        
+ * @param {string}  id           
+ * @param {string}  value        
+ * @param {boolean} showStrength 
  *
  * @example
- * <PasswordInput
- *   label="Mật khẩu"
- *   id="password"
- *   name="password"
- *   showStrength
- *   value={form.password}
- *   onChange={handleChange}
- *   required
- * />
  */
 export default function PasswordInput({
   label,

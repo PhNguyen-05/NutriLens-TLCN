@@ -11,20 +11,20 @@ const otpTokenSchema = new Schema({
   },
   otpHash: {
     type: String,
-    required: true, // KHÔNG lưu OTP dạng plain text, luôn hash giống password
+    required: true, 
   },
   purpose: {
     type: String,
-    enum: ['register', 'reset'], // 'register' = UC01, 'reset' = UC03
+    enum: ['register', 'reset'], 
     required: true,
   },
   attempts: {
     type: Number,
-    default: 0, // đếm số lần nhập sai, dùng để khóa sau 5 lần (UC01/UC03)
+    default: 0, 
   },
   resendCount: {
     type: Number,
-    default: 0, // đếm số lần "Gửi lại mã", giới hạn 3 lần/15 phút
+    default: 0, 
   },
   createdAt: {
     type: Date,
@@ -32,22 +32,22 @@ const otpTokenSchema = new Schema({
   },
   expiresAt: {
     type: Date,
-    required: true, // = createdAt + 5 phút, thời điểm mã OTP hết hạn
+    required: true, 
   },
   windowExpiresAt: {
     type: Date,
-    default: () => new Date(Date.now() + 15 * 60 * 1000), // cửa sổ rate limit 15 phút
+    default: () => new Date(Date.now() + 15 * 60 * 1000), 
   },
   cleanUpAt: {
     type: Date,
-    default: () => new Date(Date.now() + 15 * 60 * 1000), // thời điểm MongoDB tự động dọn dẹp document (sau 15 phút)
+    default: () => new Date(Date.now() + 15 * 60 * 1000), 
   },
 });
 
-// TTL index: MongoDB tự động xóa document khi vượt qua cleanUpAt (duy trì biến đếm đủ 15 phút)
+
 otpTokenSchema.index({ cleanUpAt: 1 }, { expireAfterSeconds: 0 });
 
-// Tăng tốc truy vấn theo email + purpose
+
 otpTokenSchema.index({ email: 1, purpose: 1 });
 
 module.exports = mongoose.model('OtpToken', otpTokenSchema);

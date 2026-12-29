@@ -1,11 +1,3 @@
-/**
- * migrateFood.js
- * 1. Đặt status = 'active' cho tất cả food chưa có trường status
- * 2. Gán foodCode tự động (FOD-VN-XXXX) cho food chưa có
- * 3. Gán foodGroup dựa trên slug pattern
- *
- * Chạy: node scripts/migrateFood.js
- */
 require('dotenv').config();
 const mongoose = require('mongoose');
 const Food = require('../src/models/Food');

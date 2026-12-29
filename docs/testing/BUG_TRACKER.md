@@ -4,7 +4,7 @@
 
 - **Critical / Blocker còn tồn tại:** **0**
 - **High / Medium còn tồn tại:** **0**
-- **Low / Test tooling:** **0** (đã xác minh sửa và pass regression test)
+- **Low / Test tooling:** **0** 
 - **Nguồn kiểm tra:** Mã nguồn, bộ kiểm thử tự động trong repository (`backend/tests/`, `backend/test/`, `frontend/test/`, `frontend/e2e/`, `ai_service/test_main.py`), báo cáo phân tích tĩnh (`docs/quality-reports/`), và CI workflow (`.github/workflows/ci.yml`).
 
 ---

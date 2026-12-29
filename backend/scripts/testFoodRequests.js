@@ -38,13 +38,13 @@ async function runTests() {
     process.exit(1);
   }
 
-  // 1. Test listFoodRequests
+  
   const listReq = { query: { status: 'all', page: 1, limit: 10 } };
   const listRes = createMockRes();
   await listFoodRequests(listReq, listRes);
   console.log(`[PASS 1] listFoodRequests: status=${listRes.statusCode}, total=${listRes.data?.summary?.total}, pending=${listRes.data?.summary?.pending}`);
 
-  // 2. Test getFoodRequestDetail with duplicate check (e.g. Phở bò)
+  
   const phoBoReq = await FoodRequest.findOne({ foodName: 'Phở bò', status: 'pending' });
   if (phoBoReq) {
     const detailReq = { params: { id: phoBoReq._id.toString() } };
@@ -56,7 +56,7 @@ async function runTests() {
     }
   }
 
-  // 3. Test Rule 7c (Ngoại lệ: Thiếu Calo/100g khi nhấn Duyệt)
+ 
   const noCaloReq = await FoodRequest.findOne({ requestCode: 'REQ-0003', status: 'pending' });
   if (noCaloReq) {
     const approveNoCalReq = {
@@ -72,7 +72,7 @@ async function runTests() {
     console.log(`[PASS 3] Rule 7c (Thiếu calo khi duyệt): status=${approveNoCalRes.statusCode}, message="${approveNoCalRes.data?.message}"`);
   }
 
-  // 4. Test Rule 7a/8a (Ngoại lệ: Thiếu lý do khi nhấn Từ chối)
+  
   const rejectPendingReq = await FoodRequest.findOne({ requestCode: 'REQ-0007', status: 'pending' });
   if (rejectPendingReq) {
     const rejectNoReasonReq = {
@@ -86,7 +86,7 @@ async function runTests() {
     await rejectFoodRequest(rejectNoReasonReq, rejectNoReasonRes);
     console.log(`[PASS 4] Rule 7a (Thiếu lý do từ chối): status=${rejectNoReasonRes.statusCode}, message="${rejectNoReasonRes.data?.message}"`);
 
-    // Now test valid rejection
+  
     const rejectValidReq = {
       params: { id: rejectPendingReq._id.toString() },
       user: admin,
@@ -103,7 +103,7 @@ async function runTests() {
     console.log(`         Thông báo gửi tới user: "${notifReject?.message}"`);
   }
 
-  // 5. Test Luồng chính (Phê duyệt hợp lệ)
+ 
   const approveReqTarget = await FoodRequest.findOne({ requestCode: 'REQ-0001', status: 'pending' });
   if (approveReqTarget) {
     const approveValidReq = {

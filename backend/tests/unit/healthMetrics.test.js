@@ -9,28 +9,26 @@ const {
 } = require('../../src/utils/healthMetrics');
 
 describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () => {
-  // =========================================================================
-  // 1. Hàm getBmiCategory(bmi)
-  // =========================================================================
+  
   describe('getBmiCategory', () => {
     test.each([
       ['TC-HM-001 [Dương]', 17.0, 'Thiếu cân'],
       ['TC-HM-002 [Dương]', 20.5, 'Bình thường'],
       ['TC-HM-003 [Dương]', 24.0, 'Thừa cân'],
       ['TC-HM-004 [Dương]', 28.0, 'Béo phì'],
-      // Các ca Biên ngay tại ngưỡng chuyển phân loại chuẩn châu Á (18.5, 23, 25)
+      
       ['TC-HM-005 [Biên]', 18.4, 'Thiếu cân'],
       ['TC-HM-006 [Biên]', 18.5, 'Bình thường'],
       ['TC-HM-007 [Biên]', 22.9, 'Bình thường'],
       ['TC-HM-008 [Biên]', 23.0, 'Thừa cân'],
       ['TC-HM-009 [Biên]', 25.0, 'Béo phì'],
-      // Các ca Âm với dữ liệu không hợp lệ
+      
       ['TC-HM-010 [Âm]', 0, null],
       ['TC-HM-011 [Âm]', -18.5, null],
       ['TC-HM-012 [Âm]', 'khong-phai-so', null],
       ['TC-HM-013 [Âm]', null, null],
     ])('%s - với BMI = %p phải trả về %p', (testName, inputBmi, expectedCategory) => {
-      // Arrange: Đã truyền inputBmi từ test.each
+      // Arrange
 
       // Act
       const result = getBmiCategory(inputBmi);
@@ -40,9 +38,7 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
   });
 
-  // =========================================================================
-  // 2. Hàm getAge(dateOfBirth, now)
-  // =========================================================================
+ 
   describe('getAge', () => {
     const fixedNow = new Date('2026-06-15T00:00:00.000Z');
 
@@ -126,12 +122,10 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
   });
 
-  // =========================================================================
-  // 3. Hàm calculateHealthMetrics(params)
-  // =========================================================================
+
   describe('calculateHealthMetrics', () => {
     beforeEach(() => {
-      // Đóng băng thời gian để hàm getAge() bên trong calculateHealthMetrics cho kết quả cố định
+      
       jest.useFakeTimers();
       jest.setSystemTime(new Date('2026-06-15T00:00:00.000Z'));
     });
@@ -141,18 +135,15 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
       const input = {
         heightCm: 170,
         weightKg: 65,
-        dateOfBirth: '2000-01-01', // 26 tuổi
+        dateOfBirth: '2000-01-01', 
         gender: 'male',
-        activityLevel: 'moderate', // hệ số 1.55
+        activityLevel: 'moderate', 
       };
 
       // Act
       const result = calculateHealthMetrics(input);
 
       // Assert
-      // BMI = 65 / (1.7^2) = 22.5
-      // BMR = round(10*65 + 6.25*170 - 5*26 + 5) = round(1587.5) = 1588
-      // TDEE = round(1588 * 1.55) = round(2461.4) = 2461
       expect(result).toEqual({
         bmi: 22.5,
         bmiCategory: 'Bình thường',
@@ -166,18 +157,15 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
       const input = {
         heightCm: 160,
         weightKg: 50,
-        dateOfBirth: '2000-01-01', // 26 tuổi
+        dateOfBirth: '2000-01-01', 
         gender: 'female',
-        activityLevel: 'light', // hệ số 1.375
+        activityLevel: 'light', 
       };
 
       // Act
       const result = calculateHealthMetrics(input);
 
       // Assert
-      // BMI = 50 / (1.6^2) = 19.5
-      // BMR = round(10*50 + 6.25*160 - 5*26 - 161) = 1209
-      // TDEE = round(1209 * 1.375) = round(1662.375) = 1662
       expect(result).toEqual({
         bmi: 19.5,
         bmiCategory: 'Bình thường',
@@ -193,7 +181,7 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
         weightKg: '65',
         dateOfBirth: '2000-01-01',
         gender: 'male',
-        activityLevel: 'sedentary', // hệ số 1.2
+        activityLevel: 'sedentary', 
       };
 
       // Act
@@ -268,12 +256,10 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
   });
 
-  // =========================================================================
-  // 4. Hàm calcSafeCalorieTarget(metrics, goal, gender)
-  // =========================================================================
+  
   describe('calcSafeCalorieTarget', () => {
     test('TC-HM-033 [Dương] - mục tiêu giảm cân giới hạn mức thâm hụt tối đa 500 kcal/ngày', () => {
-      // Arrange: 20% của 2600 là 520 -> bị chặn xuống còn 500 -> 2600 - 500 = 2100
+      // Arrange
       const metrics = { bmr: 1600, tdee: 2600 };
 
       // Act
@@ -284,7 +270,7 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
 
     test('TC-HM-034 [Dương] - mục tiêu giảm cân thâm hụt 20% TDEE khi mức 20% nhỏ hơn 500 kcal', () => {
-      // Arrange: 20% của 2000 là 400 -> 2000 - 400 = 1600 (lớn hơn BMR 1550 và sàn Nam 1500)
+      // Arrange
       const metrics = { bmr: 1550, tdee: 2000 };
 
       // Act
@@ -317,7 +303,7 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
 
     test('TC-HM-037 [Biên] - giảm cân không được thấp hơn chỉ số BMR', () => {
-      // Arrange: 1800 - 360 = 1440 < BMR (1580) -> phải lấy BMR là 1580
+      // Arrange
       const metrics = { bmr: 1580, tdee: 1800 };
 
       // Act
@@ -328,7 +314,7 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
 
     test('TC-HM-038 [Biên] - giảm cân không được thấp hơn sàn an toàn của Nữ (1200 kcal)', () => {
-      // Arrange: 1300 - 260 = 1040 < BMR (1150) < FLOOR_FEMALE (1200) -> lấy 1200
+      // Arrange
       const metrics = { bmr: 1150, tdee: 1300 };
 
       // Act
@@ -339,7 +325,7 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
 
     test('TC-HM-039 [Biên] - giảm cân không được thấp hơn sàn an toàn của Nam (1500 kcal)', () => {
-      // Arrange: 1600 - 320 = 1280 < BMR (1400) < FLOOR_MALE (1500) -> lấy 1500
+      // Arrange
       const metrics = { bmr: 1400, tdee: 1600 };
 
       // Act
@@ -374,12 +360,10 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
   });
 
-  // =========================================================================
-  // 5. Hàm getGoalRisk(bmi, targetWeightKg, currentWeightKg, heightCm, specialConditions)
-  // =========================================================================
+
   describe('getGoalRisk', () => {
     test('TC-HM-045 [Dương] - mục tiêu giảm cân về vùng BMI bình thường là an toàn (safe)', () => {
-      // Arrange: 62kg / (1.7^2) = 21.5 (Bình thường)
+      // Arrange
       // Act
       const risk = getGoalRisk(23.5, 62, 68, 170, []);
 
@@ -404,7 +388,7 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
 
     test('TC-HM-048 [Biên] - giảm cân khiến BMI mục tiêu rơi xuống dưới 18.5 bị cảnh báo danger', () => {
-      // Arrange: 53kg / (1.7^2) = 18.3 < 18.5
+      // Arrange
       // Act
       const risk = getGoalRisk(20.1, 53, 58, 170, []);
 
@@ -413,7 +397,7 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
 
     test('TC-HM-049 [Biên] - tăng cân khiến BMI mục tiêu đạt từ 25 trở lên bị cảnh báo danger', () => {
-      // Arrange: 73kg / (1.7^2) = 25.3 >= 25
+      // Arrange
       // Act
       const risk = getGoalRisk(24.2, 73, 70, 170, []);
 
@@ -442,9 +426,7 @@ describe('healthMetrics.js - Các hàm tính toán chỉ số sức khỏe', () 
     });
   });
 
-  // =========================================================================
-  // 6. Hàm getSystemAdvice(bmi, specialConditions)
-  // =========================================================================
+
   describe('getSystemAdvice', () => {
     test('TC-HM-054 [Dương] - BMI thiếu cân trả về khuyến nghị tăng cân hoặc duy trì', () => {
       // Arrange & Act

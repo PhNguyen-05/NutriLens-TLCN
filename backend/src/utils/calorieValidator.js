@@ -1,11 +1,5 @@
 /**
- * calorieValidator.js
- * Tiện ích kiểm tra tính tương quan và hợp lý giữa Calo và Macro (Protein, Carbs, Fat).
- * Công thức Atwater: Calo lý thuyết ≈ 4 × Protein + 4 × Carbs + 9 × Fat
- */
-
-/**
- * Kiểm tra tính tương quan giữa Calo và 3 chất đa lượng.
+ * 
  * @param {Object} params
  * @param {number|string} params.calories - Lượng Calo khai báo (kcal)
  * @param {number|string} params.protein - Lượng Protein (g)
@@ -32,7 +26,7 @@ function validateCaloriesAndMacros({
 
   const theoKcal = Math.round(p * 4 + c * 4 + f * 9);
 
-  // Món có năng lượng xấp xỉ 0 (nước lọc, trà đá không đường, diet drink...)
+
   if (cal <= 5 && theoKcal <= 5) {
     return { valid: true, theoKcal, discrepancyPercent: 0 };
   }

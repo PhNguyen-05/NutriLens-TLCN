@@ -9,9 +9,7 @@ const {
 } = require('../../src/utils/jwt');
 
 describe('jwt.js - Ký và xác thực các loại JWT Token', () => {
-  // =========================================================================
-  // 1. Các ca Dương: Ký và xác thực đúng loại token
-  // =========================================================================
+
   test('TC-JWT-001 [Dương] - signAccessToken và verifyAccessToken giữ nguyên thông tin payload', () => {
     // Arrange
     const payload = { id: 'user_001', role: 'user' };
@@ -53,9 +51,7 @@ describe('jwt.js - Ký và xác thực các loại JWT Token', () => {
     expect(decoded.purpose).toBe('reset_password');
   });
 
-  // =========================================================================
-  // 2. Các ca Biên: Kiểm tra mốc hết hạn và fallback biến môi trường
-  // =========================================================================
+  
   describe('Kiểm tra ranh giới thời gian hết hạn (Fake Timers)', () => {
     beforeEach(() => {
       jest.useFakeTimers();
@@ -66,7 +62,7 @@ describe('jwt.js - Ký và xác thực các loại JWT Token', () => {
       // Arrange
       const token = signAccessToken({ id: 'user_001', role: 'user' });
 
-      // Act & Assert: Tiến tới 14 phút 59 giây -> vẫn hợp lệ
+      // Act & Assert
       jest.advanceTimersByTime(15 * 60 * 1000 - 1000);
       expect(verifyAccessToken(token).id).toBe('user_001');
 
@@ -79,11 +75,11 @@ describe('jwt.js - Ký và xác thực các loại JWT Token', () => {
       // Arrange
       const token = signResetPasswordToken({ id: 'user_001' });
 
-      // Act: Tiến tới 9 phút 59 giây -> vẫn hợp lệ
+      // Act
       jest.advanceTimersByTime(10 * 60 * 1000 - 1000);
       expect(verifyResetPasswordToken(token).id).toBe('user_001');
 
-      // Act & Assert: Đủ 10 phút -> hết hạn
+      // Act & Assert
       jest.advanceTimersByTime(1000);
       expect(() => verifyResetPasswordToken(token)).toThrow(jwt.TokenExpiredError);
     });
@@ -93,18 +89,18 @@ describe('jwt.js - Ký và xác thực các loại JWT Token', () => {
       const token = signRefreshToken({ id: 'user_001' });
       const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
 
-      // Act: Trước 7 ngày 1 giây -> vẫn hợp lệ
+      // Act
       jest.advanceTimersByTime(sevenDaysMs - 1000);
       expect(verifyRefreshToken(token).id).toBe('user_001');
 
-      // Act & Assert: Đủ 7 ngày -> hết hạn
+      // Act & Assert
       jest.advanceTimersByTime(1000);
       expect(() => verifyRefreshToken(token)).toThrow(jwt.TokenExpiredError);
     });
   });
 
   test('TC-JWT-007 [Biên] - khi không đặt JWT_RESET_SECRET và JWT_*_EXPIRES sẽ dùng giá trị mặc định an toàn', () => {
-    // Arrange: Lưu lại env hiện tại và xóa các biến tùy chọn để kiểm tra nhánh fallback ||
+    // Arrange
     const originalEnv = { ...process.env };
     delete process.env.JWT_RESET_SECRET;
     delete process.env.JWT_ACCESS_EXPIRES;
@@ -122,7 +118,7 @@ describe('jwt.js - Ký và xác thực các loại JWT Token', () => {
         const decodedByReset = isolatedJwt.verifyResetPasswordToken(resetToken);
         const decodedByAccess = isolatedJwt.verifyAccessToken(resetToken);
 
-        // Assert: Vì RESET_SECRET fallback về ACCESS_SECRET nên cả hai đều verify được
+        // Assert
         expect(decodedByReset.id).toBe('user_fallback');
         expect(decodedByAccess.id).toBe('user_fallback');
       });
@@ -157,9 +153,7 @@ describe('jwt.js - Ký và xác thực các loại JWT Token', () => {
     }
   });
 
-  // =========================================================================
-  // 3. Các ca Âm: Sai secret, token giả mạo, token rỗng
-  // =========================================================================
+
   test('TC-JWT-009 [Âm] - không cho phép dùng Refresh Token để xác thực qua verifyAccessToken (và ngược lại)', () => {
     // Arrange
     const accessToken = signAccessToken({ id: 'user_001', role: 'user' });

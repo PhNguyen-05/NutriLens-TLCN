@@ -1,8 +1,5 @@
 const Notification = require('../models/Notification');
 
-/**
- * Service quản lý thông báo theo chuẩn nghiệp vụ thương mại
- */
 
 /**
  * Tạo một thông báo mới cho người dùng
@@ -19,7 +16,7 @@ async function createNotification({ userId, title, message, type = 'system', dat
       return null;
     }
 
-    // Nghiệp vụ chống spam: nếu cùng người dùng nhận thông báo like cho cùng 1 bài viết trong 5 phút
+    // Kiểm tra trùng lặp thông báo trong 5 phút gần nhất (để tránh spam)
     if (type === 'community_like' && data.postId) {
       const recentLike = await Notification.findOne({
         userId,
@@ -49,8 +46,6 @@ async function createNotification({ userId, title, message, type = 'system', dat
 }
 
 /**
- * Khởi tạo gói thông báo chào mừng & hướng dẫn trải nghiệm cho tài khoản mới
- * Đảm bảo chỉ gửi 1 lần duy nhất trong vòng đời tài khoản
  * @param {string|ObjectId} userId
  */
 async function createWelcomeNotifications(userId) {

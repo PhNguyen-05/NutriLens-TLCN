@@ -129,10 +129,7 @@ function generateSlug(name) {
   );
 }
 
-/**
- * GET /api/admin/food-requests
- * Danh sách yêu cầu bổ sung món kèm bộ lọc, thống kê và phân trang
- */
+
 async function listFoodRequests(req, res) {
   try {
     const { search = '', status = 'all', sort = 'newest', page, limit } = req.query;
@@ -218,10 +215,7 @@ async function listFoodRequests(req, res) {
   }
 }
 
-/**
- * GET /api/admin/food-requests/:id
- * Lấy chi tiết yêu cầu bổ sung món và kiểm tra trùng tên món trong danh mục chính thức
- */
+
 async function getFoodRequestDetail(req, res) {
   try {
     const { id } = req.params;
@@ -245,7 +239,7 @@ async function getFoodRequestDetail(req, res) {
       });
     }
 
-    // Kiểm tra trùng tên món trong danh mục FoodItem chính thức (Luồng chính 5, Ngoại lệ 5b, 6b)
+    
     const GENERIC_PREFIXES = new Set([
       'bánh', 'cơm', 'bún', 'phở', 'mì', 'cháo', 'canh', 'thịt', 'cá', 'gà', 'bò', 'heo',
       'nước', 'trà', 'chè', 'gỏi', 'lẩu', 'xôi', 'súp', 'chả', 'nem', 'lòng', 'kho', 'xào', 'nướng'
@@ -262,16 +256,16 @@ async function getFoodRequestDetail(req, res) {
     const matchedFoods = request.requestType === 'reopen' ? [] : allActiveFoods.filter((f) => {
       const fNameLower = (f.name || '').toLowerCase().trim();
       if (!fNameLower) return false;
-      // 1. Trùng khớp hoàn toàn
+      
       if (fNameLower === cleanLower) return true;
-      // 2. Tên món trong DB chứa toàn bộ tên đề xuất (vd: "Bánh đúc nóng" chứa "Bánh đúc")
+      
       if (fNameLower.includes(cleanLower)) return true;
-      // 3. Tên đề xuất chứa tên món trong DB (vd: "Phở bò nạm" chứa "Phở bò")
+
       const fWords = fNameLower.split(/\s+/).filter(Boolean);
       const isSingleGeneric = fWords.length === 1 && GENERIC_PREFIXES.has(fWords[0]);
       if (!isSingleGeneric && cleanLower.includes(fNameLower)) return true;
 
-      // 4. Có chung từ định danh đặc thù (không phải từ chung chung như "bánh", "cơm")
+     
       const specificReqWords = cleanLower.split(/\s+/).filter((w) => w.length >= 2 && !GENERIC_PREFIXES.has(w));
       const specificFoodWords = fWords.filter((w) => w.length >= 2 && !GENERIC_PREFIXES.has(w));
       if (specificReqWords.length > 0 && specificFoodWords.length > 0) {
@@ -300,10 +294,7 @@ async function getFoodRequestDetail(req, res) {
   }
 }
 
-/**
- * POST /api/admin/food-requests/:id/approve
- * Phê duyệt yêu cầu, tạo món ăn mới trong FoodItem chính thức và gửi thông báo
- */
+
 async function approveFoodRequest(req, res) {
   try {
     const { id } = req.params;
@@ -383,7 +374,7 @@ async function approveFoodRequest(req, res) {
       return res.status(400).json({ message: 'Tên món ăn không được để trống' });
     }
 
-    // Ràng buộc Ngoại lệ 7c: Thiếu Calo/100g khi Admin nhấn Duyệt
+   
     if (
       calories === undefined ||
       calories === null ||
@@ -394,7 +385,7 @@ async function approveFoodRequest(req, res) {
       return res.status(400).json({ message: 'Vui lòng nhập đầy đủ Calo/100g trước khi duyệt' });
     }
 
-    // Kiểm tra các chỉ số đa lượng khác
+    
     const numProtein = protein !== undefined && protein !== '' ? Number(protein) : (request.protein ?? request.proteinPer100g ?? 0);
     const numFat = fat !== undefined && fat !== '' ? Number(fat) : (request.fat ?? request.fatPer100g ?? 0);
     const numCarbs = carbs !== undefined && carbs !== '' ? Number(carbs) : (request.carbs ?? request.carbPer100g ?? 0);
@@ -439,7 +430,6 @@ async function approveFoodRequest(req, res) {
       });
     }
 
-    // 1. Chuẩn bị ảnh & dữ liệu món mới
     const foodCode = await generateFoodCode();
     const slug = generateSlug(finalFoodName);
     const sourceImageUrl = String(imageUrl || request.imageUrl || '').trim() || null;
@@ -448,7 +438,7 @@ async function approveFoodRequest(req, res) {
       embeddedImage = await downloadCloudinaryFoodImage(sourceImageUrl);
     }
 
-    // Bọc quy trình phê duyệt trong Transaction / Session để đảm bảo Atomicity (Tránh nhân bản món)
+    
     let session = null;
     let useTransaction = false;
     try {
@@ -483,7 +473,7 @@ async function approveFoodRequest(req, res) {
       if (embeddedImage) newFood.imageUrl = getFoodImageUrl(newFood._id);
       await newFood.save(saveOptions);
 
-      // 2. Cập nhật trạng thái yêu cầu thành "Đã duyệt"
+      
       request.status = 'approved';
       request.approvedFoodId = newFood._id;
       request.reviewedBy = req.user.id || req.user._id;
@@ -499,7 +489,7 @@ async function approveFoodRequest(req, res) {
       if (imageUrl && !String(imageUrl).startsWith('data:')) request.imageUrl = imageUrl;
       await request.save(saveOptions);
 
-      // 3. Gửi thông báo cho người dùng đã gửi yêu cầu (Luồng chính 8)
+      
       const notificationData = {
         userId: request.userId || request.requestedBy,
         title: 'Yêu cầu thêm món ăn đã được duyệt',
@@ -515,7 +505,7 @@ async function approveFoodRequest(req, res) {
         },
       };
 
-      // 4. Ghi nhật ký thao tác Admin
+     
       const actionLogData = {
         adminId: req.user.id || req.user._id,
         actionType: 'approve_request',
@@ -545,7 +535,7 @@ async function approveFoodRequest(req, res) {
       if (useTransaction && session) {
         await session.abortTransaction().catch(() => {});
       } else if (newFood?._id) {
-        // Compensating rollback: Xóa newFood vừa tạo để tránh rác DB và duplicate khi thử lại
+        
         await Food.findByIdAndDelete(newFood._id).catch(() => {});
       }
       throw innerErr;
@@ -556,15 +546,12 @@ async function approveFoodRequest(req, res) {
     }
   } catch (err) {
     console.error('[approveFoodRequest] Lỗi:', err);
-    // Luồng ngoại lệ 7d, 8d
+  
     return res.status(500).json({ message: 'Thao tác thất bại, vui lòng thử lại' });
   }
 }
 
-/**
- * POST /api/admin/food-requests/:id/reject
- * Từ chối yêu cầu, bắt buộc có lý do và gửi thông báo tới người dùng
- */
+
 async function rejectFoodRequest(req, res) {
   try {
     const { id } = req.params;
@@ -586,7 +573,7 @@ async function rejectFoodRequest(req, res) {
       });
     }
 
-    // Luồng thay thế 7a, 8a: Bắt buộc nhập lý do từ chối
+    
     const reason = String(req.body.reason || '').trim();
     if (!reason) {
       return res.status(400).json({ message: 'Vui lòng nhập lý do từ chối' });
@@ -594,7 +581,7 @@ async function rejectFoodRequest(req, res) {
 
     const adminNote = String(req.body.adminNote || '').trim() || null;
 
-    // 1. Cập nhật trạng thái yêu cầu thành "Từ chối" kèm lý do (Luồng thay thế 9a)
+    
     request.status = 'rejected';
     request.rejectionReason = reason;
     request.reviewedBy = req.user.id || req.user._id;
@@ -602,7 +589,7 @@ async function rejectFoodRequest(req, res) {
     request.adminNote = adminNote;
     await request.save();
 
-    // 2. Gửi thông báo kết quả cho người dùng (Luồng thay thế 9a)
+    
     await Notification.create({
       userId: request.userId || request.requestedBy,
       title: request.requestType === 'reopen' ? 'Đề nghị mở lại món ăn đã bị từ chối' : 'Yêu cầu thêm món ăn đã bị từ chối',
@@ -617,7 +604,7 @@ async function rejectFoodRequest(req, res) {
       },
     });
 
-    // 3. Ghi nhật ký thao tác Admin
+    
     await AdminActionLog.create({
       adminId: req.user.id || req.user._id,
       actionType: 'reject_request',
@@ -633,7 +620,7 @@ async function rejectFoodRequest(req, res) {
     });
   } catch (err) {
     console.error('[rejectFoodRequest] Lỗi:', err);
-    // Luồng ngoại lệ 7d, 8d
+    
     return res.status(500).json({ message: 'Thao tác thất bại, vui lòng thử lại' });
   }
 }

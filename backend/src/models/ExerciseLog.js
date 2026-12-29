@@ -1,11 +1,6 @@
 const mongoose = require('mongoose');
 
-/**
- * ExerciseLog - Nhật ký bài tập của người dùng.
- * Phục vụ UC21 (Lưu lịch sử bài tập) và UC22 (Xem/Sửa/Xóa lịch sử).
- * Công thức tính:
- *   Calories = (MET * 3.5 * Cân nặng (kg) * Thời gian (phút)) / 200
- */
+
 const exerciseLogSchema = new mongoose.Schema(
   {
     userId: {

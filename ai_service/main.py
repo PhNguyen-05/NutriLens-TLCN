@@ -1,19 +1,3 @@
-"""
-AI Service nhận diện món ăn (FastAPI + ONNX Runtime) - dùng cho UC13.
-
-Cần 2 file đặt cùng thư mục với main.py:
-  best_model.onnx (xuất từ best_model.pt bằng export_onnx.py)
-  classes.json    (tạo bởi merge_datasets.py)
-
-Chạy:
-  pip install -r requirements.txt
-  uvicorn main:app --host 127.0.0.1 --port 8000
-
-Kiểm thử nhanh: mở http://127.0.0.1:8000/docs -> POST /predict -> Try it out.
-
-Biến môi trường (không bắt buộc):
-  MODEL_PATH, CLASSES_PATH, CONF_THRESHOLD (mặc định 0.30), MAX_IMAGE_MB (mặc định 5)
-"""
 import io
 import json
 import os
@@ -27,12 +11,12 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 BASE = Path(__file__).resolve().parent
 MODEL_PATH = Path(os.getenv("MODEL_PATH", BASE / "best_model.onnx"))
 CLASSES_PATH = Path(os.getenv("CLASSES_PATH", BASE / "classes.json"))
-CONF_THRESHOLD = float(os.getenv("CONF_THRESHOLD", "0.30"))  # UC13: dưới 30% = không nhận diện được
-MAX_BYTES = int(os.getenv("MAX_IMAGE_MB", "5")) * 1024 * 1024  # UC13: tối đa 5MB
-ALLOWED_TYPES = {"image/jpeg", "image/png"}                    # UC13: JPG/PNG
+CONF_THRESHOLD = float(os.getenv("CONF_THRESHOLD", "0.30"))  
+MAX_BYTES = int(os.getenv("MAX_IMAGE_MB", "5")) * 1024 * 1024  
+ALLOWED_TYPES = {"image/jpeg", "image/png"}                    
 TOP_K = 3
 
-# Giới hạn số luồng để tiết kiệm RAM trên server miễn phí (Render 512MB)
+
 sess_options = ort.SessionOptions()
 sess_options.intra_op_num_threads = 1
 sess_options.inter_op_num_threads = 1

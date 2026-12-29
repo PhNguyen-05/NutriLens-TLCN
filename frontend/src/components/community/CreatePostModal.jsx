@@ -49,7 +49,7 @@ export default function CreatePostModal({
     ? user.fullName.trim().split(/\s+/).slice(-1)[0]
     : 'bạn'
 
-  // Reset tag when initialTag changes
+  
   useEffect(() => {
     if (isOpen) {
       setPostTag(initialTag)
@@ -57,7 +57,7 @@ export default function CreatePostModal({
     }
   }, [isOpen, initialTag])
 
-  // Load mention suggestions
+  
   useEffect(() => {
     if (!isOpen) return
     let isActive = true
@@ -82,7 +82,7 @@ export default function CreatePostModal({
     }
   }, [isOpen])
 
-  // Click outside to close mention dropdown
+  
   useEffect(() => {
     function handleClickOutside(e) {
       if (
@@ -101,7 +101,7 @@ export default function CreatePostModal({
     }
   }, [showMentionMenu])
 
-  // Filter mentions
+  
   const filteredMentions = useMemo(() => {
     if (!showMentionMenu) return []
     const normQuery = normalizeVietnamese(mentionQuery)

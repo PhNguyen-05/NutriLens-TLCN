@@ -1,16 +1,10 @@
 /**
- * Nút submit có trạng thái loading tích hợp.
- * Hiển thị spinner + text "Đang xử lý..." khi loading=true.
- *
- * @param {boolean}  loading   - Trạng thái đang gửi request
- * @param {string}   className - Bootstrap classes cho button
- * @param {string}   loadingText - Text hiển thị khi loading (mặc định "Đang xử lý...")
- * @param {ReactNode} children - Nội dung button khi không loading
+ * @param {boolean}  loading   
+ * @param {string}   className 
+ * @param {string}   loadingText 
+ * @param {ReactNode} children 
  *
  * @example
- * <LoadingButton loading={isSubmitting} className="btn btn-brand w-100 py-2">
- *   Đăng nhập
- * </LoadingButton>
  */
 export default function LoadingButton({
   loading = false,

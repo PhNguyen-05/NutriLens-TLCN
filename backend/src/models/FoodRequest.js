@@ -11,9 +11,7 @@ const foodRequestSchema = new Schema(
       trim: true,
       index: true,
     },
-    // requestedBy/name and the *Per100g fields keep compatibility with the
-    // user submission API; the admin dashboard uses userId/foodName and
-    // serving-based nutrition fields.
+   
     requestedBy: { type: Schema.Types.ObjectId, ref: 'User', index: true },
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     requestType: { type: String, enum: ['addition', 'reopen'], default: 'addition', index: true },

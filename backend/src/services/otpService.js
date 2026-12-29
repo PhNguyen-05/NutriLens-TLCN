@@ -8,13 +8,10 @@ const MAX_RESEND_COUNT = 3;
 const MAX_ATTEMPTS = 5;
 
 /**
- * Cấp phát hoặc làm mới mã OTP với cơ chế chống Race Condition
- * và bảo toàn biến đếm resendCount trong cửa sổ 15 phút.
- *
  * @param {Object} params
- * @param {string} params.email - Địa chỉ email nhận OTP
- * @param {'register'|'reset'} params.purpose - Mục đích OTP
- * @param {boolean} [params.isResend=false] - Cờ gửi lại mã
+ * @param {string} params.email 
+ * @param {'register'|'reset'} params.purpose 
+ * @param {boolean} [params.isResend=false] 
  */
 async function issueOrUpdateOtp({ email, purpose, isResend = false }) {
   const normalizedEmail = email.toLowerCase().trim();
@@ -40,7 +37,7 @@ async function issueOrUpdateOtp({ email, purpose, isResend = false }) {
       nextResendCount = 1;
     }
   } else {
-    // Trường hợp tạo mã ban đầu (register hoặc forgot-password)
+  
     if (existing && existing.windowExpiresAt && existing.windowExpiresAt > now) {
       if (existing.resendCount >= MAX_RESEND_COUNT) {
         return {
@@ -58,7 +55,6 @@ async function issueOrUpdateOtp({ email, purpose, isResend = false }) {
   const otpHash = await hashValue(otp);
   const cleanUpAt = new Date(now.getTime() + RATE_LIMIT_WINDOW_MINUTES * 60 * 1000);
 
-  // Cập nhật nguyên tử (Atomic upsert) loại bỏ hoàn toàn race condition và không bị xóa sạch đếm
   await OtpToken.findOneAndUpdate(
     { email: normalizedEmail, purpose },
     {
@@ -83,7 +79,6 @@ async function issueOrUpdateOtp({ email, purpose, isResend = false }) {
 }
 
 /**
- * Xác thực mã OTP nhập vào từ người dùng.
  *
  * @param {Object} params
  * @param {string} params.email
@@ -123,7 +118,7 @@ async function verifyOtpCode({ email, purpose, otp }) {
     };
   }
 
-  // Khớp OTP thành công -> xóa mã
+ 
   await OtpToken.deleteOne({ _id: record._id });
 
   return {
@@ -132,9 +127,7 @@ async function verifyOtpCode({ email, purpose, otp }) {
   };
 }
 
-/**
- * Hàm backward compatibility cho issueOtp
- */
+
 async function issueOtp(email, purpose) {
   const result = await issueOrUpdateOtp({ email, purpose, isResend: false });
   if (!result.success) {

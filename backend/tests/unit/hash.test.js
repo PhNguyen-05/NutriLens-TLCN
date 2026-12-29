@@ -2,9 +2,6 @@ const bcrypt = require('bcrypt');
 const { hashValue, compareValue } = require('../../src/utils/hash');
 
 describe('hash.js - Mã hóa và đối chiếu mật khẩu/OTP bằng bcrypt', () => {
-  // =========================================================================
-  // 1. Hàm hashValue(plainText)
-  // =========================================================================
   describe('hashValue', () => {
     test('TC-HA-001 [Dương] - tạo chuỗi hash bcrypt hợp lệ với SALT_ROUNDS = 10', async () => {
       // Arrange
@@ -42,9 +39,7 @@ describe('hash.js - Mã hóa và đối chiếu mật khẩu/OTP bằng bcrypt',
     });
   });
 
-  // =========================================================================
-  // 2. Hàm compareValue(plainText, hashedValue)
-  // =========================================================================
+  
   describe('compareValue', () => {
     test('TC-HA-004 [Dương] - trả về true khi chuỗi gốc khớp với chuỗi đã hash', async () => {
       // Arrange

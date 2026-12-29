@@ -1,9 +1,6 @@
 import OtpInput from './OtpInput'
 import LoadingButton from '../common/LoadingButton'
 
-/**
- * Bước 1 của trang Đăng ký: Nhập mã OTP xác thực email.
- */
 export default function RegisterOtpStep({
   registeredEmail,
   otp,

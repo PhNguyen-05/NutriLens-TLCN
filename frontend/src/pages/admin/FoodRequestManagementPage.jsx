@@ -25,25 +25,24 @@ export default function FoodRequestManagementPage({ onSummaryChange }) {
     onSummaryChangeRef.current = onSummaryChange
   }, [onSummaryChange])
 
-  // Filters
+  
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [sortBy, setSortBy] = useState('newest')
   const [page, setPage] = useState(1)
 
-  // Modals state
+ 
   const [reviewRequestId, setReviewRequestId] = useState(null)
   const [rejectTarget, setRejectTarget] = useState(null)
   const [detailTarget, setDetailTarget] = useState(null)
 
-  // Toast
+  
   const [toast, setToast] = useState(null)
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type })
   }
 
-  // Load food requests (hỗ trợ silent polling để đồng bộ khi user xóa yêu cầu)
   const loadRequests = useCallback(async ({ silent = false } = {}) => {
     const seq = ++requestSeqRef.current
     if (!silent) {
@@ -89,7 +88,7 @@ export default function FoodRequestManagementPage({ onSummaryChange }) {
     return () => clearTimeout(timer)
   }, [loadRequests, search])
 
-  // Tự động đồng bộ danh sách khi quay lại tab hoặc định kỳ mỗi 10s
+  
   useEffect(() => {
     const syncSilently = () => {
       if (document.visibilityState === 'visible') {
@@ -106,7 +105,7 @@ export default function FoodRequestManagementPage({ onSummaryChange }) {
     }
   }, [loadRequests])
 
-  // Handlers for modal callbacks
+
   const handleApprovedSuccess = (msg) => {
     setReviewRequestId(null)
     showToast(msg, 'success')
@@ -127,7 +126,7 @@ export default function FoodRequestManagementPage({ onSummaryChange }) {
     loadRequests({ silent: true })
   }, [loadRequests])
 
-  // Range info for pagination
+ 
   const startIdx = (pagination.page - 1) * pagination.limit + 1
   const endIdx = Math.min(pagination.page * pagination.limit, pagination.total)
 

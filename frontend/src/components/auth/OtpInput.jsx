@@ -2,14 +2,9 @@ import { useRef } from 'react'
 import { OTP_LENGTH } from '../../constants/authConstants'
 
 /**
- * 6 ô nhập OTP riêng biệt với:
- *   - Auto-focus sang ô tiếp theo khi nhập ký tự
- *   - Backspace xoá và focus về ô trước
- *   - Paste thông minh: dán chuỗi số vào tất cả ô cùng lúc
- *
- * @param {string}   value    - Chuỗi OTP hiện tại (controlled, ví dụ "123456")
- * @param {Function} onChange - Callback nhận chuỗi OTP mới
- * @param {number}   length   - Số ô (mặc định OTP_LENGTH = 6)
+ * @param {string}   value   
+ * @param {Function} onChange 
+ * @param {number}   length   
  *
  * @example
  * <OtpInput value={otp} onChange={setOtp} />
@@ -30,11 +25,11 @@ export default function OtpInput({ value = '', onChange, length = OTP_LENGTH }) 
     const val = e.target.value.replace(/\D/g, '')
     if (!val) return
 
-    // Lấy ký tự cuối cùng được nhập (tránh trường hợp input type=text giữ cả chuỗi)
+    
     const char = val.slice(-1)
     updateValue(index, char)
 
-    // Focus ô kế tiếp
+   
     if (index < length - 1) {
       inputRefs.current[index + 1]?.focus()
     }
@@ -64,7 +59,7 @@ export default function OtpInput({ value = '', onChange, length = OTP_LENGTH }) 
     const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, length)
     const arr = Array.from({ length }, (_, i) => pasted[i] || '')
     onChange(arr.join(''))
-    // Focus ô sau ký tự cuối paste
+   
     const nextIndex = Math.min(pasted.length, length - 1)
     inputRefs.current[nextIndex]?.focus()
   }

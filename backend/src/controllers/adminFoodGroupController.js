@@ -1,8 +1,3 @@
-/**
- * adminFoodGroupController.js
- * Quản lý nhóm món ăn (Food Groups): danh sách, tạo mới, đổi tên (cascade) và xóa/gộp nhóm.
- */
-
 const Food = require('../models/Food');
 const FoodGroup = require('../models/FoodGroup');
 const FoodRequest = require('../models/FoodRequest');
@@ -12,16 +7,11 @@ function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/**
- * GET /api/admin/foods/groups
- * Danh sách nhóm món ăn kèm thống kê số lượng món thuộc mỗi nhóm.
- * Tối ưu hóa: Dùng $slice trực tiếp trong pipeline MongoDB để lấy mẫu tên món ăn.
- */
+
 async function listFoodGroups(_req, res) {
   try {
     const groups = await FoodGroup.find({}).sort({ displayOrder: 1, name: 1 }).lean();
 
-    // Tối ưu hóa Aggregation: gom nhóm và $slice tối đa 5 món ngay trong DB pipeline
     const counts = await Food.aggregate([
       {
         $group: {
@@ -66,10 +56,7 @@ async function listFoodGroups(_req, res) {
   }
 }
 
-/**
- * POST /api/admin/foods/groups
- * Tạo mới nhóm món ăn
- */
+
 async function createFoodGroup(req, res) {
   try {
     const adminId = req.user.id;
@@ -113,10 +100,6 @@ async function createFoodGroup(req, res) {
   }
 }
 
-/**
- * PUT /api/admin/foods/groups/:id
- * Đổi tên nhóm và đồng bộ hàng loạt (cascade update) sang Food & FoodRequest
- */
 async function renameFoodGroup(req, res) {
   try {
     const adminId = req.user.id;
@@ -132,7 +115,7 @@ async function renameFoodGroup(req, res) {
 
     const oldName = group.name;
 
-    // Kiểm tra tên trùng lặp
+    
     if (cleanNew.toLowerCase() !== oldName.toLowerCase()) {
       const dup = await FoodGroup.findOne({ name: { $regex: new RegExp(`^${escapeRegex(cleanNew)}$`, 'i') } });
       if (dup) return res.status(409).json({ message: `Tên nhóm "${cleanNew}" đã tồn tại` });
@@ -142,7 +125,7 @@ async function renameFoodGroup(req, res) {
     if (description !== undefined) group.description = description?.trim() || null;
     await group.save();
 
-    // Cascade update to Food and FoodRequest collections
+    
     const foodRes = await Food.updateMany({ foodGroup: oldName }, { $set: { foodGroup: cleanNew } });
     const reqRes = await FoodRequest.updateMany({ foodGroup: oldName }, { $set: { foodGroup: cleanNew } });
 
@@ -167,10 +150,7 @@ async function renameFoodGroup(req, res) {
   }
 }
 
-/**
- * DELETE /api/admin/foods/groups/:id
- * Xóa nhóm món ăn và gộp/chuyển món ăn sang nhóm đích
- */
+
 async function deleteFoodGroup(req, res) {
   try {
     const adminId = req.user.id;
@@ -187,7 +167,7 @@ async function deleteFoodGroup(req, res) {
       return res.status(400).json({ message: 'Nhóm chuyển đổi phải khác nhóm cần xóa' });
     }
 
-    // Chuyển toàn bộ món thuộc nhóm cũ sang targetGroup
+    
     const foodRes = await Food.updateMany({ foodGroup: groupName }, { $set: { foodGroup: cleanTarget } });
     const reqRes = await FoodRequest.updateMany({ foodGroup: groupName }, { $set: { foodGroup: cleanTarget } });
 

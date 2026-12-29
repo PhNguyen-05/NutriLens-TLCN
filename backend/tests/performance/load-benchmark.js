@@ -1,12 +1,3 @@
-/**
- * Script kiểm thử hiệu năng / tải (Non-functional Performance & Load Benchmark)
- * Đo latency (p50, p95, p99) và throughput (req/s) cho 3 API chính:
- *   1. POST /api/auth/login
- *   2. POST /api/food/scan
- *   3. GET  /api/food/meal-logs
- *
- * Chạy: npm run test:perf (trong thư mục backend/)
- */
 process.env.NODE_ENV = 'test';
 process.env.JWT_ACCESS_SECRET = process.env.JWT_ACCESS_SECRET || 'perf-test-access-secret-key';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'perf-test-jwt-secret-key';

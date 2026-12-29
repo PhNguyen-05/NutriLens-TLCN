@@ -1,7 +1,3 @@
-/**
- * Các hàm tiện ích dùng chung cho tính toán mốc cân nặng, múi giờ và giới hạn biến động cân nặng.
- */
-
 const APP_TIMEZONE = 'Asia/Ho_Chi_Minh';
 const MAX_DAILY_UPDATES = 5;
 const BASELINE_LOCK_DAYS = 14;

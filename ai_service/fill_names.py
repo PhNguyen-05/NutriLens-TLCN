@@ -1,10 +1,3 @@
-"""
-Tự điền cột 'ten_hien_thi (co dau)' trong class_mapping.csv.
-Chỉ điền ô đang trống, không ghi đè tên bạn đã sửa tay.
-
-Chạy (trong thư mục chứa class_mapping.csv):
-  python fill_names.py
-"""
 import csv
 import sys
 

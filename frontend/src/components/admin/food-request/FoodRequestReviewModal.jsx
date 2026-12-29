@@ -26,7 +26,7 @@ export default function FoodRequestReviewModal({
     onNotFoundRef.current = onNotFound
   }, [onNotFound])
 
-  // Form states (Admin can edit/supplement missing fields)
+  
   const [form, setForm] = useState({
     foodName: '',
     foodGroup: '',
@@ -41,7 +41,6 @@ export default function FoodRequestReviewModal({
     adminNote: '',
   })
 
-  // Fetch full details and duplicate check
   useEffect(() => {
     let isMounted = true
     async function fetchDetail() {
@@ -85,7 +84,7 @@ export default function FoodRequestReviewModal({
     }
   }, [requestId])
 
-  // Macro calculation helper
+  
   const handleAutoCalcCalories = () => {
     const p = parseFloat(form.protein) || 0
     const f = parseFloat(form.fat) || 0
@@ -98,7 +97,7 @@ export default function FoodRequestReviewModal({
     }
   }
 
-  // Macro percentage calculation & discrepancy checking (đồng nhất ngưỡng chuẩn với BE: > 30% và > 30 kcal)
+  
   const macroStats = useMemo(() => {
     const {
       theoKcal,
@@ -146,7 +145,7 @@ export default function FoodRequestReviewModal({
       return
     }
 
-    // Ràng buộc Luồng ngoại lệ 7c: Thiếu Calo/100g khi Admin nhấn Duyệt
+    
     if (
       form.calories === '' ||
       form.calories === null ||
@@ -163,7 +162,7 @@ export default function FoodRequestReviewModal({
       return
     }
 
-    // Kiểm tra tính hợp lý Calo vs Macro trước khi gửi
+  
     if (macroStats.isDiscrepancySignificant && !confirmCalorieDiscrepancy) {
       setErrorMsg(
         `Lượng Calo khai báo (${form.calories} kcal) lệch ${macroStats.discrepancyPercent}% so với nhiệt lượng tính từ Macro (~${macroStats.totalEnergy} kcal = 4×P + 4×C + 9×F). Vui lòng bấm "Tính Calo tự động" hoặc tích xác nhận số liệu này trước khi duyệt.`

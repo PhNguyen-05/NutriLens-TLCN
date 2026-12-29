@@ -1,17 +1,11 @@
-/**
- * aiService.js
- * Gọi AI Service (FastAPI cục bộ hoặc qua HTTPS như Hugging Face Spaces) để nhận diện món ăn từ ảnh.
- * Backend Node đóng vai trò proxy: nhận file từ frontend, forward sang AI service.
- */
-
 const http = require('http');
 const https = require('https');
 
 /**
- * Gửi buffer ảnh tới AI service và trả về kết quả nhận diện.
- * @param {Buffer} imageBuffer - Dữ liệu ảnh dạng Buffer
+ * 
+ * @param {Buffer} imageBuffer 
  * @param {string} mimetype    - MIME type ('image/jpeg' hoặc 'image/png')
- * @param {string} originalname - Tên file gốc (dùng cho Content-Disposition)
+ * @param {string} originalname 
  * @returns {Promise<{recognized: boolean, predictions: Array, message: string|null}>}
  */
 async function predictFood(imageBuffer, mimetype, originalname) {
@@ -21,7 +15,7 @@ async function predictFood(imageBuffer, mimetype, originalname) {
   const boundary = `----NutriLensBoundary${Date.now()}`;
   const filename = originalname || 'image.jpg';
 
-  // Xây dựng multipart/form-data body thủ công (không cần thư viện nặng)
+  
   const header = Buffer.from(
     `--${boundary}\r\n` +
     `Content-Disposition: form-data; name="file"; filename="${filename}"\r\n` +

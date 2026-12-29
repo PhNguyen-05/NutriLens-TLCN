@@ -1,7 +1,3 @@
-/**
- * Dùng sau middleware requireAuth (cần req.user đã được gắn sẵn).
- * Cách dùng: router.get('/admin/users', requireAuth, authorize('admin'), handler)
- */
 function authorize(...allowedRoles) {
   return (req, res, next) => {
     if (!req.user) {

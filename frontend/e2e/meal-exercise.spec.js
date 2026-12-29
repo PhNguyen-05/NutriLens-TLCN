@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 async function taoPhien(page) {
-  // Tránh request nền không liên quan gọi backend local và làm mất phiên test.
+  
   await page.route('**/api/**', (route) => {
     if (new URL(route.request().url()).pathname.startsWith('/src/api/')) return route.continue()
     return route.fulfill({

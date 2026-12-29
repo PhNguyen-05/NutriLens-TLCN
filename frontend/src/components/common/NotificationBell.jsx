@@ -122,7 +122,7 @@ export default function NotificationBell() {
   const [selectedNotification, setSelectedNotification] = useState(null)
   const bellRef = useRef(null)
 
-  // 1. Tải số lượng chưa đọc (endpoint nhẹ cho polling)
+  
   const fetchUnreadCount = useCallback(async () => {
     if (!user) return
     if (typeof document !== 'undefined' && document.hidden) return
@@ -133,11 +133,11 @@ export default function NotificationBell() {
         setUnreadCount(Number(res.data.unreadCount) || 0)
       }
     } catch {
-      // Bỏ qua lỗi ngầm
+      
     }
   }, [user])
 
-  // 2. Tải danh sách thông báo (trang 1)
+  
   const fetchNotifications = useCallback(async () => {
     if (!user) return
     try {
@@ -160,7 +160,7 @@ export default function NotificationBell() {
     }
   }, [user])
 
-  // 3. Tải thêm thông báo cũ hơn
+  
   const handleLoadMore = async () => {
     if (loadingMore || !hasMore || !user) return
     try {
@@ -182,7 +182,7 @@ export default function NotificationBell() {
     }
   }
 
-  // 4. Polling thông minh & đồng bộ khi quay lại tab
+
   useEffect(() => {
     let ignore = false
 
@@ -221,7 +221,7 @@ export default function NotificationBell() {
     }
   }, [user, fetchUnreadCount])
 
-  // 5. Đóng dropdown khi click ra ngoài hoặc bấm Escape
+  
   useEffect(() => {
     function handleClickOutside(event) {
       if (bellRef.current && !bellRef.current.contains(event.target)) {
@@ -248,7 +248,7 @@ export default function NotificationBell() {
     }
   }, [selectedNotification])
 
-  // 6. Mở dropdown và tải thông báo
+
   const handleToggleOpen = () => {
     setIsOpen((prev) => {
       const next = !prev
@@ -259,7 +259,7 @@ export default function NotificationBell() {
     })
   }
 
-  // 7. Đánh dấu 1 thông báo là đã đọc (Optimistic UI)
+
   const handleMarkAsRead = async (id, e) => {
     if (e) e.stopPropagation()
     setNotifications((prev) =>
@@ -277,7 +277,7 @@ export default function NotificationBell() {
     }
   }
 
-  // 8. Đánh dấu tất cả là đã đọc (Optimistic UI)
+  
   const handleMarkAllAsRead = async () => {
     setNotifications((prev) => prev.map((item) => ({ ...item, isRead: true })))
     setUnreadCount(0)
@@ -290,7 +290,6 @@ export default function NotificationBell() {
     }
   }
 
-  // 9. Click vào thông báo: Đánh dấu đã đọc + MỞ FORM CHI TIẾT (KHÔNG ĐIỀU HƯỚNG)
   const handleItemClick = (item) => {
     if (!item.isRead) {
       handleMarkAsRead(item._id)

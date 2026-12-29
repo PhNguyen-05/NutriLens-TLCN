@@ -20,7 +20,7 @@ export default function ExercisePage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const initialTab = searchParams.get('tab') === 'history' ? 'history' : 'catalog'
 
-  // Tab chính
+  
   const [activeTab, setActiveTab] = useState(initialTab) // 'catalog' | 'history'
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export default function ExercisePage() {
     setSearchParams({ tab }, { replace: true })
   }
 
-  // Dữ liệu
+  
   const [exercises, setExercises] = useState([])
   const [loadingEx, setLoadingEx] = useState(true)
   const [logs, setLogs] = useState([])
@@ -44,13 +44,13 @@ export default function ExercisePage() {
   const [todayStats, setTodayStats] = useState({ calories: 0, minutes: 0, count: 0 })
   const [toastMsg, setToastMsg] = useState(null)
 
-  // Bộ lọc Catalog
+  
   const [searchQ, setSearchQ] = useState('')
   const [catFilter, setCatFilter] = useState('all')
   const [intensityFilter, setIntensityFilter] = useState('all')
   const [sortBy, setSortBy] = useState('default')
 
-  // Bộ lọc History
+  
   const [period, setPeriod] = useState('7d')
   const [customStart, setCustomStart] = useState(() => {
     const d = new Date()
@@ -60,7 +60,7 @@ export default function ExercisePage() {
   const [customEnd, setCustomEnd] = useState(getTodayStr)
   const [histCat, setHistCat] = useState('all')
 
-  // Modals state
+
   const [logging, setLogging] = useState(null)
   const [detailLog, setDetailLog] = useState(null)
   const [editing, setEditing] = useState(null)
@@ -77,7 +77,7 @@ export default function ExercisePage() {
     setTimeout(() => setToastMsg((p) => (p?.text === text ? null : p)), 4000)
   }
 
-  // ─── Data Loaders ──────────────────────────────────────────────────────────
+ 
 
   const fetchExercises = useCallback(async () => {
     setLoadingEx(true)
@@ -185,7 +185,7 @@ export default function ExercisePage() {
     }
   }
 
-  // ─── Actions ───────────────────────────────────────────────────────────────
+  
 
   function openCreateModal(initialName = '') {
     setCustomInitialName(initialName)

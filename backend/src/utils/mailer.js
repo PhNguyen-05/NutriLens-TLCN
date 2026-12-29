@@ -18,10 +18,7 @@ function getTransporter() {
   return transporter;
 }
 
-/**
- * Gửi email qua Google Apps Script Webhook (HTTPS - dùng cho Render Free vì chặn cổng SMTP)
- * hoặc fallback sang Nodemailer SMTP khi chạy local.
- */
+
 async function sendMail({ to, subject, html }) {
   const webhookUrl = String(process.env.EMAIL_WEBHOOK_URL || '').trim();
   if (webhookUrl) {
@@ -90,9 +87,7 @@ async function sendOtpEmail(to, otp, purpose) {
   }
 }
 
-/**
- * Gửi email cảnh báo bảo mật (vd: đổi mật khẩu thành công - UC05).
- */
+
 async function sendSecurityAlertEmail(to, message) {
   try {
     await sendMail({

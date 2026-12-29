@@ -121,6 +121,7 @@ describe('Auth advanced HTTP routes', () => {
         email: 'pending-http@example.com',
         password: 'MatKhau@123',
         confirmPassword: 'MatKhau@123',
+        dateOfBirth: '2000-01-01',
         healthDisclaimerAccepted: true,
       })
       .expect(201);

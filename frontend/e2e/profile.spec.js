@@ -76,7 +76,7 @@ test('E2E-PROFILE-001 | Dương | lưu hồ sơ sức khỏe', async ({ page }) 
   await page.getByLabel(/Cân nặng mốc/).fill('66')
   await page.getByRole('button', { name: /lưu hồ sơ/i }).click()
 
-  // Thông báo thành công trong UI có thể thay đổi theo nội dung cụ thể.
+  
   await expect(page.getByText(/lưu hồ sơ và mục tiêu dinh dưỡng thành công/i)).toBeVisible()
 })
 

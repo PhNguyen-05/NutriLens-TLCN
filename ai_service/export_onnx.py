@@ -1,7 +1,3 @@
-"""
-Xuất mô hình PyTorch (best_model.pt) sang định dạng ONNX (best_model.onnx)
-để chạy nhẹ hơn bằng onnxruntime trên Render Free (giới hạn 512MB RAM).
-"""
 from pathlib import Path
 import numpy as np
 import onnxruntime as ort
@@ -42,7 +38,7 @@ def main():
 
     dummy = torch.randn(1, 3, size, size)
 
-    # dynamo=False để xuất ra 1 file .onnx duy nhất (không tách file .data)
+
     torch.onnx.export(
         model,
         dummy,

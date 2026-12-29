@@ -36,7 +36,7 @@ describe('Auth API', () => {
       .post('/api/auth/login')
       .send({ email: user.email, password: 'MatKhau@123' });
 
-    // Chỉnh status theo hợp đồng login thực tế.
+    
     expect(response.status).toBe(200);
     expect(response.body).toHaveProperty('accessToken');
   });
@@ -65,6 +65,8 @@ describe('Auth API', () => {
         email: 'trung@example.test',
         password: 'MatKhau@123',
         fullName: 'Người Test',
+        dateOfBirth: '2000-01-01',
+        healthDisclaimerAccepted: true,
       });
 
     expect(response.status).toBe(409);
@@ -79,7 +81,7 @@ describe('Auth API', () => {
 
   test('TC-AUTH-POS-002 [Dương] đăng ký hợp lệ tạo user pending và trả 201', async () => {
     const response = await request(app).post('/api/auth/register').send({
-      fullName: 'Người Đăng Ký', email: 'new@example.test', password: 'MatKhau@123', healthDisclaimerAccepted: true,
+      fullName: 'Người Đăng Ký', email: 'new@example.test', password: 'MatKhau@123', dateOfBirth: '2000-01-01', healthDisclaimerAccepted: true,
     });
     expect(response.status).toBe(201);
     expect(await User.findOne({ email: 'new@example.test' })).not.toBeNull();

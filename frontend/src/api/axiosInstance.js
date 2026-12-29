@@ -10,9 +10,7 @@ const axiosInstance = axios.create({
   timeout: 45_000,
 })
 
-// ---------------------------------------------------------------------------
-// Request Interceptor — tự động đính kèm access token
-// ---------------------------------------------------------------------------
+
 axiosInstance.interceptors.request.use(
   (config) => {
     const token = store.getState().auth.accessToken
@@ -24,11 +22,9 @@ axiosInstance.interceptors.request.use(
   (error) => Promise.reject(error)
 )
 
-// ---------------------------------------------------------------------------
-// Response Interceptor — tự động làm mới token khi nhận 401
-// ---------------------------------------------------------------------------
+
 let isRefreshing = false
-/** Hàng đợi các request bị chặn trong khi đang refresh */
+
 let waitingQueue = []
 
 function resolveQueue(newToken) {
@@ -46,12 +42,12 @@ axiosInstance.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config
 
-    // Chỉ xử lý 401 và chưa retry
+    
     if (error.response?.status !== 401 || originalRequest._retry) {
       return Promise.reject(error)
     }
 
-    // Nếu đang refresh, đưa request vào hàng đợi
+  
     if (isRefreshing) {
       return new Promise((resolve, reject) => {
         waitingQueue.push((token, err) => {
@@ -73,7 +69,7 @@ axiosInstance.interceptors.response.use(
     }
 
     try {
-      // Gọi thẳng axios để tránh vòng lặp interceptor
+      
       const { data } = await axios.post(`${BASE_URL}/auth/refresh-token`, { refreshToken })
       store.dispatch(
         tokenRefreshed({

@@ -22,7 +22,7 @@ describe('Integration: authController register/login + User + OtpToken', () => {
   };
 
   test('register [Dương] tạo user pending và OTP đã hash trong DB', async () => {
-    const res = await run(register, { fullName: 'Người Đăng Ký', email: '  NEW@EXAMPLE.COM ', password: 'MatKhau@123', confirmPassword: 'MatKhau@123', healthDisclaimerAccepted: true });
+    const res = await run(register, { fullName: 'Người Đăng Ký', email: '  NEW@EXAMPLE.COM ', password: 'MatKhau@123', confirmPassword: 'MatKhau@123', dateOfBirth: '2000-01-01', healthDisclaimerAccepted: true });
     expect(res.statusCode).toBe(201);
     const user = await User.findOne({ email: 'new@example.com' });
     expect(user.status).toBe('pending'); expect(await OtpToken.findOne({ email: user.email })).not.toBeNull();
@@ -37,7 +37,7 @@ describe('Integration: authController register/login + User + OtpToken', () => {
   });
   test('register [Âm] từ chối email đã tồn tại và không tạo OTP mới', async () => {
     await createTestUser({ email: 'duplicate@example.com' });
-    const res = await run(register, { fullName: 'Trùng', email: 'duplicate@example.com', password: 'MatKhau@123' });
+    const res = await run(register, { fullName: 'Trùng', email: 'duplicate@example.com', password: 'MatKhau@123', dateOfBirth: '2000-01-01', healthDisclaimerAccepted: true });
     expect(res.statusCode).toBe(409); expect(sendOtpEmail).not.toHaveBeenCalled();
   });
   test('register [Âm] từ chối mật khẩu không đạt chính sách', async () => {
@@ -48,7 +48,8 @@ describe('Integration: authController register/login + User + OtpToken', () => {
     expect((await run(register, {})).statusCode).toBe(400);
     expect((await run(register, { fullName: 'A', email: 'disclaimer@example.com', password: 'MatKhau@123', healthDisclaimerAccepted: false })).statusCode).toBe(400);
     expect((await run(register, { fullName: 'A'.repeat(71), email: 'long@example.com', password: 'MatKhau@123' })).statusCode).toBe(400);
-    expect((await run(register, { fullName: 'A', email: 'mismatch@example.com', password: 'MatKhau@123', confirmPassword: 'KhacMatKhau@123' })).statusCode).toBe(400);
+    expect((await run(register, { fullName: 'A', email: 'mismatch@example.com', password: 'MatKhau@123', confirmPassword: 'KhacMatKhau@123', dateOfBirth: '2000-01-01', healthDisclaimerAccepted: true })).statusCode).toBe(400);
+    expect((await run(register, { fullName: 'A', email: 'under18@example.com', password: 'MatKhau@123', confirmPassword: 'MatKhau@123', dateOfBirth: '2015-01-01', healthDisclaimerAccepted: true })).statusCode).toBe(400);
   });
   test('login [Âm] trả 401 khi mật khẩu sai và tăng loginAttempts trong DB', async () => {
     const user = await createTestUser({ status: 'active' });
@@ -61,7 +62,7 @@ describe('Integration: authController register/login + User + OtpToken', () => {
     expect(res.statusCode).toBe(403); expect((await User.findById(user.id)).refreshTokens).toHaveLength(0);
   });
   test('register [Biên] chấp nhận họ tên đúng 70 ký tự', async () => {
-    const res = await run(register, { fullName: 'A'.repeat(70), email: 'name-boundary@example.com', password: 'MatKhau@123' });
+    const res = await run(register, { fullName: 'A'.repeat(70), email: 'name-boundary@example.com', password: 'MatKhau@123', dateOfBirth: '2000-01-01', healthDisclaimerAccepted: true });
     expect(res.statusCode).toBe(201); expect((await User.findOne({ email: 'name-boundary@example.com' })).fullName).toHaveLength(70);
   });
   test('login [Biên] lần sai thứ năm khóa tài khoản 15 phút và reset bộ đếm', async () => {

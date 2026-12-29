@@ -5,7 +5,7 @@ import UserFooter from '../../components/common/UserFooter'
 import axiosInstance from '../../api/axiosInstance'
 import './AnalyticsTrendsPage.css'
 
-// Modularized Chart Components
+
 import EnergyTrendChart from '../../components/analytics/EnergyTrendChart'
 import MacroBreakdownChart from '../../components/analytics/MacroBreakdownChart'
 import MealDistributionChart from '../../components/analytics/MealDistributionChart'

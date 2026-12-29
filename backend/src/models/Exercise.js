@@ -1,10 +1,6 @@
 const mongoose = require('mongoose');
 
-/**
- * Exercise - Danh mục bài tập thể chất chuẩn hóa trong hệ thống NutriLens.
- * Phục vụ UC21 (Ghi nhận bài tập) và UC22 (Xem/Sửa/Xóa lịch sử).
- * Giá trị MET (Metabolic Equivalent of Task) dựa trên Compendium of Physical Activities.
- */
+
 const exerciseSchema = new mongoose.Schema(
   {
     userId: {

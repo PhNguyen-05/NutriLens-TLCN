@@ -101,7 +101,7 @@ const communityPostSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Indexes phục vụ tải bài viết theo thời gian và lọc theo chủ đề
+
 communityPostSchema.index({ status: 1, createdAt: -1 });
 communityPostSchema.index({ status: 1, tag: 1, createdAt: -1 });
 

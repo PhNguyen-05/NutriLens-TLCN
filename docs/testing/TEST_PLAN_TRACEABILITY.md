@@ -2,8 +2,6 @@
 
 ## 1. Mục đích và Phạm vi kiểm thử
 
-Tài liệu này mô tả kế hoạch kiểm thử và ma trận truy vết đầy đủ từ **103 Use Case (`UC01`–`UC103`)** trong báo cáo Tiểu luận chuyên ngành đến **Acceptance Criteria (AC)** và **Test Case (TC)** tự động trong mã nguồn NutriLens.
-
 ### Các tầng kiểm thử đã triển khai
 1. **Unit Test (Kiểm thử đơn vị):**
    - **Backend:** Jest (`backend/tests/unit/*.test.js`) cho các hàm tính toán chỉ số sức khỏe, validator, hash, JWT, OTP, admin lock, baseline 14 ngày; Node test runner (`backend/test/foodRequestImageStorage.test.js`) cho logic lưu trữ ảnh yêu cầu món.
@@ -49,7 +47,7 @@ Tài liệu này mô tả kế hoạch kiểm thử và ma trận truy vết đ�
 
 ---
 
-## 4. Ma trận truy vết đầy đủ 103 Use Cases (`UC01`–`UC103`)
+## 4. Ma trận truy vết 
 
 ### Nhóm 1: Xác thực & Tài khoản (`UC01`–`UC09`)
 
@@ -201,11 +199,3 @@ Tài liệu này mô tả kế hoạch kiểm thử và ma trận truy vết đ�
 
 ---
 
-## 5. Tổng hợp kết quả kiểm thử & Độ phủ mã nguồn
-
-- **Backend Coverage (`npm run test:coverage:all` tại `backend/`):**
-  - Phạm vi đo (`collectCoverageFrom` trong `backend/jest.config.js`): Nhóm mô-đun cốt lõi (`src/utils/**` trừ `mailer.js` và `aiService.js`, `otpService.js`, `notificationService.js`, `adminFoodRequestController.js`, `weightController.js`, `authController.js`).
-  - Kết quả: **Statements 81.87%**, **Branches 73.85%**, **Functions 86.48%**, **Lines 83.37%** (22/22 suites, **316/316** tests pass — đều vượt ngưỡng ≥ 70%).
-  - Báo cáo HTML/LCOV được xuất tại `backend/coverage/all/index.html` và upload artifact trên GitHub Actions.
-- **Lưu ý để hoàn tất hồ sơ bảo vệ:**
-  - Cập nhật đường dẫn run GitHub Actions xanh 100% của commit cuối cùng vào `CI_CD_STAGING_VALIDATION.md`.

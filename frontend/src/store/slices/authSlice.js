@@ -4,9 +4,7 @@ import { STORAGE_KEYS } from '../../constants/authConstants.js'
 
 const BASE_URL = import.meta.env?.VITE_API_URL || 'http://localhost:5000/api'
 
-// ---------------------------------------------------------------------------
-// Helpers — localStorage
-// ---------------------------------------------------------------------------
+
 function loadAuthFromStorage() {
   try {
     return {
@@ -29,11 +27,7 @@ function clearAuth() {
   Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key))
 }
 
-// ---------------------------------------------------------------------------
-// Async Thunks
-// ---------------------------------------------------------------------------
 
-/** UC02: Đăng nhập Email/Mật khẩu */
 export const loginThunk = createAsyncThunk(
   'auth/login',
   async ({ email, password }, { rejectWithValue }) => {
@@ -59,7 +53,7 @@ export const registerThunk = createAsyncThunk(
   }
 )
 
-/** UC01 / UC03: Xác thực mã OTP (purpose: 'register' | 'reset') */
+
 export const verifyOtpThunk = createAsyncThunk(
   'auth/verifyOtp',
   async ({ email, otp, purpose }, { rejectWithValue }) => {
@@ -72,7 +66,6 @@ export const verifyOtpThunk = createAsyncThunk(
   }
 )
 
-/** UC01 / UC03: Gửi lại mã OTP */
 export const resendOtpThunk = createAsyncThunk(
   'auth/resendOtp',
   async ({ email, purpose }, { rejectWithValue }) => {
@@ -85,7 +78,7 @@ export const resendOtpThunk = createAsyncThunk(
   }
 )
 
-/** UC03: Quên mật khẩu — yêu cầu OTP reset */
+
 export const forgotPasswordThunk = createAsyncThunk(
   'auth/forgotPassword',
   async ({ email }, { rejectWithValue }) => {
@@ -98,7 +91,7 @@ export const forgotPasswordThunk = createAsyncThunk(
   }
 )
 
-/** UC03: Đặt lại mật khẩu mới sau khi xác thực OTP */
+
 export const resetPasswordThunk = createAsyncThunk(
   'auth/resetPassword',
   async ({ email, resetToken, newPassword, confirmNewPassword }, { rejectWithValue }) => {
@@ -116,7 +109,7 @@ export const resetPasswordThunk = createAsyncThunk(
   }
 )
 
-/** UC02: Đăng nhập bằng Google — gửi idToken từ Google Identity Services */
+
 export const googleLoginThunk = createAsyncThunk(
   'auth/googleLogin',
   async ({ idToken, healthDisclaimerAccepted }, { rejectWithValue }) => {
@@ -133,7 +126,6 @@ export const googleLoginThunk = createAsyncThunk(
 )
 
 
-// ---------------------------------------------------------------------------
 const { accessToken, refreshToken, user } = loadAuthFromStorage()
 
 const authSlice = createSlice({
@@ -146,7 +138,7 @@ const authSlice = createSlice({
     error: null,
   },
   reducers: {
-    /** Được gọi bởi axiosInstance khi refresh token thành công */
+   
     tokenRefreshed(state, action) {
       state.accessToken = action.payload.accessToken
       localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, action.payload.accessToken)
@@ -155,7 +147,7 @@ const authSlice = createSlice({
         localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, action.payload.refreshToken)
       }
     },
-    /** Đăng xuất (local + clear storage) */
+    
     logout(state) {
       state.user = null
       state.accessToken = null
@@ -163,18 +155,18 @@ const authSlice = createSlice({
       state.error = null
       clearAuth()
     },
-    /** Reset lỗi (dùng khi user đóng alert hoặc chuyển trang) */
+
     clearError(state) {
       state.error = null
     },
-    /** Đồng bộ thông tin hiển thị sau khi người dùng cập nhật hồ sơ. */
+
     userUpdated(state, action) {
       state.user = { ...state.user, ...action.payload }
       localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user))
     },
   },
   extraReducers: (builder) => {
-    // Helper tái sử dụng cho các trạng thái pending / rejected
+ 
     function addAuthCases(thunk, onFulfilled) {
       builder
         .addCase(thunk.pending, (state) => {
@@ -205,7 +197,7 @@ const authSlice = createSlice({
     addAuthCases(forgotPasswordThunk)
     addAuthCases(resetPasswordThunk)
 
-    // Google login — same state update as email login
+   
     addAuthCases(googleLoginThunk, (state, action) => {
       if (action.payload?.requiresHealthDisclaimer) {
         return
@@ -221,7 +213,7 @@ const authSlice = createSlice({
 
 export const { tokenRefreshed, logout, clearError, userUpdated } = authSlice.actions
 
-/** UC04: Thu hồi session trên server và dọn sạch client state */
+
 export const logoutThunk = createAsyncThunk(
   'auth/logoutThunk',
   async (_, { getState, dispatch }) => {

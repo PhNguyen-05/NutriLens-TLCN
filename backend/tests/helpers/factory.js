@@ -7,9 +7,7 @@ const { hashValue } = require('../../src/utils/hash');
 
 let sequenceCounter = 1;
 
-/**
- * Tạo một User mẫu trực tiếp trong MongoDB.
- */
+
 async function createTestUser(overrides = {}) {
   const index = sequenceCounter++;
   const plainPassword = overrides.plainPassword || 'MatKhau@123';
@@ -30,9 +28,7 @@ async function createTestUser(overrides = {}) {
   return User.create(userData);
 }
 
-/**
- * Tạo một Admin mẫu trực tiếp trong MongoDB.
- */
+
 async function createTestAdmin(overrides = {}) {
   return createTestUser({
     email: `quantrivien${sequenceCounter}@nutrilens.test`,
@@ -42,9 +38,7 @@ async function createTestAdmin(overrides = {}) {
   });
 }
 
-/**
- * Tạo hồ sơ sức khỏe UserProfile mẫu trong MongoDB.
- */
+
 async function createTestUserProfile(userId, overrides = {}) {
   return UserProfile.create({
     user: userId,
@@ -59,9 +53,7 @@ async function createTestUserProfile(userId, overrides = {}) {
   });
 }
 
-/**
- * Tạo yêu cầu bổ sung món ăn FoodRequest mẫu trong MongoDB.
- */
+
 async function createTestFoodRequest(userId, overrides = {}) {
   const index = sequenceCounter++;
   return FoodRequest.create({
@@ -79,9 +71,7 @@ async function createTestFoodRequest(userId, overrides = {}) {
   });
 }
 
-/**
- * Tạo món ăn chính thức Food mẫu trong MongoDB.
- */
+
 async function createTestFood(overrides = {}) {
   const index = sequenceCounter++;
   return Food.create({
@@ -98,9 +88,7 @@ async function createTestFood(overrides = {}) {
   });
 }
 
-/**
- * Tạo đối tượng Request và Response giả của Express để gọi trực tiếp hàm Controller.
- */
+
 function createMockHttpContext({
   body = {},
   params = {},

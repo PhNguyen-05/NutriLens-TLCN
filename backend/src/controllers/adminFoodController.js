@@ -127,7 +127,7 @@ async function getFoodAnalytics(req, res) {
   }
 }
 
-// Tạo food code theo format FOD-VN-XXXX (hệ thống tự động sinh, đảm bảo duy nhất)
+
 async function generateFoodCode() {
   const latest = await Food.findOne({ foodCode: /^FOD-VN-\d+$/ }).sort({ foodCode: -1 }).lean();
   let nextNum = 1;
@@ -236,7 +236,7 @@ async function createFood(req, res) {
       }
     }
 
-    // Kiểm tra tính tương quan nhiệt lượng Calo vs (4P + 4C + 9F)
+   
     const macroValidation = validateCaloriesAndMacros({
       calories,
       protein,
@@ -265,7 +265,6 @@ async function createFood(req, res) {
       .replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
       + '-' + Date.now();
 
-    // Auto-generate food code (system)
     const foodCode = await generateFoodCode();
 
     const food = new Food({
@@ -303,10 +302,7 @@ async function createFood(req, res) {
   }
 }
 
-/**
- * GET /api/admin/foods/:id
- * Lấy chi tiết món ăn kèm số lượng MealLog đang sử dụng.
- */
+
 async function getFoodDetail(req, res) {
   try {
     const { id } = req.params;
@@ -420,7 +416,7 @@ async function updateFood(req, res) {
 
     await food.save();
 
-    // Dọn dẹp ảnh mồ côi trên Cloudinary nếu người dùng đã cập nhật ảnh mới
+    
     if (oldImageUrl && oldImageUrl !== food.imageUrl && oldImageUrl.includes('res.cloudinary.com')) {
       deleteFileFromCloudinary(oldImageUrl).catch((err) => {
         console.warn('[updateFood] Lỗi dọn dẹp ảnh cũ:', err.message);
@@ -497,7 +493,6 @@ async function deleteFood(req, res) {
     const oldImageUrl = food.imageUrl;
     await food.deleteOne();
 
-    // Dọn dẹp ảnh mồ côi trên Cloudinary khi xóa vĩnh viễn món ăn
     if (oldImageUrl && oldImageUrl.includes('res.cloudinary.com')) {
       deleteFileFromCloudinary(oldImageUrl).catch((err) => {
         console.warn('[deleteFood] Lỗi dọn dẹp ảnh Cloudinary:', err.message);

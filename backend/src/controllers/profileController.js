@@ -25,7 +25,7 @@ const {
   calculateNutritionProposal,
 } = require('../utils/nutritionGoalUtils');
 
-// Re-export controllers for full backward compatibility
+
 const {
   getWeightLogs,
   saveWeightLog,
@@ -126,7 +126,7 @@ function validatePersonalInfo(payload) {
   if (!dateOfBirth || Number.isNaN(dateOfBirth.getTime()) || dateOfBirth > new Date()) return 'Ngày sinh không hợp lệ';
 
   const age = getAge(dateOfBirth);
-  if (age === null || age < 10 || age > 120) return 'Tuổi phải nằm trong khoảng 10 đến 120';
+  if (age === null || age < 18 || age > 120) return 'Tuổi phải nằm trong khoảng 18 đến 120';
   return null;
 }
 
@@ -176,10 +176,7 @@ function checkGoalSafety(bmiCategory, goal, age, specialConditions = []) {
   return null;
 }
 
-/**
- * GET /api/profile
- * Lấy thông tin hồ sơ người dùng và trạng thái bảo lưu cân nặng mốc 14 ngày
- */
+
 async function getProfile(req, res) {
   try {
     let [user, profile, latestLog] = await Promise.all([
@@ -225,10 +222,7 @@ async function getProfile(req, res) {
   }
 }
 
-/**
- * PUT /api/profile
- * Cập nhật thông tin cá nhân và chỉ số sức khỏe
- */
+
 async function saveProfile(req, res) {
   try {
     const validationError = validatePersonalInfo(req.body) || validateProfile(req.body);
@@ -237,18 +231,15 @@ async function saveProfile(req, res) {
     const existingProfile = await UserProfile.findOne({ user: req.user.id });
     const isFirstSetup = !existingProfile || existingProfile.currentWeightKg == null;
 
-    const user = await User.findByIdAndUpdate(
-      req.user.id,
-      {
-        $set: {
-          fullName: req.body.fullName.trim(),
-          phone: req.body.phone ? req.body.phone.trim() : '',
-          dateOfBirth: new Date(req.body.dateOfBirth),
-          gender: req.body.gender || undefined,
-        },
-      },
-      { new: true, runValidators: true }
-    );
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ message: 'Không tìm thấy tài khoản' });
+
+    // Prepare the user changes in memory. Persist them only after all profile
+    // and nutrition validations below have succeeded.
+    user.fullName = req.body.fullName.trim();
+    user.phone = req.body.phone ? req.body.phone.trim() : '';
+    user.dateOfBirth = new Date(req.body.dateOfBirth);
+    user.gender = req.body.gender || null;
 
     const healthMetrics = calculateHealthMetrics({
       heightCm: req.body.heightCm,
@@ -263,7 +254,7 @@ async function saveProfile(req, res) {
       ? requestedGoal
       : 'maintain_weight';
 
-    // ── Safety gate: kiểm tra tổ hợp rủi ro (BMI × goal × specialConditions) ──
+ 
     const isAcknowledged = Boolean(
       req.body.acknowledgeUnsafeGoal ||
       req.body.nutritionGoal?.acknowledgeUnsafeGoal ||
@@ -287,7 +278,7 @@ async function saveProfile(req, res) {
       if (req.body.nutritionGoal && req.body.nutritionGoal.customized) {
         const cal = Number(req.body.nutritionGoal.calorieTarget);
         const macros = req.body.nutritionGoal.macroPercentages;
-        // Calo tùy chỉnh phải >= floor, <= TDEE + 1000
+        
         if (!Number.isFinite(cal) || cal < floor || cal > healthMetrics.tdee + 1000) {
           return res.status(400).json({
             code: 'INVALID_CALORIES',
@@ -314,7 +305,7 @@ async function saveProfile(req, res) {
 
     const lockStatus = computeBaselineLockStatus(existingProfile);
 
-    // ── Ràng buộc bảo lưu mốc cân nặng 14 ngày & cho phép sửa nhầm 24 giờ ──
+  
     if (!isFirstSetup && weightChanged) {
       if (lockStatus.isLocked) {
         return res.status(400).json({
@@ -325,6 +316,8 @@ async function saveProfile(req, res) {
         });
       }
     }
+
+    await user.save();
 
     const today = getTodayDate();
     const now = new Date();
@@ -337,7 +330,7 @@ async function saveProfile(req, res) {
       weightDateUpdates.currentWeightRecordedDate = today;
       weightDateUpdates.baselineWeightUpdatedAt = now;
     } else if (weightChanged && lockStatus.inGracePeriod) {
-      // Trong thời gian cho phép sửa nhầm 24 giờ đầu: cập nhật lại bản ghi WeightLog đầu tiên để đồng bộ
+     
       const baselineDate = toUtcDateOnly(existingProfile.currentWeightRecordedDate) || today;
       await WeightLog.findOneAndUpdate(
         { user: req.user.id, recordedDate: baselineDate },
@@ -363,7 +356,7 @@ async function saveProfile(req, res) {
       { new: true, upsert: true, runValidators: true }
     ).lean();
 
-    // Tự động tạo hoặc đồng bộ WeightLog đầu tiên khi tạo hồ sơ lần đầu hoặc khi thiết lập mốc chu kỳ mới
+   
     if (isFirstSetup || (weightChanged && lockStatus.canReviewMilestone)) {
       const existingTodayLog = await WeightLog.findOne({ user: req.user.id, recordedDate: today });
       if (!existingTodayLog) {
@@ -411,10 +404,7 @@ async function saveProfile(req, res) {
   }
 }
 
-/**
- * GET /api/profile/nutrition-goal/proposal
- * Lấy đề xuất mục tiêu dinh dưỡng dựa trên BMR/TDEE hiện tại
- */
+
 async function getNutritionProposal(req, res) {
   try {
     const goal = req.query.goal;
@@ -447,10 +437,7 @@ async function getNutritionProposal(req, res) {
   }
 }
 
-/**
- * PUT /api/profile/nutrition-goal
- * Cập nhật hoặc tùy chỉnh mục tiêu calo & tỉ lệ macro (Protein, Carbs, Fat)
- */
+
 async function saveNutritionGoal(req, res) {
   try {
     const { goal, customized = false } = req.body;
@@ -519,10 +506,7 @@ async function saveNutritionGoal(req, res) {
   }
 }
 
-/**
- * POST /api/profile/avatar
- * Tải lên và cập nhật ảnh đại diện người dùng
- */
+
 async function updateAvatar(req, res) {
   try {
     if (!req.file) {
