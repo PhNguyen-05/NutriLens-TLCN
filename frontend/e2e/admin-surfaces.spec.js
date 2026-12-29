@@ -248,7 +248,7 @@ test('E2E-ADMIN-008 | Admin thêm nhóm món ăn mới (UC42)', async ({ page })
   await page.getByRole('button', { name: /Thêm nhóm/i }).click()
 
   await expect.poll(() => createdGroupPayload?.name).toBe('Món chay E2E')
-  await expect(page.getByText('Món chay E2E').first()).toBeVisible()
+  await expect(page.getByRole('dialog').getByText('Món chay E2E').first()).toBeVisible()
 })
 
 test('E2E-ADMIN-009 | Admin từ chối yêu cầu bổ sung món ăn (UC48)', async ({ page }) => {
