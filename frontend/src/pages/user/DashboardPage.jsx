@@ -8,7 +8,6 @@ import DateInputDdMmYyyy from '../../components/common/DateInputDdMmYyyy'
 import { isoToDdMmYyyy } from '../../utils/dateFormat'
 import aiDietScan from '../../assets/ai-diet-scan.jpg'
 
-// Modularized Dashboard Components
 import DashboardArticleCard from '../../components/dashboard/DashboardArticleCard'
 import CalorieGaugeCard from '../../components/dashboard/CalorieGaugeCard'
 import MacroProgressCard from '../../components/dashboard/MacroProgressCard'

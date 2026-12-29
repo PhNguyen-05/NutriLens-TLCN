@@ -1,8 +1,3 @@
-/**
- * FoodScanPage.jsx
- * UC13 — Nhận diện món ăn qua ảnh và thêm vào nhật ký bữa ăn.
- */
-
 import UserHeader from '../../components/common/UserHeader'
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -11,10 +6,8 @@ import { useAuth } from '../../hooks/useAuth'
 import UserFooter from '../../components/common/UserFooter'
 import DeleteConfirmDialog from '../../components/common/DeleteConfirmDialog'
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
 function todayString() {
-  return new Date().toLocaleDateString('sv-SE') // 'YYYY-MM-DD' theo locale Sweden
+  return new Date().toLocaleDateString('sv-SE') // theo định dạng 'YYYY-MM-DD'  
 }
 
 function roundN(v, n = 1) {
@@ -271,8 +264,6 @@ function FoodReopenRequestModal({ food, submitting, error, onClose, onSubmit }) 
   )
 }
 
-// ─── Sub-components ───────────────────────────────────────────────────────────
-
 const FOOD_NATURAL_UNITS = {
   // Món nước / tô
   pho: 'tô',
@@ -356,11 +347,6 @@ function getNaturalServingUnit(slug, name) {
   return 'khẩu phần'
 }
 
-/**
- * Trọng lượng thực tế tiêu chuẩn của một phần ăn ngoài đời thực (gram)
- * Căn cứ theo Viện Dinh Dưỡng Quốc Gia và khảo sát ẩm thực Việt Nam.
- * Áp dụng khi dữ liệu dinh dưỡng trong DB đang được chuẩn hóa trên mốc 100g.
- */
 const REALISTIC_PORTION_GRAMS = {
   // Món nước / tô tiêu chuẩn (~650g)
   pho: 450,
@@ -421,7 +407,6 @@ const REALISTIC_PORTION_GRAMS = {
   'banh-trang-tron': 158.5,
 }
 
-// Các khẩu phần này do NutriLens ấn định riêng, nên luôn ưu tiên hơn giá trị servingSize cũ trong DB.
 const FIXED_PORTION_SLUGS = new Set([
   'pho',
   'com-tam',
@@ -472,7 +457,6 @@ function getStandardPortionWeight(slug, name, naturalUnit, dbServingSize) {
   return 200
 }
 
-/** Thanh confidence với màu động */
 function ConfidenceBar({ value }) {
   const pct = Math.min(100, Math.max(0, value))
   const tone = pct >= 70 ? 'high' : pct >= 40 ? 'medium' : 'low'
@@ -878,7 +862,7 @@ function FoodRequestListPage({
   )
 }
 
-// ─── Main Page ────────────────────────────────────────────────────────────────
+// ─── Main Page ───
 
 export default function FoodScanPage({ initialMode = 'scan' }) {
   const location = useLocation()

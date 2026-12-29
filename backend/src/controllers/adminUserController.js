@@ -487,7 +487,7 @@ async function listActionLogs(req, res) {
       ];
     }
 
-    // Base query for counting per targetType
+    // Truy vấn cơ sở để đếm dữ liệu theo từng loại đối tượng
     const baseCountQuery = { ...query };
     delete baseCountQuery.targetType;
     delete baseCountQuery.actionType;
