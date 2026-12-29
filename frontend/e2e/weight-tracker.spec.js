@@ -96,3 +96,66 @@ test('E2E-WEIGHT-002 | Âm | cân nặng ngoài khoảng 20-300 kg hiển thị 
 
   await expect(page.getByText(/20–300 kg|20 đến 300/i)).toBeVisible()
 })
+
+test('E2E-WEIGHT-003 | Dương | UC18 - hoàn thành chu kỳ 14 ngày và cập nhật mốc cân nặng mới', async ({ page }) => {
+  await taoPhien(page)
+  const today = new Date().toISOString().slice(0, 10)
+  const profile = {
+    heightCm: 170,
+    currentWeightKg: 65,
+    currentWeightRecordedDate: today,
+    activityLevel: 'moderate',
+    healthGoal: 'maintain_weight',
+    healthMetrics: { bmi: 22.49, bmiCategory: 'Bình thường', bmr: 1600, tdee: 2480 },
+  }
+  const unlockedStatus = {
+    isLocked: false,
+    inGracePeriod: false,
+    daysRemaining: 0,
+    canReviewMilestone: true,
+    latestWeightLog: { weightKg: 64.2, recordedDate: today },
+  }
+  let appliedPayload = null
+
+  await page.route('**/api/notifications**', async (route) => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: [], unreadCount: 0 }) })
+  })
+  await page.route('**/api/profile/weight-logs', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        weightLogs: [{ _id: 'wlog-1', weightKg: 64.2, recordedDate: today, loggedAt: new Date().toISOString(), updateCount: 0 }],
+        baselineStatus: unlockedStatus,
+      }),
+    })
+  })
+  await page.route('**/api/profile/apply-milestone-weight', async (route) => {
+    appliedPayload = route.request().postDataJSON()
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        profile: { ...profile, currentWeightKg: appliedPayload.weightKg },
+        baselineStatus: { isLocked: true, inGracePeriod: false, daysRemaining: 14, canReviewMilestone: false },
+      }),
+    })
+  })
+  await page.route('**/api/profile', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ profile, baselineStatus: unlockedStatus }),
+    })
+  })
+
+  await page.goto('/weight-tracker')
+  await expect(page.getByText(/Đã hoàn thành chu kỳ 14 ngày!/i)).toBeVisible()
+  await page.getByRole('button', { name: /Cập nhật mốc mới/i }).click()
+  await expect(page.getByRole('heading', { name: /Cập nhật mốc cân nặng sau 14 ngày/i })).toBeVisible()
+  await page.locator('#milestoneWeightInput').fill('64.2')
+  await page.getByRole('button', { name: /Xác nhận & Cập nhật hồ sơ/i }).click()
+
+  await expect.poll(() => appliedPayload?.weightKg).toBe(64.2)
+  await expect(page.getByText(/Cập nhật mốc cân nặng và thiết lập chu kỳ 14 ngày mới thành công!/i)).toBeVisible()
+})

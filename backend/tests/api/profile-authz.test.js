@@ -108,3 +108,70 @@ test('TC-WEIGHT-NEG-002 [Âm] không xóa weight log của user khác', async ()
   const log = await WeightLog.create({ user: userB._id, weightKg: 65, recordedDate: new Date('2025-01-01') });
   await request(app).delete(`/api/profile/weight-logs/${log._id}`).set('Authorization', `Bearer ${tokenFor(userA)}`).expect(404);
 });
+
+describe('UC18 - Apply Milestone Weight API (/api/profile/apply-milestone-weight)', () => {
+  test('TC-WEIGHT-MS-001 [Dương] áp dụng mốc cân nặng mới khi đã đủ chu kỳ 14 ngày', async () => {
+    const user = await createTestUser();
+    const fifteenDaysAgo = new Date(Date.now() - 15 * 24 * 60 * 60 * 1000);
+    await createTestUserProfile(user._id, {
+      currentWeightKg: 70,
+      currentWeightRecordedDate: fifteenDaysAgo,
+      weightBaselineSetAt: fifteenDaysAgo,
+      weightBaselineKg: 70,
+    });
+
+    const res = await request(app)
+      .post('/api/profile/apply-milestone-weight')
+      .set('Authorization', `Bearer ${tokenFor(user)}`)
+      .send({ weightKg: 68.5 })
+      .expect(200);
+
+    expect(res.body.profile.currentWeightKg).toBe(68.5);
+    expect(res.body.baselineStatus.inGracePeriod).toBe(true);
+    expect(res.body.baselineStatus.canReviewMilestone).toBe(false);
+  });
+
+  test('TC-WEIGHT-MS-002 [Âm] từ chối áp dụng mốc khi chưa đủ 14 ngày', async () => {
+    const user = await createTestUser();
+    const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000);
+    await createTestUserProfile(user._id, {
+      currentWeightKg: 70,
+      currentWeightRecordedDate: twoDaysAgo,
+      weightBaselineSetAt: twoDaysAgo,
+      weightBaselineKg: 70,
+    });
+
+    await request(app)
+      .post('/api/profile/apply-milestone-weight')
+      .set('Authorization', `Bearer ${tokenFor(user)}`)
+      .send({ weightKg: 69 })
+      .expect(400);
+  });
+
+  test.each([
+    ['TC-WEIGHT-MS-003', { weightKg: 19 }, 400],
+    ['TC-WEIGHT-MS-004', { weightKg: 301 }, 400],
+  ])('%s [Biên] từ chối cân nặng mốc ngoài khoảng 20-300 kg', async (_ma, body, status) => {
+    const user = await createTestUser();
+    const fifteenDaysAgo = new Date(Date.now() - 15 * 24 * 60 * 60 * 1000);
+    await createTestUserProfile(user._id, {
+      currentWeightKg: 70,
+      currentWeightRecordedDate: fifteenDaysAgo,
+      weightBaselineSetAt: fifteenDaysAgo,
+      weightBaselineKg: 70,
+    });
+
+    await request(app)
+      .post('/api/profile/apply-milestone-weight')
+      .set('Authorization', `Bearer ${tokenFor(user)}`)
+      .send(body)
+      .expect(status);
+  });
+
+  test('TC-WEIGHT-MS-005 [Âm] thiếu Authorization trả 401', async () => {
+    await request(app)
+      .post('/api/profile/apply-milestone-weight')
+      .send({ weightKg: 68 })
+      .expect(401);
+  });
+});

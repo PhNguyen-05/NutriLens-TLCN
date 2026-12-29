@@ -28,7 +28,8 @@
     "migrate:food-images-to-mongo": "node ./scripts/migrateCloudinaryFoodImagesToMongo.js",
     "seed:exercises": "node ./scripts/seedExercises.js",
     "cleanup:legacy-exercises": "node ./scripts/cleanupLegacyExercises.js",
-    "test:coverage:all": "jest --config jest.coverage.config.js --coverage --runInBand"
+    "test:coverage:all": "jest --config jest.coverage.config.js --coverage --runInBand",
+    "test:perf": "node tests/performance/load-benchmark.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

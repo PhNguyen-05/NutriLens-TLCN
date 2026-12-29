@@ -178,3 +178,83 @@ describe('TC-GAP-EXERCISE | ca biên luyện tập phía User', () => {
       .send({ ...body, name: ' yoga sáng ' }).expect(400);
   });
 });
+
+describe('TC-GAP-ADMIN-EXERCISE | UC59 & UC63 luyện tập phía Admin', () => {
+  test('UC59 [Dương] GET /api/admin/exercises lọc theo từ khóa, nhóm và phân trang', async () => {
+    const admin = await createTestAdmin();
+    const Exercise = require('../../src/models/Exercise');
+    await Exercise.create([
+      { name: 'Chạy bộ công viên', slug: 'chay-bo-cong-vien', category: 'cardio', met: 7, isCustom: false, isActive: true },
+      { name: 'Yoga buổi tối', slug: 'yoga-buoi-toi', category: 'flexibility', met: 3, isCustom: false, isActive: true },
+    ]);
+
+    const res = await request(app)
+      .get('/api/admin/exercises?search=Chạy&category=cardio&page=1&limit=10')
+      .set(auth(admin))
+      .expect(200);
+
+    const names = (res.body.data || []).map((item) => item.name);
+    expect(names).toContain('Chạy bộ công viên');
+    expect(names).not.toContain('Yoga buổi tối');
+  });
+
+  test('UC63 [Âm] chặn xóa bài tập hệ thống đã có ExerciseLog và gợi ý ẩn thay thế', async () => {
+    const admin = await createTestAdmin();
+    const user = await createTestUser();
+    const Exercise = require('../../src/models/Exercise');
+    const ExerciseLog = require('../../src/models/ExerciseLog');
+
+    const ex = await Exercise.create({
+      name: 'Bơi sải hệ thống',
+      slug: 'boi-sai-he-thong',
+      category: 'cardio',
+      met: 8,
+      isCustom: false,
+      isActive: true,
+    });
+
+    await ExerciseLog.create({
+      userId: user._id,
+      exerciseId: ex._id,
+      exerciseName: ex.name,
+      category: ex.category,
+      met: ex.met,
+      durationMinutes: 30,
+      weightKg: 65,
+      caloriesBurned: 273,
+      date: new Date().toISOString().slice(0, 10),
+    });
+
+    const res = await request(app)
+      .delete(`/api/admin/exercises/${ex._id}`)
+      .set(auth(admin))
+      .expect(400);
+
+    expect(res.body.canHide).toBe(true);
+    expect(res.body.logCount).toBe(1);
+    expect(await Exercise.findById(ex._id)).not.toBeNull();
+  });
+});
+
+describe('TC-GAP-ADMIN-DASHBOARD | UC98 dữ liệu tổng hợp trong ngày Admin Dashboard', () => {
+  test('UC98 [Dương/Âm] tổng hợp các nguồn dữ liệu trong ngày cho Admin và chặn User thường', async () => {
+    const admin = await createTestAdmin();
+    const user = await createTestUser();
+    const today = new Date().toISOString().slice(0, 10);
+
+    await request(app).get(`/api/admin/community/stats?date=${today}`).set(auth(user)).expect(403);
+
+    const [communityStats, usersRes, reqRes, logsRes] = await Promise.all([
+      request(app).get(`/api/admin/community/stats?date=${today}`).set(auth(admin)).expect(200),
+      request(app).get(`/api/admin/users?from=${today}&to=${today}&page=1&limit=6`).set(auth(admin)).expect(200),
+      request(app).get('/api/admin/food-requests?limit=1').set(auth(admin)).expect(200),
+      request(app).get(`/api/admin/users/action-logs?from=${today}&to=${today}&page=1&limit=7`).set(auth(admin)).expect(200),
+    ]);
+
+    expect(communityStats.body).toHaveProperty('postsToday');
+    expect(communityStats.body).toHaveProperty('reportedPosts');
+    expect(usersRes.body).toHaveProperty('summary');
+    expect(reqRes.body).toHaveProperty('summary');
+    expect(logsRes.body).toHaveProperty('data');
+  });
+});

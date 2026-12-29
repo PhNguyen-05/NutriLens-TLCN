@@ -120,6 +120,9 @@ jobs:
       - name: Enforce backend coverage thresholds
         run: npm run test:coverage:all 2>&1 | tee -a backend-ci.log
 
+      - name: Run performance benchmark (non-functional)
+        run: npm run test:perf 2>&1 | tee backend-perf.log | tee -a backend-ci.log
+
       - name: Upload backend test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -127,6 +130,7 @@ jobs:
           name: backend-test-evidence
           path: |
             backend/backend-ci.log
+            backend/backend-perf.log
             backend/coverage/all
           if-no-files-found: warn
           retention-days: 30

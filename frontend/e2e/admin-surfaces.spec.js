@@ -212,3 +212,93 @@ test('E2E-ADMIN-007 | Admin xuất bản hàng loạt bài Blog đã chọn', as
   expect(bulkPayload.status).toBe('Đã xuất bản')
   await expect(page.getByRole('status')).toContainText('2 bài viết')
 })
+
+test('E2E-ADMIN-008 | Admin thêm nhóm món ăn mới (UC42)', async ({ page }) => {
+  await taoPhienAdmin(page)
+  let createdGroupPayload = null
+  const groups = []
+
+  await page.route('**/api/admin/foods/groups**', async (route) => {
+    if (route.request().method() === 'POST') {
+      createdGroupPayload = route.request().postDataJSON()
+      const newGroup = {
+        _id: 'grp-e2e-1',
+        name: createdGroupPayload.name,
+        description: createdGroupPayload.description || '',
+        foodCount: 0,
+        sampleFoods: [],
+      }
+      groups.push(newGroup)
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({ success: true, data: newGroup, message: `Tạo nhóm món ăn "${newGroup.name}" thành công` }),
+      })
+      return
+    }
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: groups }) })
+  })
+
+  await page.goto('/admin')
+  await page.getByRole('button', { name: 'Danh mục món ăn' }).click()
+  await expect(page.getByRole('heading', { name: 'Quản lý danh mục món ăn', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: /Quản lý nhóm/i }).click()
+  await expect(page.getByPlaceholder(/Tên nhóm mới/i)).toBeVisible()
+  await page.getByPlaceholder(/Tên nhóm mới/i).fill('Món chay E2E')
+  await page.getByRole('button', { name: /Thêm nhóm/i }).click()
+
+  await expect.poll(() => createdGroupPayload?.name).toBe('Món chay E2E')
+  await expect(page.getByText('Món chay E2E').first()).toBeVisible()
+})
+
+test('E2E-ADMIN-009 | Admin từ chối yêu cầu bổ sung món ăn (UC48)', async ({ page }) => {
+  await taoPhienAdmin(page)
+  let rejectPayload = null
+  const pendingReq = {
+    _id: 'req-e2e-1',
+    requestCode: 'REQ-0001',
+    foodName: 'Chè dưỡng nhan E2E',
+    name: 'Chè dưỡng nhan E2E',
+    requestType: 'addition',
+    status: 'pending',
+    caloriesPer100g: 150,
+    proteinPer100g: 3,
+    carbPer100g: 30,
+    fatPer100g: 2,
+    user: { fullName: 'Người dùng Test', email: 'user.test@example.com' },
+    createdAt: '2026-06-01T00:00:00.000Z',
+  }
+
+  await page.route('**/api/admin/food-requests**', async (route) => {
+    const url = new URL(route.request().url())
+    if (route.request().method() === 'POST' && url.pathname.endsWith('/reject')) {
+      rejectPayload = route.request().postDataJSON()
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ success: true, message: 'Đã từ chối yêu cầu bổ sung món ăn thành công' }),
+      })
+      return
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        success: true,
+        data: [pendingReq],
+        pagination: { page: 1, limit: 10, total: 1, totalPages: 1 },
+        summary: { total: 1, pending: 1, approved: 0, rejected: 0 },
+      }),
+    })
+  })
+
+  await page.goto('/admin')
+  await page.getByRole('button', { name: 'Yêu cầu bổ sung món' }).first().click()
+  await expect(page.getByText('Chè dưỡng nhan E2E')).toBeVisible()
+  await page.getByTitle('Từ chối yêu cầu').click()
+  await page.getByPlaceholder('Nhập lý do từ chối chi tiết...').fill('Thông tin dinh dưỡng chưa rõ ràng')
+  await page.getByRole('button', { name: /Xác nhận từ chối/i }).click()
+
+  await expect.poll(() => rejectPayload?.reason).toBe('Thông tin dinh dưỡng chưa rõ ràng')
+  await expect(page.getByText(/Đã từ chối yêu cầu bổ sung món ăn thành công/i).first()).toBeVisible()
+})
